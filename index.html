@@ -1,0 +1,322 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#10171c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Caldera"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="icon" href="./icon-192.png"><link rel="manifest" href="./app.webmanifest"><title>Caldera — Volcano Simulator 3D</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10171c;color:#f1f4f4;font:14px system-ui;--o:#ff7949;--b:#303a40;--m:#a1b0b8}body,main,aside{display:flex}body,aside{flex-direction:column;height:100dvh}header,footer,.row,nav,button,.line{display:flex;align-items:center;gap:10px}header{padding:0 22px;height:64px;flex:none;border-bottom:1px solid var(--b)}strong{letter-spacing:3px;font-size:18px}small,.micro,h4{font:600 11px ui-monospace,monospace;letter-spacing:1.3px;text-transform:uppercase;color:var(--m)}small{border-left:1px solid #45515a;padding-left:16px;margin-left:5px}.end{margin-left:auto}button,select{font:600 13px system-ui;color:inherit;cursor:pointer;background:#202a31;border:1px solid #39454c;border-radius:7px;padding:9px 12px;justify-content:center}button:hover,select:hover{border-color:#94a5aa}button:disabled{opacity:.45;cursor:default}main{flex:1;min-height:0}aside{width:310px;flex:none;height:100%;background:#161e24;border-right:1px solid var(--b)}section{overflow:auto;scrollbar-width:thin;scrollbar-color:#435058 transparent;padding:20px;flex:1}h4{margin:0 0 13px}select{width:100%;min-width:0;padding:11px}hr{border:none;border-top:1px solid var(--b);margin:20px 0}.line{justify-content:space-between;margin:15px 0 6px;font-size:13px}output{color:#ff986c;font:13px monospace}input{width:100%;margin:4px 0;appearance:none;border-radius:5px;height:4px;background:linear-gradient(to right,var(--o) var(--v),#3d494e var(--v));cursor:pointer}input::-webkit-slider-thumb{appearance:none;background:#ff8956;width:13px;height:13px;border-radius:50%}input{accent-color:var(--o)}.base{padding:16px 20px;border-top:1px solid var(--b)}#go{width:100%;background:var(--o);color:#201711;border:none;height:47px;font-size:15px}#go:hover{background:#ff966a}article{flex:1;display:flex;flex-direction:column;min-width:0}#view{position:relative;flex:1;overflow:hidden;background:#12445a}canvas{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}nav,.float{position:absolute;background:#111b21ed;border:1px solid #ffffff24;border-radius:9px;padding:4px;box-shadow:0 3px 14px #00121d33}nav{top:18px;right:18px;gap:2px}nav button,.float button,#rates button{background:none;border:none;color:#bfcbd1;padding:8px 11px}.active{background:#3b494f!important;color:white!important}#zoom{right:18px;bottom:20px}#zoom button{font-size:19px;width:35px}#name{position:absolute;left:21px;top:22px;text-shadow:0 2px 5px #002533}#name b{font-size:21px}#state{font:11px monospace;letter-spacing:1px;margin-top:6px;color:#fff}footer{padding:16px 22px;gap:4%;border-top:1px solid var(--b);flex-wrap:wrap;row-gap:12px}footer b{display:block;font:500 19px monospace;margin-top:5px}#rates{gap:1px}#rates button{padding:8px}#news{position:absolute;left:20px;bottom:22px;font:12px system-ui;background:#0e1a20cd;border-radius:5px;padding:8px 12px;max-width:65%}dialog{color:inherit;background:#192329;border:1px solid #415059;border-radius:14px;width:min(460px,95vw);padding:24px;line-height:1.55}dialog::backdrop{background:#040b10aa}p{color:#bfccd2;font-size:13px}h2{margin-top:0}#forecast{line-height:1.5;color:#bdcbd2;font-size:13px}#forecast b{color:#ff9466}#dice{font-size:19px;height:41px}#locate{width:100%;margin-top:10px}#locate.on{color:var(--o)}#sound{min-width:37px}svg{flex:none}
+@media(max-width:950px){aside{width:265px}section{padding:15px}footer{padding:12px;gap:14px}footer b{font-size:16px}#name b{font-size:16px}nav{top:12px;right:10px}nav button{padding:7px}small{display:none}}
+@media(max-width:730px){header{height:49px;padding:0 10px}strong{font-size:14px}main{flex-direction:column-reverse}aside{width:100%;height:39%;flex:none}article{min-height:0}section{padding:12px 16px}.base{padding:8px 14px}#go{height:38px}#name{left:10px;top:10px}#name b{font-size:14px}nav button{font-size:11px;padding:6px}nav{top:7px}footer{gap:7px;justify-content:space-between;padding:7px 10px}.micro{font-size:9px;letter-spacing:.4px}footer b{font-size:13px}#rates button{padding:4px;font-size:11px}#news{bottom:7px;left:7px;font-size:10px}#zoom{bottom:7px;right:7px}#zoom button{padding:3px;width:25px}header button{font-size:11px;padding:6px}#rates{margin:0}}
+#cam{left:18px;bottom:18px;gap:2px}#angle{font:11px monospace;padding:0 8px;color:#c4dce4}#news{bottom:76px;pointer-events:none}#name{pointer-events:none}#state{max-width:215px;text-shadow:1px 1px 2px black}#reset{flex:none}#go{padding:6px;font-size:14px}#zoom{display:flex;bottom:18px}#view{user-select:none}
+@media(max-width:730px){#cam{left:6px;bottom:6px}#angle{display:none}#cam button{padding:5px 8px;font-size:11px}#zoom{bottom:6px}#news{bottom:48px;max-width:90%;padding:4px 7px}#state{font-size:9px;max-width:145px}#reset{height:38px!important}}
+
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow:hidden;overscroll-behavior:none}
+button,select{touch-action:manipulation}section{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#net{color:#9ac5bb;font-size:12px;white-space:nowrap}#panel{margin-left:auto}
+body.wide aside{display:none}#quick{display:none}body.wide #quick{display:flex;gap:6px}#quickGo{background:var(--o);color:#1b1411;border:0}
+#view{min-height:0}footer{column-gap:2.6%}#news{max-width:78%}
+@media(pointer:coarse),(min-width:731px) and (max-width:1180px){
+button,select,#zoom button,#rates button,#cam button,nav button{min-height:44px;min-width:44px}
+select{font-size:16px}input[type=range]{height:34px;background-size:100% 5px;background-repeat:no-repeat;background-position:center;touch-action:pan-y;margin:0}input[type=range]::-webkit-slider-thumb{width:23px;height:23px;border:2px solid #ffc69c}
+.line{margin:9px 0 0}#news{bottom:83px}footer{padding:10px 14px;gap:12px}footer b{font-size:16px}
+}
+@media(max-width:1050px){small{display:none}#angle{display:none}header{padding:0 12px}}
+@media(max-width:900px) and (min-width:731px){aside{width:266px}footer{justify-content:space-between}#rates{margin:auto}nav{top:69px}#name{top:16px;left:12px}#news{font-size:11px}}
+@media(max-width:730px){#net{display:none}header{gap:4px;padding:0 5px}header strong{font-size:12px;letter-spacing:1px}header svg{width:25px}header button{padding:4px 6px}footer{gap:5px;padding:5px}footer b{font-size:13px}#cam button,#zoom button,nav button,#rates button{min-width:36px;min-height:36px}#news{bottom:56px}body.wide #quick{margin:auto}#rates{margin:auto}#name{top:9px}#name b{font-size:12px}#state{max-width:134px}}
+</style>
+<header><svg width="35" height="32" viewBox="0 0 36 32" fill="#ff7949"><path d="M0 29 13 8h9l14 21H24l-7-12-3 5h3l4 7zm14-25-4-3 6 1 2 4 3-6 4 1-5 5h-5z"/></svg><strong>CALDERA</strong><small>Volcano simulator</small><button id=panel aria-expanded=true>Hide settings</button><span id=net>Connecting…</span><button id=sound>Sound off</button><button onclick="help.showModal()">Field guide</button></header>
+<main><aside><section><h4>Scenario</h4><div class=row><select aria-label="Scenario" id=preset><option>Island arc</option><option>Shield volcano</option><option>Caldera lake</option><option>Submarine vent</option><option>Coastal fissure</option><option>Plug dome</option><option>Glacial eruption</option><option>Volcanic lightning</option></select><button id=dice title="Generate new terrain" aria-label="Generate new terrain">⚄</button></div>
+<hr><h4>Magma</h4><select aria-label="Composition" id=rock><option>Basalt · 50% silica</option><option>Andesite · 60% silica</option><option>Dacite · 67% silica</option><option>Rhyolite · 74% silica</option></select><div id=magma></div>
+<hr><h4>Eruption</h4><div id=eruption></div><button id=locate>⌖　Place vent on map</button>
+<hr><h4>Environment</h4><label class=line for=moist>Plume moisture<output id=moistVal></output></label><input id=moist type=range min=0 max=100 value=45 step=5><div id=environment></div><hr><div id=forecast></div></section><div class=base><button id=go></button></div></aside>
+<article><div id=view><canvas id=map></canvas><div id=name><b id=title></b><div id=state></div></div><nav id=layers><button class=active>Terrain</button><button>Thermal</button><button>Contours</button></nav><div id=cam class="float row"><button class=active id=orbit>Orbit</button><button id=pan>Pan</button><span id=angle></span></div><div id=zoom class=float><button id=plus>+</button><button id=home title="Fit island">⌾</button><button id=minus>−</button></div><div id=news></div></div>
+<footer><div><span class=micro>Elapsed</span><b id=time></b></div><div><span class=micro>Lava km²</span><b id=area></b></div><div><span class=micro>Buildings lost</span><b id=lost></b></div><div><span class=micro>New land ha</span><b id=land></b></div><div class="row end" id=rates><button class=active>1×</button><button>4×</button><button>16×</button></div><div id=quick><button id=quickGo>Start</button><button id=quickReset>Reset</button></div></footer></article></main>
+<dialog id=help><button style="float:right" onclick="help.close()">Close</button><h2>Field guide</h2>
+<p>Drag left or right to orbit, up or down to tilt. Use two fingers to pan and pinch to zoom. You can also Shift-drag or choose Pan. Scroll to zoom with a mouse. The centre target restores the view. Reset clears the eruption and keeps the terrain and settings. Roll the die for fresh terrain. Place a vent on a slope to target a valley, or just offshore to build land. Reset restores the same landscape for repeat experiments.</p>
+<b>Ice and lightning</b><p>Frostfell has an ice layer that melts on contact with lava. Steam marks recent melting. The readout estimates melted ice volume. Runoff is omitted.</p><p>Mount Fulgar combines gas-rich andesite with a moist plume. Ash collisions can separate charge, and ice particles in a tall, moist plume can enhance charging. Try lowering dissolved gas and moisture. Bolt timing is illustrative. <a style="color:coral" href="https://volcanoes.usgs.gov/volcanic_ash/lightning.html" target="_blank">USGS · Lightning ↗</a></p><b>Try three experiments</b><p>Reach two villages with one flow. Grow a 10 ha island with a submarine vent. Then try the same discharge with cooler, silica-rich magma and compare the area covered.</p>
+<b>How the model works</b><p>Each cell spans 30 m. Every simulated minute, lava moves down the changing surface, pools, builds levees and solidifies. At 1×, one second represents six minutes. Hot basalt spreads easily. Cooler, silica-rich melts resist motion and trap gas, favouring explosive fragmentation. Wind carries the visible plume.</p>
+<p>Water chills lava rapidly. New land counts cells built above sea level. Thermal colours run from dark red through orange to pale yellow with increasing molten depth. Contours are spaced 100 m apart.</p>
+<p>This is a simplified sandbox. Flow rates and cooling are approximate. Fragmented material leaves the flow budget. Ash fallout, pyroclastic currents, ocean erosion and building resistance are omitted. Only lava damages buildings.</p><a style="color:coral" href="https://volcano.wr.usgs.gov/volcanic_ash/eruption_styles.html" target=_blank>USGS · Eruption styles ↗</a></dialog>
+<script>
+const $=id=>document.getElementById(id),C=$('map'),g=C.getContext('2d'),W=200,H=170,N=W*H,A=()=>new Float32Array(N),z=A(),mol=A(),solid=A(),delta=A(),seen=A(),rand=A(),trees=A(),roof=A(),col=new Uint32Array(N),clamp=(v,a=0,b=1)=>Math.max(a,Math.min(v,b)),tau=2*Math.PI
+let seed=17,rng,mode=0,layer=0,run=false,started=false,done=false,placing=false,t=0,speed=1,vx,vy,zoom=1,dx=0,dy=0,towns=[],total,killed,covered,built,vis,frag,rate,minutes,wind,params={},message,scale,ox,oy,clock=0,dirty=true
+const R=()=>((rng=Math.imul(1664525,rng)+1013904223>>>0)/4294967296)
+const settings=[
+['magma','Temperature',700,1250,10,' °C'],['magma','Dissolved gas',0,7,.5,' wt%'],['eruption','Discharge',50,5000,50,' m³/s'],['eruption','Duration',1,48,1,' h'],['environment','Wind →',-60,60,5,' km/h'],['environment','Sea level',-100,100,10,' m'],['environment','Settlements',0,8,1,'']]
+const presets=[[0,1170,1.5,1800,12,15,0,5],[0,1220,.5,3000,24,-25,0,6],[1,1040,4,2600,20,20,0,4],[0,1200,1,3800,30,35,0,3],[0,1160,2,2200,18,-10,0,7],[2,890,5,850,12,-30,0,4],[0,1160,2,2350,16,10,0,5],[1,960,6,3500,10,15,0,5]]
+settings.forEach(([box,label,min,max,step,unit],i)=>{$(box).innerHTML+='<label class=line for=s'+i+'>'+label+'<output id=o'+i+'></output></label><input type=range id=s'+i+' min='+min+' max='+max+' step='+step+'>'})
+let yaw=0,pitch=.56,charge=0,ice=A(),initial=A(),steam=A(),melted=0,strikes=0,nextBolt=0,boltTime=-10,stormTime=0
+$('moist').oninput=update
+function update(){
+let a=settings.map((s,i)=>{let e=$('s'+i),v=+e.value;e.style.setProperty('--v',100*(v-s[2])/(s[3]-s[2])+'%');$('o'+i).textContent=v+s[5];return v})
+vis=clamp((1180-a[0])/550+$('rock').selectedIndex*.23,0,1.25);frag=clamp(a[1]*(.026+.135*vis),0,.96);rate=a[2]*(1-frag);minutes=a[3]*60;wind=a[4];params=a
+$('forecast').innerHTML='<b>'+(frag>.6?'Explosive':frag>.23?'Mixed activity':'Effusive')+'</b> · '+(vis>.65?'high':vis>.28?'moderate':'low')+' viscosity<br>Estimated lava volume '+(rate*minutes*60/1e6).toFixed(1)+' million m³'
+let moisture=+$('moist').value
+$('moistVal').textContent=moisture+'%';$('moist').style.setProperty('--v',moisture+'%')
+charge=clamp((frag*params[2]/1700)*(.34+.8*moisture/100)-.17)
+$('forecast').innerHTML+='<br>Lightning potential · '+(charge>.65?'high':charge>.15?'moderate':charge?'low':'minimal')
+dirty=true
+}
+function preset(){$("s0").min=700;$("s0").max=1250;mode=$('preset').selectedIndex;seed=17;$('moist').value=mode===7?95:mode===6?85:45;$('rock').selectedIndex=presets[mode][0];settings.forEach((s,i)=>$('s'+i).value=presets[mode][i+1]);$('title').textContent=['Mount Koa','Mauna Aro','Lake Tavi','Nera Shoals','Cape Reka','Mount Vela','Frostfell','Mount Fulgar'][mode];chemistry();update();generate()}
+$('preset').onchange=preset;$('dice').onclick=()=>{seed++;generate()}
+function chemistry(){let j=$('rock').selectedIndex,e=$('s0');e.min=[1000,850,750,700][j];e.max=[1250,1100,1000,950][j]}
+$('rock').onchange=()=>{chemistry();$('s0').value=[1170,1000,890,800][$('rock').selectedIndex];update()}
+settings.forEach((s,i)=>$('s'+i).oninput=()=>{update();if(i>=5)generate()})
+function generate(){
+rng=seed;for(let i=0;i<N;i++)rand[i]=R()
+function noise(x,y,f){x=x/f;y=y/f;let i=Math.floor(x)+W*Math.floor(y),u=x%1,v=y%1;return (rand[i]*(1-u)+rand[i+1]*u)*(1-v)+(rand[i+W]*(1-u)+rand[i+W+1]*u)*v-.5}
+roof.fill(0);trees.fill(0);towns=[];total=0
+let phase=R()*tau
+for(let i=0;i<N;i++){
+let x=i%W,y=i/W|0,X=x-99,Y=y-78,d=Math.hypot(X,Y),a=Math.atan2(Y,X),n=noise(x,y,20)*44+noise(x,y,7)*16+noise(x,y,3)*6+rand[i]*2
+let rad=d*(1+.09*Math.sin(7*a+phase)+.055*Math.sin(13*a+d*.065)+.03*Math.sin(21*a))
+let base=210-3.25*Math.hypot(X*.85,Y)+n*1.8+42*Math.cos(a*4+phase)+17*Math.sin(a*9)
+let h=base+Math.max(0,1-rad/56)**2*(mode==1?415:980)+n*.38
+if(d<6)h=1010+d*3+n*.22-(mode==1?480:0)
+if(mode==2)h=base+320*Math.exp(-(((rad-30)/10)**2))-245*Math.max(0,1-d/25)
+if(mode==3)h=-16-Math.abs(d-5)*.55+n*.25+245*Math.exp(-((X+57)**2+(Y-6)**2)/670)+165*Math.exp(-((X-56)**2+(Y+22)**2)/540)
+if(mode==4)h=base+Math.max(0,37-rad)*9
+z[i]=Math.min(h,Math.min(x,y,W-1-x,H-1-y)*17-60)-params[5]
+initial[i]=mode===6?clamp((z[i]-45+n)/270)*(.8+rand[i]*2.4):0
+if(z[i]>12&&z[i]<440&&R()<.32)trees[i]=.4+R()
+}
+vx=99;vy=mode==2?108:mode==4?103:78
+for(let j=0;j<params[6];j++){
+let best=1e6,k
+for(let i=2*W;i<N-2*W;i++){
+let x=i%W,y=i/W|0;if(z[i]<10||z[i]>320||towns.some(q=>Math.hypot(q.x-x,q.y-y)<21))continue
+let s=Math.hypot(x-99-43*Math.sin(j*2.4),y-78-43*Math.cos(j*2.4))+Math.abs(z[i]-75)*.08+Math.abs(z[i]-z[i+1])*.6+R()*4
+if(s<best){best=s;k=i}}
+if(!k)break
+let q={x:k%W,y:k/W|0,name:['Port Alba','Sora','Luma','Kiri','Vale','Aro','Mira','Tano'][j],size:0,hits:0};towns.push(q)
+for(let b=-9;b<=9;b++)for(let a=-9;a<=9;a++){
+let i=k+a+b*W;if(z[i]>2&&Math.hypot(a,b)<(j?6:9)+R()*2){trees[i]=0;if(a%3&&b%3&&R()<.72){roof[i]=j+1;total++;q.size++}}}
+}
+reset();fit()
+}
+function fit(){yaw=-.36;pitch=.57;zoom=1;dx=dy=0;dirty=true}
+function reset(){ice.set(initial);steam.fill(0);melted=strikes=stormTime=clock=acc=0;nextBolt=1.3;boltTime=-10;mol.fill(0);solid.fill(0);seen.fill(0);towns.forEach(q=>q.hits=0);t=killed=covered=built=0;done=run=started=placing=false;message='';ui();dirty=true}
+const neighbours=[1,-1,W,-W,W+1,W-1,1-W,-W-1],dif=new Float64Array(8)
+function step(){
+if(t<minutes){if(mode===4){for(let j=-7;j<=7;j++)mol[vy*W+vx+j]+=rate/225}
+else{for(let j=-2;j<=2;j++)for(let k=-2;k<=2;k++)if(j*j+k*k<=4)mol[(vy+j)*W+vx+k]+=rate/195}}
+t++;delta.fill(0)
+for(let i=W;i<N-W;i++){
+let m=mol[i];if(!m||i%W<1||i%W>=W-1)continue
+let surface=z[i]+solid[i]+m+ice[i],sum=0,max=0
+for(let j=0;j<8;j++){let k=i+neighbours[j],d=Math.max(0,(surface-z[k]-solid[k]-mol[k]-ice[k])*(j<4?1:.707)-vis*1.6);dif[j]=d;sum+=d;max=Math.max(max,d)}
+if(sum){let f=Math.min(m*(.86-.56*vis)*Math.min(1,.28+Math.sqrt(max*m)*.64),max*.45)/sum
+delta[i]-=f*sum;for(let j=0;j<8;j++)delta[i+neighbours[j]]+=dif[j]*f}
+}
+let active=0
+for(let i=0;i<N;i++){
+steam[i]*=.91;let m=mol[i]+delta[i];if(m<=0){mol[i]=0;continue}
+if(!seen[i]&&m+solid[i]>.08){covered++;seen[i]=1;if(roof[i]){let q=towns[roof[i]-1];killed++;if(!q.hits++)message='Lava has entered '+q.name;if(q.hits===q.size)message=q.name+' is buried'}}
+let wet=z[i]+solid[i]<=0
+let freeze=Math.min(m,wet?Math.max(.5,m*.72):.006+vis*.029+m*.004)
+if(ice[i]>0){let loss=Math.min(ice[i],m*2.2);ice[i]-=loss;melted+=loss*900;steam[i]=Math.min(1,steam[i]+loss);freeze=Math.min(m,freeze+loss*.19)}
+solid[i]+=freeze;mol[i]=m-freeze
+if(wet&&z[i]+solid[i]>0){if(!built++)message='New land above sea level'}
+if(mol[i]>.01)active++
+}
+if(t===minutes)message='Vent closed · residual lava is cooling'
+if(t>=minutes&&(!active||t>minutes+1500)){run=false;done=true;message='Run complete · '+towns.filter(q=>q.hits).length+' settlements reached';ui()}
+dirty=true
+}
+function ui(){
+document.querySelectorAll('section input,section button,section select').forEach(e=>e.disabled=started)
+$('go').innerHTML=done?'↻　New run':run?'Ⅱ　Pause eruption':started?'▶　Resume eruption':'▶　Start eruption'
+$('locate').classList.toggle('on',placing);C.style.cursor=placing?'crosshair':'grab';$('reset').disabled=false;$('quickGo').textContent=done?'New run':run?'Pause':started?'Resume':'Start';dirty=true
+}
+$('go').parentElement.classList.add('row');$('go').insertAdjacentHTML('afterend','<button id=reset title="Reset simulation" style="height:43px">Reset</button>')
+$('reset').onclick=()=>{reset();fit()};$('go').onclick=()=>{if(done)return reset();placing=false;started=true;run=!run;ui()}
+$('locate').onclick=()=>{placing=!placing;ui()}
+for(let id of ['rates','layers'])Array.from($(id).children).forEach((b,j)=>b.onclick=()=>{for(let e of $(id).children)e.classList.toggle('active',e===b);if(id=='rates')speed=4**j;else layer=j;dirty=true})
+function magnify(f){let old=zoom;zoom=clamp(zoom*f,.75,4);dx*=zoom/old;dy*=zoom/old;dirty=true}
+$('plus').onclick=()=>magnify(1.25);$('minus').onclick=()=>magnify(.8);$('home').onclick=fit
+C.onwheel=e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*.001))}
+let panMode=false,points=new Map(),Xp=A(),Yp=A(),Zp=A(),depth,pick,ratio=1
+for(let id of ['orbit','pan'])$(id).onclick=()=>{panMode=id==='pan';$('orbit').classList.toggle('active',!panMode);$('pan').classList.toggle('active',panMode)}
+$('quickGo').onclick=()=>$('go').click()
+$('quickReset').onclick=()=>$('reset').click()
+$('panel').onclick=()=>{
+let wide=document.body.classList.toggle('wide')
+$('panel').textContent=wide?'Settings':'Hide settings'
+$('panel').setAttribute('aria-expanded',String(!wide));dirty=true
+}
+C.oncontextmenu=e=>e.preventDefault()
+C.onpointerdown=e=>{
+C.setPointerCapture(e.pointerId)
+if(placing){let k=pick?.[Math.floor(e.offsetY*ratio)*back.width+Math.floor(e.offsetX*ratio)];if(k>=0){vx=clamp(k%W,9,W-10);vy=clamp(k/W|0,2,H-3);placing=false;ui()}return}
+points.set(e.pointerId,[e.clientX,e.clientY,e.shiftKey||panMode||e.button!==0])
+}
+C.onpointermove=e=>{
+let p=points.get(e.pointerId);if(!p)return
+let x=e.clientX,y=e.clientY,u=x-p[0],v=y-p[1]
+if(points.size>1){
+let q=[...points.values()].find(k=>k!==p),rect=C.getBoundingClientRect()
+let x0=(p[0]+q[0])/2-rect.left-C.clientWidth*.5,y0=(p[1]+q[1])/2-rect.top-C.clientHeight*(.68-.15*Math.sin(pitch))
+let old=zoom;zoom=clamp(old*Math.hypot(x-q[0],y-q[1])/Math.max(1,Math.hypot(p[0]-q[0],p[1]-q[1])),.75,4)
+dx=x0+(dx-x0)*zoom/old+u/2;dy=y0+(dy-y0)*zoom/old+v/2
+}
+else if(p[2]){dx+=u;dy+=v}
+else {yaw+=u*.009;pitch=clamp(pitch+v*.006,.12,1.55)}
+p[0]=x;p[1]=y;dirty=true
+}
+C.onlostpointercapture=C.onpointercancel=C.onpointerup=e=>points.delete(e.pointerId)
+function hidden(i){return depth[Math.round(Yp[i])*back.width+Math.round(Xp[i])]>Zp[i]+2}
+let audio,gain
+$('sound').onclick=()=>{if(!audio){audio=new AudioContext();let b=audio.createBuffer(1,audio.sampleRate*4,audio.sampleRate),a=b.getChannelData(0),s=0;for(let i=0;i<a.length;i++)a[i]=s=.98*s+.07*(Math.random()-.5);let src=audio.createBufferSource();src.buffer=b;src.loop=true;gain=audio.createGain();src.connect(gain).connect(audio.destination);src.start();gain.gain.value=0}let on=$('sound').textContent==='Sound off';$('sound').textContent=on?'Sound on':'Sound off';gain.gain.setTargetAtTime(on?.24:0,audio.currentTime,.05)}
+const h=i=>z[i]+solid[i]+mol[i]+ice[i]
+const rgb=(r,g,b)=>255<<24|clamp(b,0,255)<<16|clamp(g,0,255)<<8|clamp(r,0,255)
+let back=document.createElement('canvas'),bg=back.getContext('2d'),img,pixels
+function render(){
+let w=C.clientWidth,l=C.clientHeight,D=Math.min(2,devicePixelRatio),B=Math.min(1.5,1350/w)
+if(C.width!==Math.floor(w*D)||C.height!==Math.floor(l*D)){C.width=w*D;C.height=l*D}
+g.setTransform(D,0,0,D,0,0)
+let width=Math.floor(w*B),height=Math.floor(l*B)
+if(!width||!height)return
+ratio=B
+if(!img||width!==back.width||height!==back.height){back.width=width;back.height=height;img=bg.createImageData(width,height);pixels=new Uint32Array(img.data.buffer);depth=new Float32Array(width*height);pick=new Int32Array(width*height)}
+depth.fill(-1e6);pick.fill(-1)
+let cs=Math.cos(yaw),sn=Math.sin(yaw),ct=Math.cos(pitch),st=Math.sin(pitch)
+scale=Math.min(w/205,l/(118+51*st))*zoom
+ox=w*.5+dx;oy=l*(.68-.15*st)+dy
+$('angle').textContent=Math.round(((yaw/tau%1+1)%1)*360)%360+'° / '+Math.round(pitch*180/Math.PI)+'°'
+for(let i=0;i<N;i++){
+let x=i%W-99,y=(i/W|0)-78,d=x*sn+y*cs,v=Math.max(0,h(i))*.046
+Xp[i]=B*(ox+(x*cs-y*sn)*scale)
+Yp[i]=B*(oy+(d*st-v*ct)*scale)
+Zp[i]=d*ct+v*st
+}
+let horizon=(oy-142*scale*st)*B
+for(let y=0;y<height;y++){
+let a=y/height,k=clamp(y/Math.max(1,horizon)),storm=charge>.25
+let sky=storm?rgb(26+64*k,31+58*k,57+57*k):rgb(51+139*k,102+120*k,148+85*k)
+pixels.fill(y<horizon?sky:rgb(15+7*a,57+39*a,82+35*a),y*width,(y+1)*width)}
+function tri(i,j,k){
+let x=Xp[i],y=Yp[i],a=Xp[j]-x,b=Yp[j]-y,c=Xp[k]-x,d=Yp[k]-y,det=a*d-b*c
+if(Math.abs(det)<.00001)return
+let left=Math.max(0,Math.ceil(x+Math.min(0,a,c))),right=Math.min(width-1,Math.floor(x+Math.max(0,a,c))),bottom=Math.min(height-1,Math.floor(y+Math.max(0,b,d)))
+for(let py=Math.max(0,Math.ceil(y+Math.min(0,b,d)));py<=bottom;py++){
+let u=((left-x)*d-(py-y)*c)/det,v=(a*(py-y)-b*(left-x))/det
+for(let px=left,l=py*width+left;px<=right;px++,l++,u+=d/det,v-=b/det){
+if(u<-.00001||v<-.00001||u+v>1.00001)continue
+let r=1-u-v,z0=Zp[i]*r+Zp[j]*u+Zp[k]*v
+if(z0<=depth[l])continue
+depth[l]=z0;let m=r>=u&&r>=v?i:u>v?j:k
+pick[l]=m;pixels[l]=col[m]
+}}
+}
+for(let i=0;i<N;i++){
+let v=h(i),r=rand[i],c
+if(v<=0){
+let a=clamp(1+v/87),f=Yp[i]/height
+c=rgb(15+7*f+a*a*35,57+39*f+a*a*96,82+35*f+a*a*77)
+if(v>-4)c=rgb(155,222,211)
+}else{
+let shade=clamp(.83+(h(i+1)-h(i-1))*.026+(h(i+W)-h(i-W))*.015+(r-.5)*.22,.39,1.36)
+let a=clamp((v-260)/370),d=clamp(v/180)
+let red=165-76*d+38*a,green=173-49*d-17*a,blue=89-15*d+23*a
+if(v<10){red=224;green=205;blue=147}
+if(mode===6){let snow=clamp(ice[i]*4+.45+rand[i]*.28);red=115+snow*113;green=141+snow*100;blue=165+snow*90;shade=.57+shade*.49}
+if(layer===2){red=95;green=146;blue=128;if(Math.floor(v/100)!=Math.floor(h(i+W)/100)||Math.floor(v/100)!=Math.floor(h(i+1)/100)){red=207;green=226;blue=193}}
+if(layer===1){red=51;green=66;blue=80}
+if(solid[i]>.025){red=66;green=54;blue=54}
+c=rgb(red*shade,green*shade,blue*shade)
+if(mol[i]>.012){let hot=clamp(Math.sqrt(mol[i])*.58+(layer===1?0:(r-.5)*.5));c=rgb(190+hot*150,28+hot*180,10+hot**3*85)}
+}
+col[i]=c
+}
+for(let i=0;i<N-W;i++){if(i%W===W-1)continue;tri(i,i+1,i+W);tri(i+W+1,i+W,i+1)}
+bg.putImageData(img,0,0);g.drawImage(back,0,0,w,l)
+function rect(x,y,a,b,c){g.fillStyle=c;g.fillRect(x,y,a,b)}
+for(let i=0;i<N;i++){
+let x=Xp[i]/B,y=Yp[i]/B,r=rand[i],s=scale;if(hidden(i))continue
+if(y<0||y>l+20||x<0||x>w)continue
+if(h(i)<0&&r>.96){rect(x,y,s*(.5+rand[i-1]*2),.8,'#acf7ff40');continue}
+if(seen[i]||layer!==0)continue
+if(mode===6&&trees[i]){rect(x,y-s,s*.6,s,"#496e78");rect(x,y-s,s*.5,s*.4,"#effaff")}else if(trees[i]){let a=s*trees[i];rect(x,y,a,.34*a,'#162f2955');rect(x-a*.37,y-a*.85,a*.8,a,r>.5?'#295541':'#28513b');rect(x-a*.39,y-a,a*.6,a*.68,r>.5?'#508046':'#416d40');rect(x-a*.25,y-a*1.24,a*.35,a*.5,'#71934b')}
+if(roof[i]){let a=s*.84,b=a*(.6+r);rect(x,y,a*1.4,a*.45,'#29251f88');rect(x-a/2,y-b,a,b,'#fff1cf');rect(x+.1*a,y-b,a*.45,b,'#9a917d');rect(x-a*.6,y-b-.2*a,1.25*a,.49*a,r>.23?'#c56440':'#526071');rect(x-.58*a,y-b-.23*a,a,.18*a,'#ffc58a')}
+}
+for(let q of towns){
+let k=q.x+q.y*W;if(hidden(k))continue;let x=Xp[k]/B,y=Yp[k]/B+16
+g.font='600 12px system-ui';g.textAlign='center';g.lineWidth=3;g.strokeStyle='#142528cb';g.fillStyle=q.hits?'#ffac7b':'white';let label=q.name+(q.hits?' −'+q.hits:'');g.strokeText(label,x,y);g.fillText(label,x,y)}
+let x=Xp[vy*W+vx]/B,y=Yp[vy*W+vx]/B
+if(!started&&!hidden(vy*W+vx)){g.strokeStyle='white';g.lineWidth=1.4;g.beginPath();g.arc(x,y,10,0,tau);g.stroke();g.fillStyle='#ff6735';g.beginPath();g.arc(x,y,5,0,tau);g.fill()}
+$('state').textContent=done?'■  COMPLETE':!started?'●  READY':!run?'Ⅱ  PAUSED':t>=minutes?'●  COOLING':'●  ERUPTING'
+$('time').textContent=Math.floor(t/60)+'h '+String(t%60).padStart(2,'0')+'m';$('area').textContent=(covered*.0009).toFixed(2);$('lost').textContent=killed+' / '+total;$('land').textContent=(built*.09).toFixed(2)
+$('news').textContent=placing?'Select a new vent location':message||(!started?'Vent elevation  '+Math.round(z[vy*W+vx])+' m  ·  '+(frag>.6?'Explosive':frag>.23?'Mixed':'Effusive'):'Lava discharge  '+Math.round(t<minutes?rate:0)+' m³/s')
+}
+function plume(){let B=ratio
+
+let x=Xp[vy*W+vx]/B,y=Yp[vy*W+vx]/B,a=started&&t<minutes,b=a?frag:0,S=scale
+function dot(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,tau);g.fill()}
+let rise=Math.min(S*(a?22+60*b:12)*(.32+.68*Math.cos(pitch)),Math.max(20,y-65)),drift=wind*S*.64*Math.cos(yaw)
+if(mode===6&&started){
+$('state').textContent+=' · '+Math.round(melted).toLocaleString()+' m³ melted'
+for(let i=0;i<N;i++)if(steam[i]>.05&&rand[i]>.69&&!hidden(i)){
+let p=(clock*.62+rand[i-1])%1;g.globalAlpha=.52*steam[i]*(1-p)
+dot(Xp[i]/B+drift*p*.15,Yp[i]/B-p*S*7,S*(.7+2*p),'#f2fbff')}
+g.globalAlpha=1}
+if(charge>0&&started)$('state').textContent+=' · '+strikes+(strikes===1?' bolt':' bolts')
+if(!started&&!placing&&(mode===6||mode===7))$('news').textContent=mode===6?'Glacial ice · up to 3.2 m thick':'Volcanic lightning · '+(charge>.65?'high':charge?'possible':'unlikely')
+if(done||started&&!a)return
+if(a&&b>.27){
+for(let j=0;j<115;j++){
+let p=(clock*.15+rand[j+610])%1,q=rand[j+880]-.5,r=S*(1.6+p*p*15*b)
+g.globalAlpha=Math.min(.82,(1-p)*5)
+dot(x+drift*p*p+q*r*3,y-p*rise,r,rand[j]>.6?'#535363':rand[j]>.3?'#393847':'#686474')
+}g.globalAlpha=1}
+
+for(let j=0;j<90;j++){
+let p=(clock*.24+rand[j])%1,r=(1.2+p*(a?6+b*18:2))*S
+let xx=x+drift*p*p+(rand[j+90]-.5)*r*2,yy=y-p*rise
+g.globalAlpha=(1-p)*(a?.32:.12)
+dot(xx,yy,r,b>.25?(j%2?'#514946':'#827976'):'#ece8da')}
+g.globalAlpha=1
+if(a){lightning(x,y,rise,drift,S);
+if(hidden(vy*W+vx))return;let rad=12*S,gr=g.createRadialGradient(x,y,0,x,y,rad);gr.addColorStop(0,'#ffb62fbb');gr.addColorStop(1,'#ff4e0000');dot(x,y,rad,gr)
+for(let j=0;j<110;j++){let p=(clock*(.55+rand[j]) +rand[j+240])%1;dot(x+S*(rand[j+400]-.5)*p*18,y-S*(4*p*(1-p)*(4+rand[j+300]*(12+b*32))-p*p*5),S*(.12+rand[j]*.28),j%3?'#ff6322':'#ffdf66')}
+}}
+let last=0,acc=0,paint=0
+function frame(now){let dt=Math.min(.15,(now-last)/1000);last=now
+if($("help").open){requestAnimationFrame(frame);return}if(!started||run)clock+=dt
+if(run&&charge&&t<minutes){stormTime+=dt;if(stormTime>=nextBolt){strikes++;boltTime=clock;nextBolt=stormTime+(.95+rand[strikes%N]*1.35)/charge}}
+if(run){acc+=dt*6*speed;while(acc>=1&&run){step();acc--}}
+if((dirty||!started||run)&&now-paint>40){render();plume();paint=now;dirty=false}
+requestAnimationFrame(frame)}
+window.onresize=()=>dirty=true
+function lightning(x,y,rise,drift,S){
+let age=clock-boltTime
+if(age>.48||!strikes)return
+let seed=strikes*7919,random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+g.save();g.globalAlpha=(1-age/.48)**1.4;g.lineJoin='round'
+let ax=x+drift*.65+(random()-.5)*S*14,ay=y-rise*.83
+let grad=g.createRadialGradient(ax,ay,0,ax,ay,S*25)
+grad.addColorStop(0,'#ece1ffed');grad.addColorStop(.4,'#9e7fff77');grad.addColorStop(1,'#754ae000')
+g.fillStyle=grad;g.fillRect(ax-25*S,ay-25*S,50*S,50*S)
+function branch(x,y,X,Y,n,fork){
+g.moveTo(x,y);for(let i=1;i<=n;i++){
+let p=i/n,a=x+(X-x)*p+(random()-.5)*S*2.5,b=y+(Y-y)*p+(random()-.5)*S*1.7
+g.lineTo(a,b)
+if(fork&&i%5===2){branch(a,b,a+(random()-.5)*S*20,b+S*(2+random()*6),6,false);g.moveTo(a,b)}
+}}
+g.beginPath()
+branch(ax,ay,x+(random()-.5)*S*16,y-rise*.06,22,true)
+branch(ax,ay,ax+(random()>.5?1:-1)*S*22,ay+rise*.32,17,true)
+for(let [width,c] of [[8,'#9352ff55'],[4,'#bb9aff99'],[1.5,'#ffffff']]){g.lineWidth=width;g.strokeStyle=c;g.stroke()}
+g.restore()
+}
+
+preset();requestAnimationFrame(frame)
+if(typeof navigator!=='undefined'){
+const statusEl=$('net')
+statusEl.textContent='Online only'
+if('serviceWorker' in navigator){
+const hadController=!!navigator.serviceWorker.controller
+navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(async reg=>{
+await navigator.serviceWorker.ready
+statusEl.textContent='✓ Offline ready'
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&navigator.onLine)reg.update().catch(()=>{})})
+navigator.serviceWorker.addEventListener('controllerchange',()=>{statusEl.textContent=hadController?'Reopen to update':'✓ Offline ready'})
+}).catch(()=>{statusEl.textContent='Online only'})
+}
+}
+</script></html>
