@@ -19,26 +19,40 @@ select{font-size:16px}input[type=range]{height:34px;background-size:100% 5px;bac
 @media(max-width:1050px){small{display:none}#angle{display:none}header{padding:0 12px}}
 @media(max-width:900px) and (min-width:731px){aside{width:266px}footer{justify-content:space-between}#rates{margin:auto}nav{top:69px}#name{top:16px;left:12px}#news{font-size:11px}}
 @media(max-width:730px){#net{display:none}header{gap:4px;padding:0 5px}header strong{font-size:12px;letter-spacing:1px}header svg{width:25px}header button{padding:4px 6px}footer{gap:5px;padding:5px}footer b{font-size:13px}#cam button,#zoom button,nav button,#rates button{min-width:36px;min-height:36px}#news{bottom:56px}body.wide #quick{margin:auto}#rates{margin:auto}#name{top:9px}#name b{font-size:12px}#state{max-width:134px}}
+
+#vents{border-block:1px solid var(--b);padding:14px 0;margin:16px 0}
+#vents h4{margin:0}#vents .row{justify-content:space-between;gap:6px}
+#vents button{padding:7px 9px;min-height:38px}
+#vents #add{background:#422d25;color:#ffa27c;border-color:#93543c}
+#vents .on,#vents #add.on{background:var(--o);color:#201711}
+#vents select{padding:8px 4px;width:auto;flex:1}
+#ventInfo{color:#b8c8cf;font:12px ui-monospace,monospace;margin-top:10px}
+#vents #locate{width:auto;margin:0}
+#vents button:disabled{opacity:.5}
+#vents .line{margin:10px 0 3px}
+@media(pointer:coarse){#vents button,#vents select{min-height:44px}}
 </style>
 <header><svg width="35" height="32" viewBox="0 0 36 32" fill="#ff7949"><path d="M0 29 13 8h9l14 21H24l-7-12-3 5h3l4 7zm14-25-4-3 6 1 2 4 3-6 4 1-5 5h-5z"/></svg><strong>CALDERA</strong><small>Volcano simulator</small><button id=panel aria-expanded=true>Hide settings</button><span id=net>Connecting…</span><button id=sound>Sound off</button><button onclick="help.showModal()">Field guide</button></header>
 <main><aside><section><h4>Scenario</h4><div class=row><select aria-label="Scenario" id=preset><option>Island arc</option><option>Shield volcano</option><option>Caldera lake</option><option>Submarine vent</option><option>Coastal fissure</option><option>Plug dome</option><option>Glacial eruption</option><option>Volcanic lightning</option></select><button id=dice title="Generate new terrain" aria-label="Generate new terrain">⚄</button></div>
-<hr><h4>Magma</h4><select aria-label="Composition" id=rock><option>Basalt · 50% silica</option><option>Andesite · 60% silica</option><option>Dacite · 67% silica</option><option>Rhyolite · 74% silica</option></select><div id=magma></div>
-<hr><h4>Eruption</h4><div id=eruption></div><button id=locate>⌖　Place vent on map</button>
+<div id=vents><div class=row><h4 id=count>Vents</h4><button id=add>+ Add vent</button></div>
+<div class=row style="margin-top:9px"><select id=source aria-label="Selected vent"></select><button id=locate>Move</button><button id=remove>Remove</button></div>
+<div id=ventInfo></div><div id=split><label class=line for=weight>Relative strength<output id=share></output></label><input id=weight type=range min=1 max=10 step=1 value=5></div></div><h4>Magma</h4><select aria-label="Composition" id=rock><option>Basalt · 50% silica</option><option>Andesite · 60% silica</option><option>Dacite · 67% silica</option><option>Rhyolite · 74% silica</option></select><div id=magma></div>
+<hr><h4>Eruption</h4><div id=eruption></div>
 <hr><h4>Environment</h4><label class=line for=moist>Plume moisture<output id=moistVal></output></label><input id=moist type=range min=0 max=100 value=45 step=5><div id=environment></div><hr><div id=forecast></div></section><div class=base><button id=go></button></div></aside>
 <article><div id=view><canvas id=map></canvas><div id=name><b id=title></b><div id=state></div></div><nav id=layers><button class=active>Terrain</button><button>Thermal</button><button>Contours</button></nav><div id=cam class="float row"><button class=active id=orbit>Orbit</button><button id=pan>Pan</button><span id=angle></span></div><div id=zoom class=float><button id=plus>+</button><button id=home title="Fit island">⌾</button><button id=minus>−</button></div><div id=news></div></div>
 <footer><div><span class=micro>Elapsed</span><b id=time></b></div><div><span class=micro>Lava km²</span><b id=area></b></div><div><span class=micro>Buildings lost</span><b id=lost></b></div><div><span class=micro>New land ha</span><b id=land></b></div><div class="row end" id=rates><button class=active>1×</button><button>4×</button><button>16×</button></div><div id=quick><button id=quickGo>Start</button><button id=quickReset>Reset</button></div></footer></article></main>
 <dialog id=help><button style="float:right" onclick="help.close()">Close</button><h2>Field guide</h2>
 <p>Drag left or right to orbit, up or down to tilt. Use two fingers to pan and pinch to zoom. You can also Shift-drag or choose Pan. Scroll to zoom with a mouse. The centre target restores the view. Reset clears the eruption and keeps the terrain and settings. Roll the die for fresh terrain. Place a vent on a slope to target a valley, or just offshore to build land. Reset restores the same landscape for repeat experiments.</p>
-<b>Ice and lightning</b><p>Frostfell has an ice layer that melts on contact with lava. Steam marks recent melting. The readout estimates melted ice volume. Runoff is omitted.</p><p>Mount Fulgar combines gas-rich andesite with a moist plume. Ash collisions can separate charge, and ice particles in a tall, moist plume can enhance charging. Try lowering dissolved gas and moisture. Bolt timing is illustrative. <a style="color:coral" href="https://volcanoes.usgs.gov/volcanic_ash/lightning.html" target="_blank">USGS · Lightning ↗</a></p><b>Try three experiments</b><p>Reach two villages with one flow. Grow a 10 ha island with a submarine vent. Then try the same discharge with cooler, silica-rich magma and compare the area covered.</p>
+<b>Multiple vents</b><p>Choose Add vent and tap the terrain or sea. Add up to eight vents before starting. Use the numbered list to move or remove one. Dragging still rotates the map. Reset keeps the layout. Rolling new terrain or choosing a scenario starts over.</p><p>All vents share the total discharge. Set relative strengths of 2 and 6 to send 25% to the first and 75% to the second. Flows can join, pool and redirect each other. Try a second vent on a valley floor below the summit. In Coastal fissure each source is a line of openings.</p><b>Ice and lightning</b><p>Frostfell has an ice layer that melts on contact with lava. Steam marks recent melting. The readout estimates melted ice volume. Runoff is omitted.</p><p>Mount Fulgar combines gas-rich andesite with a moist plume. Ash collisions can separate charge, and ice particles in a tall, moist plume can enhance charging. Try lowering dissolved gas and moisture. Bolt timing is illustrative. <a style="color:coral" href="https://volcanoes.usgs.gov/volcanic_ash/lightning.html" target="_blank">USGS · Lightning ↗</a></p><b>Try three experiments</b><p>Reach two villages with one flow. Grow a 10 ha island with a submarine vent. Then try the same discharge with cooler, silica-rich magma and compare the area covered.</p>
 <b>How the model works</b><p>Each cell spans 30 m. Every simulated minute, lava moves down the changing surface, pools, builds levees and solidifies. At 1×, one second represents six minutes. Hot basalt spreads easily. Cooler, silica-rich melts resist motion and trap gas, favouring explosive fragmentation. Wind carries the visible plume.</p>
 <p>Water chills lava rapidly. New land counts cells built above sea level. Thermal colours run from dark red through orange to pale yellow with increasing molten depth. Contours are spaced 100 m apart.</p>
 <p>This is a simplified sandbox. Flow rates and cooling are approximate. Fragmented material leaves the flow budget. Ash fallout, pyroclastic currents, ocean erosion and building resistance are omitted. Only lava damages buildings.</p><a style="color:coral" href="https://volcano.wr.usgs.gov/volcanic_ash/eruption_styles.html" target=_blank>USGS · Eruption styles ↗</a></dialog>
 <script>
 const $=id=>document.getElementById(id),C=$('map'),g=C.getContext('2d'),W=200,H=170,N=W*H,A=()=>new Float32Array(N),z=A(),mol=A(),solid=A(),delta=A(),seen=A(),rand=A(),trees=A(),roof=A(),col=new Uint32Array(N),clamp=(v,a=0,b=1)=>Math.max(a,Math.min(v,b)),tau=2*Math.PI
-let seed=17,rng,mode=0,layer=0,run=false,started=false,done=false,placing=false,t=0,speed=1,vx,vy,zoom=1,dx=0,dy=0,towns=[],total,killed,covered,built,vis,frag,rate,minutes,wind,params={},message,scale,ox,oy,clock=0,dirty=true
+let seed=17,rng,mode=0,layer=0,run=false,started=false,done=false,placing=false,t=0,speed=1,vents=[],selected=0,notice="",zoom=1,dx=0,dy=0,towns=[],total,killed,covered,built,vis,frag,rate,minutes,wind,params={},message,scale,ox,oy,clock=0,dirty=true
 const R=()=>((rng=Math.imul(1664525,rng)+1013904223>>>0)/4294967296)
 const settings=[
-['magma','Temperature',700,1250,10,' °C'],['magma','Dissolved gas',0,7,.5,' wt%'],['eruption','Discharge',50,5000,50,' m³/s'],['eruption','Duration',1,48,1,' h'],['environment','Wind →',-60,60,5,' km/h'],['environment','Sea level',-100,100,10,' m'],['environment','Settlements',0,8,1,'']]
+['magma','Temperature',700,1250,10,' °C'],['magma','Dissolved gas',0,7,.5,' wt%'],['eruption','Total discharge',50,5000,50,' m³/s'],['eruption','Duration',1,48,1,' h'],['environment','Wind →',-60,60,5,' km/h'],['environment','Sea level',-100,100,10,' m'],['environment','Settlements',0,8,1,'']]
 const presets=[[0,1170,1.5,1800,12,15,0,5],[0,1220,.5,3000,24,-25,0,6],[1,1040,4,2600,20,20,0,4],[0,1200,1,3800,30,35,0,3],[0,1160,2,2200,18,-10,0,7],[2,890,5,850,12,-30,0,4],[0,1160,2,2350,16,10,0,5],[1,960,6,3500,10,15,0,5]]
 settings.forEach(([box,label,min,max,step,unit],i)=>{$(box).innerHTML+='<label class=line for=s'+i+'>'+label+'<output id=o'+i+'></output></label><input type=range id=s'+i+' min='+min+' max='+max+' step='+step+'>'})
 let yaw=0,pitch=.56,charge=0,ice=A(),initial=A(),steam=A(),melted=0,strikes=0,nextBolt=0,boltTime=-10,stormTime=0
@@ -51,14 +65,14 @@ let moisture=+$('moist').value
 $('moistVal').textContent=moisture+'%';$('moist').style.setProperty('--v',moisture+'%')
 charge=clamp((frag*params[2]/1700)*(.34+.8*moisture/100)-.17)
 $('forecast').innerHTML+='<br>Lightning potential · '+(charge>.65?'high':charge>.15?'moderate':charge?'low':'minimal')
-dirty=true
+if(vents.length)ventInfo();dirty=true
 }
 function preset(){$("s0").min=700;$("s0").max=1250;mode=$('preset').selectedIndex;seed=17;$('moist').value=mode===7?95:mode===6?85:45;$('rock').selectedIndex=presets[mode][0];settings.forEach((s,i)=>$('s'+i).value=presets[mode][i+1]);$('title').textContent=['Mount Koa','Mauna Aro','Lake Tavi','Nera Shoals','Cape Reka','Mount Vela','Frostfell','Mount Fulgar'][mode];chemistry();update();generate()}
 $('preset').onchange=preset;$('dice').onclick=()=>{seed++;generate()}
 function chemistry(){let j=$('rock').selectedIndex,e=$('s0');e.min=[1000,850,750,700][j];e.max=[1250,1100,1000,950][j]}
 $('rock').onchange=()=>{chemistry();$('s0').value=[1170,1000,890,800][$('rock').selectedIndex];update()}
-settings.forEach((s,i)=>$('s'+i).oninput=()=>{update();if(i>=5)generate()})
-function generate(){
+settings.forEach((s,i)=>$('s'+i).oninput=()=>{update();if(i>=5)generate(true)})
+function generate(keep=false){
 rng=seed;for(let i=0;i<N;i++)rand[i]=R()
 function noise(x,y,f){x=x/f;y=y/f;let i=Math.floor(x)+W*Math.floor(y),u=x%1,v=y%1;return (rand[i]*(1-u)+rand[i+1]*u)*(1-v)+(rand[i+W]*(1-u)+rand[i+W+1]*u)*v-.5}
 roof.fill(0);trees.fill(0);towns=[];total=0
@@ -76,7 +90,7 @@ z[i]=Math.min(h,Math.min(x,y,W-1-x,H-1-y)*17-60)-params[5]
 initial[i]=mode===6?clamp((z[i]-45+n)/270)*(.8+rand[i]*2.4):0
 if(z[i]>12&&z[i]<440&&R()<.32)trees[i]=.4+R()
 }
-vx=99;vy=mode==2?108:mode==4?103:78
+if(!keep){vents=[{x:99,y:mode==2?108:mode==4?103:78,w:5}];selected=0}
 for(let j=0;j<params[6];j++){
 let best=1e6,k
 for(let i=2*W;i<N-2*W;i++){
@@ -88,14 +102,17 @@ let q={x:k%W,y:k/W|0,name:['Port Alba','Sora','Luma','Kiri','Vale','Aro','Mira',
 for(let b=-9;b<=9;b++)for(let a=-9;a<=9;a++){
 let i=k+a+b*W;if(z[i]>2&&Math.hypot(a,b)<(j?6:9)+R()*2){trees[i]=0;if(a%3&&b%3&&R()<.72){roof[i]=j+1;total++;q.size++}}}
 }
-reset();fit()
+reset();if(!keep)fit()
 }
 function fit(){yaw=-.36;pitch=.57;zoom=1;dx=dy=0;dirty=true}
-function reset(){ice.set(initial);steam.fill(0);melted=strikes=stormTime=clock=acc=0;nextBolt=1.3;boltTime=-10;mol.fill(0);solid.fill(0);seen.fill(0);towns.forEach(q=>q.hits=0);t=killed=covered=built=0;done=run=started=placing=false;message='';ui();dirty=true}
+function reset(){notice="";ice.set(initial);steam.fill(0);melted=strikes=stormTime=clock=acc=0;nextBolt=1.3;boltTime=-10;mol.fill(0);solid.fill(0);seen.fill(0);towns.forEach(q=>q.hits=0);t=killed=covered=built=0;done=run=started=placing=false;message='';ui();dirty=true}
 const neighbours=[1,-1,W,-W,W+1,W-1,1-W,-W-1],dif=new Float64Array(8)
+function inject(){
+for(const {x:vx,y:vy,flow} of vents){if(mode===4){for(let j=-7;j<=7;j++)mol[vy*W+vx+j]+=flow/225}
+else{for(let j=-2;j<=2;j++)for(let k=-2;k<=2;k++)if(j*j+k*k<=4)mol[(vy+j)*W+vx+k]+=flow/195}}
+}
 function step(){
-if(t<minutes){if(mode===4){for(let j=-7;j<=7;j++)mol[vy*W+vx+j]+=rate/225}
-else{for(let j=-2;j<=2;j++)for(let k=-2;k<=2;k++)if(j*j+k*k<=4)mol[(vy+j)*W+vx+k]+=rate/195}}
+if(t<minutes)inject()
 t++;delta.fill(0)
 for(let i=W;i<N-W;i++){
 let m=mol[i];if(!m||i%W<1||i%W>=W-1)continue
@@ -119,14 +136,52 @@ if(t===minutes)message='Vent closed · residual lava is cooling'
 if(t>=minutes&&(!active||t>minutes+1500)){run=false;done=true;message='Run complete · '+towns.filter(q=>q.hits).length+' settlements reached';ui()}
 dirty=true
 }
+function ventInfo(){
+let sum=vents.reduce((a,v)=>a+v.w,0)
+for(let v of vents)v.flow=rate*v.w/sum
+let v=vents[selected],level=Math.round(z[v.x+v.y*W])
+$('count').textContent='Vents · '+vents.length+'/8'
+$('ventInfo').textContent=level+' m  ·  '+Number(v.flow.toFixed(1))+' m³/s lava'
+$('weight').value=v.w;$('weight').style.setProperty('--v',(v.w-1)*100/9+'%')
+$('share').textContent=v.w+' / 10 · '+Math.round(v.w*100/sum)+'%'
+$('split').hidden=vents.length===1
+dirty=true
+}
 function ui(){
 document.querySelectorAll('section input,section button,section select').forEach(e=>e.disabled=started)
 $('go').innerHTML=done?'↻　New run':run?'Ⅱ　Pause eruption':started?'▶　Resume eruption':'▶　Start eruption'
-$('locate').classList.toggle('on',placing);C.style.cursor=placing?'crosshair':'grab';$('reset').disabled=false;$('quickGo').textContent=done?'New run':run?'Pause':started?'Resume':'Start';dirty=true
+$('source').innerHTML=vents.map((v,i)=>'<option value="'+i+'">Vent '+(i+1)+'</option>').join('')
+$('source').value=selected;$('source').disabled=false
+$('add').disabled=started||vents.length>=8
+$('remove').disabled=started||vents.length<2
+$('add').classList.toggle('on',placing==='add')
+$('add').textContent=placing==='add'?'Cancel':'+ Add vent'
+$('locate').textContent=placing==='move'?'Cancel':'Move'
+$('locate').classList.toggle('on',placing==='move')
+ventInfo()
+C.style.cursor=placing?'crosshair':'grab';$('reset').disabled=false;$('quickGo').textContent=done?'New run':run?'Pause':started?'Resume':'Start';dirty=true
 }
 $('go').parentElement.classList.add('row');$('go').insertAdjacentHTML('afterend','<button id=reset title="Reset simulation" style="height:43px">Reset</button>')
 $('reset').onclick=()=>{reset();fit()};$('go').onclick=()=>{if(done)return reset();placing=false;started=true;run=!run;ui()}
-$('locate').onclick=()=>{placing=!placing;ui()}
+function placement(action){notice='';placing=placing===action?false:action;ui()}
+$('add').onclick=()=>placement('add')
+$('locate').onclick=()=>placement('move')
+$('source').onchange=()=>{selected=+$('source').value;notice='';placing=false;ui()}
+$('weight').oninput=()=>{vents[selected].w=+$('weight').value;ventInfo()}
+$('remove').onclick=()=>{if(vents.length<2||started)return;vents.splice(selected,1);selected=Math.min(selected,vents.length-1);placing=false;notice='';ui()}
+function place(e){
+let k=pick?.[Math.floor(e.offsetY*ratio)*back.width+Math.floor(e.offsetX*ratio)]
+let x=k%W,y=Math.floor(k/W)
+notice=''
+if(!(k>=0)||x<9||x>=W-9||y<4||y>=H-4)notice='Tap closer to the island'
+else if(vents.some((v,i)=>(placing==='add'||i!==selected)&&(mode===4?Math.abs(x-v.x)<15&&Math.abs(y-v.y)<3:Math.hypot(x-v.x,y-v.y)<5)))notice='Choose a spot farther from the other vents'
+else{
+if(placing==='add'&&vents.length<8){selected=vents.length;vents.push({x,y,w:5})}
+else Object.assign(vents[selected],{x,y})
+placing=false
+}
+ui()
+}
 for(let id of ['rates','layers'])Array.from($(id).children).forEach((b,j)=>b.onclick=()=>{for(let e of $(id).children)e.classList.toggle('active',e===b);if(id=='rates')speed=4**j;else layer=j;dirty=true})
 function magnify(f){let old=zoom;zoom=clamp(zoom*f,.75,4);dx*=zoom/old;dy*=zoom/old;dirty=true}
 $('plus').onclick=()=>magnify(1.25);$('minus').onclick=()=>magnify(.8);$('home').onclick=fit
@@ -143,12 +198,13 @@ $('panel').setAttribute('aria-expanded',String(!wide));dirty=true
 C.oncontextmenu=e=>e.preventDefault()
 C.onpointerdown=e=>{
 C.setPointerCapture(e.pointerId)
-if(placing){let k=pick?.[Math.floor(e.offsetY*ratio)*back.width+Math.floor(e.offsetX*ratio)];if(k>=0){vx=clamp(k%W,9,W-10);vy=clamp(k/W|0,2,H-3);placing=false;ui()}return}
-points.set(e.pointerId,[e.clientX,e.clientY,e.shiftKey||panMode||e.button!==0])
+if(points.size)for(let p of points.values())p[3]=false
+points.set(e.pointerId,[e.clientX,e.clientY,e.shiftKey||panMode||e.button!==0,placing&&points.size===0,e.clientX,e.clientY])
 }
 C.onpointermove=e=>{
 let p=points.get(e.pointerId);if(!p)return
 let x=e.clientX,y=e.clientY,u=x-p[0],v=y-p[1]
+if(Math.hypot(x-p[4],y-p[5])>6)p[3]=false
 if(points.size>1){
 let q=[...points.values()].find(k=>k!==p),rect=C.getBoundingClientRect()
 let x0=(p[0]+q[0])/2-rect.left-C.clientWidth*.5,y0=(p[1]+q[1])/2-rect.top-C.clientHeight*(.68-.15*Math.sin(pitch))
@@ -159,7 +215,8 @@ else if(p[2]){dx+=u;dy+=v}
 else {yaw+=u*.009;pitch=clamp(pitch+v*.006,.12,1.55)}
 p[0]=x;p[1]=y;dirty=true
 }
-C.onlostpointercapture=C.onpointercancel=C.onpointerup=e=>points.delete(e.pointerId)
+C.onpointerup=e=>{if(placing&&points.get(e.pointerId)?.[3]&&!started)place(e);points.delete(e.pointerId)}
+C.onlostpointercapture=C.onpointercancel=e=>points.delete(e.pointerId)
 function hidden(i){return depth[Math.round(Yp[i])*back.width+Math.round(Xp[i])]>Zp[i]+2}
 let audio,gain
 $('sound').onclick=()=>{if(!audio){audio=new AudioContext();let b=audio.createBuffer(1,audio.sampleRate*4,audio.sampleRate),a=b.getChannelData(0),s=0;for(let i=0;i<a.length;i++)a[i]=s=.98*s+.07*(Math.random()-.5);let src=audio.createBufferSource();src.buffer=b;src.loop=true;gain=audio.createGain();src.connect(gain).connect(audio.destination);src.start();gain.gain.value=0}let on=$('sound').textContent==='Sound off';$('sound').textContent=on?'Sound on':'Sound off';gain.gain.setTargetAtTime(on?.24:0,audio.currentTime,.05)}
@@ -238,42 +295,51 @@ if(roof[i]){let a=s*.84,b=a*(.6+r);rect(x,y,a*1.4,a*.45,'#29251f88');rect(x-a/2,
 for(let q of towns){
 let k=q.x+q.y*W;if(hidden(k))continue;let x=Xp[k]/B,y=Yp[k]/B+16
 g.font='600 12px system-ui';g.textAlign='center';g.lineWidth=3;g.strokeStyle='#142528cb';g.fillStyle=q.hits?'#ffac7b':'white';let label=q.name+(q.hits?' −'+q.hits:'');g.strokeText(label,x,y);g.fillText(label,x,y)}
-let x=Xp[vy*W+vx]/B,y=Yp[vy*W+vx]/B
-if(!started&&!hidden(vy*W+vx)){g.strokeStyle='white';g.lineWidth=1.4;g.beginPath();g.arc(x,y,10,0,tau);g.stroke();g.fillStyle='#ff6735';g.beginPath();g.arc(x,y,5,0,tau);g.fill()}
 $('state').textContent=done?'■  COMPLETE':!started?'●  READY':!run?'Ⅱ  PAUSED':t>=minutes?'●  COOLING':'●  ERUPTING'
 $('time').textContent=Math.floor(t/60)+'h '+String(t%60).padStart(2,'0')+'m';$('area').textContent=(covered*.0009).toFixed(2);$('lost').textContent=killed+' / '+total;$('land').textContent=(built*.09).toFixed(2)
-$('news').textContent=placing?'Select a new vent location':message||(!started?'Vent elevation  '+Math.round(z[vy*W+vx])+' m  ·  '+(frag>.6?'Explosive':frag>.23?'Mixed':'Effusive'):'Lava discharge  '+Math.round(t<minutes?rate:0)+' m³/s')
+$('news').textContent=placing?(notice||('Tap to '+(placing==='add'?'add vent '+(vents.length+1):'move vent '+(selected+1)))):message||(!started?vents.length+(vents.length===1?' vent':' vents')+'  ·  '+(frag>.6?'Explosive':frag>.23?'Mixed':'Effusive'):'Lava discharge  '+Math.round(t<minutes?rate:0)+' m³/s')
 }
-function plume(){let B=ratio
+function plume(){
+let order=vents.map((v,i)=>i).sort((i,j)=>Zp[vents[i].y*W+vents[i].x]-Zp[vents[j].y*W+vents[j].x])
+for(let i of order)emit(i)
+if(!started||!run)for(let i of order){
+let v=vents[i],k=v.y*W+v.x;if(hidden(k))continue
+let x=Xp[k]/ratio,y=Yp[k]/ratio
+g.save();g.lineWidth=2;g.strokeStyle='#fff';g.fillStyle=i===selected?'#ff7949':'#14222b'
+if(mode===4){g.beginPath();for(let j=-7;j<=7;j++)g.lineTo(Xp[k+j]/ratio,Yp[k+j]/ratio);g.stroke()}
+g.beginPath();g.arc(x,y,12,0,tau);g.fill();g.stroke();g.font='bold 13px system-ui';g.textAlign='center';g.fillStyle=i===selected?'#201711':'white';g.fillText(String(i+1),x,y+4);g.restore()
+}}
+function emit(index){let B=ratio
+let {x:vx,y:vy,flow}=vents[index],clockShift=clock+index*.73
 
-let x=Xp[vy*W+vx]/B,y=Yp[vy*W+vx]/B,a=started&&t<minutes,b=a?frag:0,S=scale
+let x=Xp[vy*W+vx]/B,y=Yp[vy*W+vx]/B,a=started&&t<minutes,b=a?frag:0,S=scale*Math.pow(flow/rate,.28)
 function dot(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,tau);g.fill()}
 let rise=Math.min(S*(a?22+60*b:12)*(.32+.68*Math.cos(pitch)),Math.max(20,y-65)),drift=wind*S*.64*Math.cos(yaw)
-if(mode===6&&started){
+if(index===0&&mode===6&&started){
 $('state').textContent+=' · '+Math.round(melted).toLocaleString()+' m³ melted'
 for(let i=0;i<N;i++)if(steam[i]>.05&&rand[i]>.69&&!hidden(i)){
 let p=(clock*.62+rand[i-1])%1;g.globalAlpha=.52*steam[i]*(1-p)
 dot(Xp[i]/B+drift*p*.15,Yp[i]/B-p*S*7,S*(.7+2*p),'#f2fbff')}
 g.globalAlpha=1}
-if(charge>0&&started)$('state').textContent+=' · '+strikes+(strikes===1?' bolt':' bolts')
-if(!started&&!placing&&(mode===6||mode===7))$('news').textContent=mode===6?'Glacial ice · up to 3.2 m thick':'Volcanic lightning · '+(charge>.65?'high':charge?'possible':'unlikely')
+if(index===0&&charge>0&&started)$('state').textContent+=' · '+strikes+(strikes===1?' bolt':' bolts')
+if(vents.length===1&&!started&&!placing&&(mode===6||mode===7))$('news').textContent=mode===6?'Glacial ice · up to 3.2 m thick':'Volcanic lightning · '+(charge>.65?'high':charge?'possible':'unlikely')
 if(done||started&&!a)return
 if(a&&b>.27){
 for(let j=0;j<115;j++){
-let p=(clock*.15+rand[j+610])%1,q=rand[j+880]-.5,r=S*(1.6+p*p*15*b)
+let p=(clockShift*.15+rand[j+610])%1,q=rand[j+880]-.5,r=S*(1.6+p*p*15*b)
 g.globalAlpha=Math.min(.82,(1-p)*5)
 dot(x+drift*p*p+q*r*3,y-p*rise,r,rand[j]>.6?'#535363':rand[j]>.3?'#393847':'#686474')
 }g.globalAlpha=1}
 
 for(let j=0;j<90;j++){
-let p=(clock*.24+rand[j])%1,r=(1.2+p*(a?6+b*18:2))*S
+let p=(clockShift*.24+rand[j])%1,r=(1.2+p*(a?6+b*18:2))*S
 let xx=x+drift*p*p+(rand[j+90]-.5)*r*2,yy=y-p*rise
 g.globalAlpha=(1-p)*(a?.32:.12)
 dot(xx,yy,r,b>.25?(j%2?'#514946':'#827976'):'#ece8da')}
 g.globalAlpha=1
-if(a){lightning(x,y,rise,drift,S);
+if(a){if(index===strikes%vents.length)lightning(x,y,rise,drift,S);
 if(hidden(vy*W+vx))return;let rad=12*S,gr=g.createRadialGradient(x,y,0,x,y,rad);gr.addColorStop(0,'#ffb62fbb');gr.addColorStop(1,'#ff4e0000');dot(x,y,rad,gr)
-for(let j=0;j<110;j++){let p=(clock*(.55+rand[j]) +rand[j+240])%1;dot(x+S*(rand[j+400]-.5)*p*18,y-S*(4*p*(1-p)*(4+rand[j+300]*(12+b*32))-p*p*5),S*(.12+rand[j]*.28),j%3?'#ff6322':'#ffdf66')}
+for(let j=0;j<110;j++){let p=(clockShift*(.55+rand[j]) +rand[j+240])%1;dot(x+S*(rand[j+400]-.5)*p*18,y-S*(4*p*(1-p)*(4+rand[j+300]*(12+b*32))-p*p*5),S*(.12+rand[j]*.28),j%3?'#ff6322':'#ffdf66')}
 }}
 let last=0,acc=0,paint=0
 function frame(now){let dt=Math.min(.15,(now-last)/1000);last=now
