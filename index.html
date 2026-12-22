@@ -46,7 +46,7 @@ select{font-size:16px}input[type=range]{height:34px;background-size:100% 5px;bac
 #tabs{display:flex;gap:4px;margin-left:10px}#tabs .active{color:#ff9c75!important;background:#422d25!important;border-color:#985438}#preset{flex:1}#dice,#backMap{padding:6px;min-width:38px;font-size:18px}#backMap:disabled{opacity:.35}
 @media(max-width:980px){#net{display:none}header{gap:5px}header button{padding:6px 8px}#tabs{margin:0}}
 @media(max-width:730px){header svg,header strong{display:none}header button{min-width:0;font-size:11px;padding:5px}#tabs{gap:2px;margin:0}header{gap:3px;padding:0 4px}}
-@media(max-width:480px){header{height:auto;min-height:82px;flex-wrap:wrap;justify-content:center;padding:4px}#tabs{width:100%;justify-content:center}header button{min-height:34px;padding:4px 9px}#panel{margin:0}#view nav button{font-size:10px;padding:4px}#name b{font-size:12px}#state{max-width:120px}#name{max-width:125px}#sound{display:flex}}</style><header><svg width="35" height="32" viewBox="0 0 36 32" fill="#ff7949"><path d="M0 29 13 8h9l14 21H24l-7-12-3 5h3l4 7zm14-25-4-3 6 1 2 4 3-6 4 1-5 5h-5z"/></svg><strong>CALDERA</strong><div id=tabs><button id=volcano>Volcanos</button><button id=mount>Slides</button><button id=sea>Quakes</button></div><button id=panel aria-expanded=true>Hide settings</button><span id=net></span><button id=sound>Sound off</button><button onclick="document.getElementById('help').showModal()">Guide</button></header>
+@media(max-width:480px){header{height:auto;min-height:82px;flex-wrap:wrap;justify-content:center;padding:4px}#tabs{width:100%;justify-content:center}header button{min-height:34px;padding:4px 9px}#panel{margin:0}#view nav button{font-size:10px;padding:4px}#name b{font-size:12px}#state{max-width:120px}#name{max-width:125px}#sound{display:flex}}</style><header><svg width="35" height="32" viewBox="0 0 36 32" fill="#ff7949"><path d="M0 29 13 8h9l14 21H24l-7-12-3 5h3l4 7zm14-25-4-3 6 1 2 4 3-6 4 1-5 5h-5z"/></svg><strong>CALDERA</strong><div id=tabs><button id=volcano>Volcanos</button><button id=mount>Slides</button><button id=sea>Quakes</button></div><button id=panel aria-expanded=true>Hide settings</button><span id=net></span><button id=star title="Save world" aria-label="Save world">☆</button><button id=crew aria-label="Explorer log"></button><button id=sound>Sound off</button><button onclick="document.getElementById('help').showModal()">Guide</button></header>
 <main><aside><section><h4>Scenario</h4><div class=row><select aria-label="Scenario" id=preset><option>Island arc</option><option>Shield volcano</option><option>Caldera lake</option><option>Submarine vent</option><option>Coastal fissure</option><option>Plug dome</option><option>Glacial eruption</option><option>Volcanic lightning</option></select><button id=backMap title="Previous landscape" aria-label="Previous landscape">↶</button><button id=dice title="Generate new terrain" aria-label="Generate new terrain">⚄</button></div>
 <div id=vents><div class=row><h4 id=count>Vents</h4><button id=add>+ Add vent</button></div>
 <div class=row style="margin-top:9px"><select id=source aria-label="Selected vent"></select><button id=locate>Move</button><button id=remove>Remove</button></div>
@@ -96,7 +96,7 @@ select{font-size:16px}input[type=range]{height:34px;background-size:100% 5px;bac
 #tabs{display:flex;gap:4px;margin-left:12px}#tabs .active{color:#ff9c75!important;background:#422d25!important;border-color:#985438}.base{display:flex;gap:8px}#move{width:100%;margin-top:12px}#move.on{color:coral;border-color:coral}#forecast{min-height:65px}#news{max-width:72%}#guide{display:none}@media(max-width:1100px){nav{top:70px}}@media(max-width:730px){header svg,header strong{display:none}#tabs{margin:0}header button{min-width:0;padding:4px}nav{top:6px}#name b{font-size:11px}#name{max-width:119px}#news{max-width:95%}footer .micro{font-size:8px}footer b{font-size:11px}#rates button{min-width:30px}#rates{margin:0}#view{min-height:190px}}@media(max-width:380px){#sound{display:none}}#preset{flex:1}#dice,#backMap{padding:6px;min-width:38px;font-size:18px}#backMap:disabled{opacity:.35}#tabs{display:flex;gap:4px;margin-left:10px}#tabs .active{color:#ff9c75!important;background:#422d25!important;border-color:#985438}#preset{flex:1}#dice,#backMap{padding:6px;min-width:38px;font-size:18px}#backMap:disabled{opacity:.35}
 @media(max-width:980px){#net{display:none}header{gap:5px}header button{padding:6px 8px}#tabs{margin:0}}
 @media(max-width:730px){header svg,header strong{display:none}header button{min-width:0;font-size:11px;padding:5px}#tabs{gap:2px;margin:0}header{gap:3px;padding:0 4px}}
-@media(max-width:480px){header{height:auto;min-height:82px;flex-wrap:wrap;justify-content:center;padding:4px}#tabs{width:100%;justify-content:center}header button{min-height:34px;padding:4px 9px}#panel{margin:0}#view nav button{font-size:10px;padding:4px}#name b{font-size:12px}#state{max-width:120px}#name{max-width:125px}#sound{display:flex}}</style><header><svg width="35" height="32" viewBox="0 0 36 32" fill="#ff7949"><path d="M0 29 13 8h9l14 21H24l-7-12-3 5h3l4 7zm14-25-4-3 6 1 2 4 3-6 4 1-5 5h-5z"/></svg><strong>CALDERA</strong><div id=tabs><button id=volcano>Volcanos</button><button id=mount>Slides</button><button id=sea>Quakes</button></div><button id=panel aria-expanded=true>Hide settings</button><span id=net></span><button id=sound>Sound off</button><button onclick="document.getElementById('help').showModal()">Guide</button></header>
+@media(max-width:480px){header{height:auto;min-height:82px;flex-wrap:wrap;justify-content:center;padding:4px}#tabs{width:100%;justify-content:center}header button{min-height:34px;padding:4px 9px}#panel{margin:0}#view nav button{font-size:10px;padding:4px}#name b{font-size:12px}#state{max-width:120px}#name{max-width:125px}#sound{display:flex}}</style><header><svg width="35" height="32" viewBox="0 0 36 32" fill="#ff7949"><path d="M0 29 13 8h9l14 21H24l-7-12-3 5h3l4 7zm14-25-4-3 6 1 2 4 3-6 4 1-5 5h-5z"/></svg><strong>CALDERA</strong><div id=tabs><button id=volcano>Volcanos</button><button id=mount>Slides</button><button id=sea>Quakes</button></div><button id=panel aria-expanded=true>Hide settings</button><span id=net></span><button id=star title="Save world" aria-label="Save world">☆</button><button id=crew aria-label="Explorer log"></button><button id=sound>Sound off</button><button onclick="document.getElementById('help').showModal()">Guide</button></header>
 <main><aside><section><h4>Scenario</h4><div class=row><select aria-label="Scenario" id=preset></select><button id=backMap title="Previous landscape" aria-label="Previous landscape">↶</button><button id=dice title="New landscape">⚄</button></div>
 <button id=move></button><hr><h4 id=kind></h4><div id=inputs></div><hr><h4>Environment</h4><div id=env></div><hr><div id=forecast></div></section><div class=base><button id=go></button><button id=reset>Reset</button></div></aside>
 <article><div id=view><canvas id=map></canvas><div id=name><b id=title></b><div id=state></div></div><nav id=layers><button class=active>Terrain</button><button>Impact</button><button>Contours</button></nav><div id=cam class="float row"><button class=active id=orbit>Orbit</button><button id=pan>Pan</button><span id=angle></span></div><div id=zoom class=float><button id=plus>+</button><button id=home title="Fit island">⌾</button><button id=minus>−</button></div><div id=news></div></div>
@@ -107,12 +107,240 @@ select{font-size:16px}input[type=range]{height:34px;background-size:100% 5px;bac
 <b>Mountain</b><p>Move the release uphill. Powder picks up speed on steep slopes. Water helps mud follow channels farther down the valley. Try the same run with more trees.</p>
 <b>Coast</b><p>Compare the same earthquake under a town and under the sea. Lifting the seabed pushes water outwards. Sideways slip alone produces no tsunami here. Watch for a second wave.</p>
 <b>Impact view</b><p>Gold marks the path, red marks strong shaking or deep debris, and cyan marks flooding. Contours are 100 m apart. Area counts affected land. Homes hit counts each damaged building once.</p><p>These are simplified experiments with exaggerated heights and compressed time. Distances, speeds, damage and wave heights are illustrative.</p></dialog>
-</template><script>
+</template><style>
+#crew{padding:4px 9px;gap:7px;height:40px;min-height:40px}
+#crew span{max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#star{font-size:22px;padding:0;width:40px;height:40px;min-height:40px;color:#ffc16e}
+#crew svg,.badgeArt{flex:none;width:28px;height:28px;image-rendering:pixelated}
+#log{padding:0;width:min(560px,95vw);max-height:90dvh;overflow:auto;overscroll-behavior:contain;background:#151f26;box-shadow:0 22px 80px #0008}
+#log::backdrop{background:#040a10aa;backdrop-filter:blur(3px)}
+#log .head,#log .item,#log .tools{display:flex;align-items:center;gap:10px}
+#log .head{padding:18px 20px;background:#202e38;border-bottom:1px solid var(--b)}
+#log .head svg{width:46px;height:46px}
+#log .who{font-size:19px;font-weight:700;overflow-wrap:anywhere}
+#log .menu{display:flex;gap:3px;overflow:auto;padding:10px 12px 0}
+#log .menu button{background:none;border-color:transparent;color:#b4c1ca;flex:1;padding:7px}
+#log .menu button[aria-pressed=true]{background:#382b25;border-color:#975539;color:#ffab82}
+#log .page{padding:18px 20px 22px}
+#log .scores{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 19px}
+#log .score{background:#21303a;padding:11px 13px;border-radius:8px;font-size:12px;color:#c2d2dc}
+#log .score b{display:block;font:600 20px ui-monospace,monospace;color:#fff}
+#log .item{padding:10px 0;border-top:1px solid #334049;overflow-wrap:anywhere}
+#log .grow{flex:1;min-width:0}
+#log .sub{color:#acbec9;font-size:12px}
+#log .gold{color:#ffbf71}
+#log h4{margin:12px 0 8px}
+#log .primary{background:var(--o);border-color:var(--o);color:#20140e}
+#log input[type=text]{width:100%;height:44px;appearance:auto;background:#0f181e;border:1px solid #50606b;color:white;font:16px system-ui;padding:8px 11px;margin:6px 0 14px}
+#log .faces{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:16px}
+#log .faces button{padding:8px}
+#log .faces svg{width:42px;height:42px}
+#log .faces [aria-pressed=true]{border-color:coral;background:#483226}
+#log .tools{flex-wrap:wrap;margin-top:14px}
+#log button{min-height:40px}
+#log .warn,#crew.warn{color:#ffb58d;border-color:#dc7048}
+#log .item button{padding:8px}
+#note{position:fixed;left:50%;transform:translateX(-50%);bottom:15%;width:max-content;max-width:92vw;background:#101a22f5;color:#fff3da;border:1px solid #8f6545;border-radius:10px;padding:11px 16px;pointer-events:none;z-index:20;box-shadow:0 6px 22px #0005}
+@media(max-width:1180px){body #net{display:none}}
+@media(max-width:1000px){body header strong,body header>svg{display:none}body header{gap:5px}body #tabs{margin:0}#crew span{max-width:60px}}
+@media(max-width:830px){#crew span{display:none}body header button{padding:5px 7px}}
+@media(max-width:620px){body header{height:auto;min-height:84px;flex-wrap:wrap;justify-content:center;gap:4px;padding:4px}body #tabs{width:100%;justify-content:center}body #panel{margin:0}body header button{font-size:11px;padding:5px 7px;min-height:34px}body #crew,body #star{width:36px;min-width:36px;height:36px;min-height:36px;padding:2px}#log .menu button{font-size:12px;padding:5px}#log .page{padding:12px}#log .menu{padding:8px 6px 0}}
+@media(min-width:621px) and (max-width:740px){body header{gap:3px}body header button{font-size:11px;padding:5px}body #crew,body #star{min-width:36px;width:36px;padding:1px}}
+#crew.warn:after{content:'!';color:#ffac79}#log .page h2{font-size:20px}#log .faces svg{max-width:100%}
+</style>
+<dialog id="log" aria-label="Explorer log"></dialog><div id="note" role="status" hidden></div><input hidden type="file" accept=".json,application/json" id="backupFile">
+<script>
+const by=id=>document.getElementById(id),book=by('log'),key='caldera.explorers',version=1
+const tabs={volcano:'Volcanos',mount:'Slides',sea:'Quakes'},links={volcano:'#volcano',mount:'#mountain',sea:'#coast'}
+const medals=[
+ ['First eruption','Start a volcanic eruption.'],['Double trouble','Erupt from two or more vents.'],['Land maker','Cool lava into new land above sea level.'],['Fire and ice','Melt ice with lava.'],['Storm cloud','See lightning in an ash plume.'],['Snow surfer','Start an avalanche.'],['Mud runner','Start a mudslide.'],['Ground shaker','Trigger an earthquake.'],['Wave watcher','Make a tsunami.'],['Field explorer','Try all three simulators.']
+]
+const faces=['Fox','Polar bear','Frog','Panda','Owl','Tiger','Penguin','Corgi']
+function icon(i){
+ const [coat,tip,bg]=[['#fa8748','#76372c','#2c4d56'],['#f1f8ff','#9cc2d2','#44607a'],['#8fcb60','#d2f591','#335548'],['#edece0','#24303e','#577678'],['#cb8153','#714732','#41405b'],['#ffac40','#58302d','#654037'],['#344259','#181f29','#5d8393'],['#dfa159','#f9d2aa','#535272']][i]
+ const ink='#14222c',snow='#fff4d7'
+ let b=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`
+ let art=b(0,0,16,16,bg)
+ for(let x of [2,10])art+=b(x,2,4,5,i===3?tip:coat)+b(x+1,3,2,3,tip)
+ art+=b(2,5,12,8,coat)+b(1,7,14,5,coat)+b(4,12,8,2,coat)
+ if(i===5)for(let x of [5,7,10])art+=b(x,5,1,2,tip)
+ if(i===7)art+=b(8,5,6,7,snow)+b(10,2,4,4,snow)
+ if(i===6)art+=b(2,2,12,5,bg)+b(4,3,8,5,coat)
+ for(let x of [4,10]){
+ if([3,4,6].includes(i))art+=b(x-1,7,4,4,i===3?tip:snow)
+ art+=b(x,8,2,2,i===3?snow:ink)
+ }
+ art+=b(5,11,6,2,i===2?tip:snow)+b(7,10,2,2,i===4||i===6?'#ffad37':ink)
+ return `<svg class="badgeArt" aria-hidden="true" viewBox="0 0 16 16" shape-rendering="crispEdges">${art}</svg>`
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+const fresh=(name='Explorer',face=0)=>({name,face,counts:[0,0,0,0],records:[0,0,0,0],earned:{},last:{},stars:[],tab:'volcano'})
+let db={format:'Caldera',version,selected:0,players:[fresh()]},raw=null,blocked='',timer,engine,toastTimer
+const player=()=>db.players[db.selected]
+function ensure(ok){if(!ok)throw Error('Invalid backup')}
+const int=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b
+const label=(s,n)=>typeof s==='string'&&s.trim().length>0&&s.length<=n
+function checkWorld(w){
+ ensure(w&&typeof w.tab==="string"&&Object.hasOwn(tabs,w.tab)&&int(w.seed,1,2147483647)&&int(w.shape,0,5)&&int(w.mode,0,7)&&int(w.layer,0,2)&&[1,4,16].includes(w.speed)&&Array.isArray(w.p))
+ const lava=w.tab==='volcano'
+ let limits=lava?[[700,1250],[0,7],[50,5000],[1,48],[-60,60],[-100,100],[0,8]]:w.tab==='mount'?[[1,9],[6,38],[0,100],[30,100],[0,100]]:[[5,9.5],[5,100],[0,15],[-2,3],[0,100]]
+ ensure(w.p.length===limits.length&&w.p.every((v,i)=>Number.isFinite(v)&&v>=limits[i][0]&&v<=limits[i][1]))
+ if(lava){
+ ensure(int(w.rock,0,3)&&int(w.moist,0,100)&&int(w.p[6],0,8)&&Array.isArray(w.vents)&&int(w.vents.length,1,8)&&w.vents.every(v=>int(v.x,9,190)&&int(v.y,4,165)&&int(v.w,1,10)))
+ }else ensure(int(w.origin,0,33999)&&w.origin%200>=3&&w.origin%200<=196&&w.origin>=600&&w.origin<33400&&(w.mode<4)===(w.tab==='mount'))
+ return w
+}
+const migrations={}
+function decode(str){
+ ensure(str.length<=4000000)
+ let data=JSON.parse(str)
+ ensure(data.format==="Caldera"&&int(data.version,1,version))
+ while(data.version<version){let previous=data.version;data=migrations[previous](data);ensure(data.version===previous+1)}
+ ensure(data.format==='Caldera'&&data.version===version&&Array.isArray(data.players)&&data.players.length&&int(data.selected,0,data.players.length-1))
+ for(let p of data.players){
+ ensure(label(p.name,22)&&int(p.face,0,7)&&typeof p.tab==="string"&&Object.hasOwn(tabs,p.tab))
+ for(let a of [p.counts,p.records])ensure(Array.isArray(a)&&a.length===4&&a.every(n=>Number.isFinite(n)&&n>=0))
+ ensure(p.earned&&typeof p.earned==='object'&&!Array.isArray(p.earned)&&Object.entries(p.earned).every(([i,t])=>int(+i,0,medals.length-1)&&int(t,1,8640000000000000)))
+ ensure(p.last&&typeof p.last==='object'&&!Array.isArray(p.last)&&Array.isArray(p.stars))
+ for(let [tab,w] of Object.entries(p.last))ensure(checkWorld(w).tab===tab)
+ for(let f of p.stars)ensure(label(f.name,40)&&checkWorld(f.world))
+ }
+ return data
+}
+try{raw=localStorage.getItem(key);if(raw!==null)db=decode(raw)}catch{blocked='Could not read this save. Existing data is untouched.'}
+function notice(msg){by('note').textContent=msg;by('note').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>by('note').hidden=true,3300)}
+function flush(){
+ clearTimeout(timer);timer=null
+ if(blocked)return false
+ try{
+ let next=JSON.stringify(db)
+ if(next===raw)return true
+ if(localStorage.getItem(key)!==raw)throw Error('conflict')
+ localStorage.setItem(key,next);raw=next;return true
+ }catch(e){
+ blocked=e.message==='conflict'?'Another tab changed your save. Reload before continuing.':'Storage unavailable. Export a backup before closing.'
+ badge();notice(blocked);return false
+ }
+}
+function queue(){if(!timer)timer=setTimeout(()=>{timer=null;flush()},400)}
+function badge(){
+ if(!by('crew'))return
+ let p=player()
+ by('crew').innerHTML=icon(p.face)+`<span>${blocked?'Save error':esc(p.name)}</span>`
+ by('crew').classList.toggle('warn',!!blocked)
+ by('crew').title=blocked||'Explorer log • '+p.name
+ by('star').textContent=engine&&p.stars.some(f=>same(f.world,engine.read()))?'★':'☆'
+}
+function same(a,b){return JSON.stringify(a)===JSON.stringify(b)}
+function remember(){
+ if(!engine)return
+ let p=player(),w=engine.read()
+ if(!same(p.last[active],w)||p.tab!==active){p.last[active]=w;p.tab=active;badge();queue()}
+}
+function earn(id){
+ let p=player()
+ if(p.earned[id])return
+ p.earned[id]=Date.now();notice('★  '+medals[id][0]);queue()
+}
+function begin(kind){
+ remember()
+ let p=player();p.counts[kind]++
+ earn([0,5,6,7][kind])
+ if(kind===0&&p.last.volcano.vents.length>1)earn(1)
+ if(p.counts[0]&&p.counts[3]&&(p.counts[1]||p.counts[2]))earn(9)
+ flush()
+}
+function best(i,n){let p=player();if(n>p.records[i]){p.records[i]=n;queue()}}
+for(let ev of ['input','change','click','pointerup'])document.addEventListener(ev,e=>{if(by('game').contains(e.target))remember()})
+window.addEventListener('pagehide',()=>{remember();flush()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden){remember();flush()}})
+
+function openLog(section=0,msg=''){
+ remember();flush()
+ let p=player(),score=(v,l)=>`<div class="score"><b>${v}</b>${l}</div>`,row=(title,sub,buttons='',art='')=>`<div class="item">${art}<div class="grow"><b>${esc(title)}</b><div class="sub">${esc(sub)}</div></div>${buttons}</div>`
+ let content='',num=n=>n.toLocaleString('en-CA',{maximumFractionDigits:2})
+ let btn=(act,label,style='')=>`<button class="${style}" data-act="${act}">${label}</button>`
+ if(section===0){
+ content=`<div class="scores">${p.counts.map((n,i)=>score(num(n),['Eruptions','Avalanches','Mudslides','Earthquakes'][i])).join('')}</div><h4>Personal records</h4><div class="scores">${p.records.map((n,i)=>score(n?num(n)+[' km²',' ha',' km/h',' m'][i]:'—',['Largest lava flow','Most new land','Fastest slide','Highest wave'][i])).join('')}</div><h4>Discoveries · ${Object.keys(p.earned).length} / ${medals.length}</h4>`
+ content+=medals.map(([name,hint],i)=>row(name,p.earned[i]?new Date(p.earned[i]).toLocaleDateString('en-CA')+' · '+hint:hint,'',`<b class="${p.earned[i]?'gold':'sub'}">${p.earned[i]?'★':'◇'}</b>`)).join('')
+ }else if(section===1){
+ let w=engine.read(),exists=p.stars.some(f=>same(f.world,w))
+ content=`<div class="tools">${btn('save',exists?'★ Saved · rename':'☆ Save this world','primary')}</div><p>Worlds reopen at the start with the same landscape, settings and starting points. Your latest setup in each tab saves automatically.</p><h4>Favourite worlds · ${p.stars.length}</h4>`
+ content+=p.stars.map((f,i)=>row(f.name,tabs[f.world.tab]+' · '+scenarioNames[f.world.tab][f.world.mode%scenarioNames[f.world.tab].length],btn('load'+i,'Play')+btn('drop'+i,'Remove'))).join('')||'<p>Tap ☆ beside your avatar to keep a world here.</p>'
+ }else if(section===2){
+ content=`<h4>Choose an explorer</h4>`+db.players.map((q,i)=>row(q.name,`${Object.keys(q.earned).length} discoveries · ${q.stars.length} worlds`,i===db.selected?btn('edit','Edit'):btn('switch'+i,'Switch'),icon(q.face))).join('')+`<div class="tools">${btn('new','+ Add explorer','primary')}</div><p>Each explorer has separate records, worlds and discoveries. Switching ends the current run.</p>`
+ }else {
+ content=`<h4>Saved on this device</h4><p>Progress stays in this browser or installed app. It can disappear if website data is cleared. Save a copy to Files to take it to another device.</p><div class="tools">${btn('export','Export backup','primary')}${btn('import','Import backup')}</div><p>Exports include all explorers and their worlds. Imports add copies and leave your current explorers untouched.</p><hr>${btn('reset','Reset my progress','warn')}<p>Only resets the selected explorer.</p>`
+ }
+ book.innerHTML=`<div class="head">${icon(p.face)}<div class="grow"><div class="micro">Explorer log</div><div class="who">${esc(p.name)}</div></div>${btn('edit','Edit')}${btn('close','Close')}</div><div class="menu">${['Progress','Worlds','Explorers','Backup'].map((name,i)=>`<button data-act="tab${i}" aria-pressed="${i===section}">${name}</button>`).join('')}</div><div class="page">${blocked?`<p class="warn">${esc(blocked)}</p>`:''}${msg?`<p role="status" class="gold">${esc(msg)}</p>`:''}${content}</div>`
+ if(!book.open)book.showModal()
+ book.scrollTop=0
+}
+const scenarioNames={volcano:['Island arc','Shield volcano','Caldera lake','Submarine vent','Coastal fissure','Plug dome','Glacial eruption','Volcanic lightning'],mount:['Powder avalanche','Wet avalanche','Forest mudslide','Flash mudslide'],sea:['Offshore uplift','Inland fault','Sideways slip','Great tsunami']}
+function form(title,copy,value,action,button,face=-1){
+ book.querySelector('.page').innerHTML=`<form><h2>${esc(title)}</h2><p>${esc(copy)}</p>${face>=0?`<div class="faces">${faces.map((name,i)=>`<button type="button" aria-label="${name}" aria-pressed="${face===i}" data-avatar="${i}">${icon(i)}</button>`).join('')}</div>`:''}${value!==null?`<label>${button==='Reset'?'Type RESET to confirm':face>=0?'Explorer nickname':'World name'}<input type="text" maxlength="${face>=0?22:40}" required autocomplete="off" value="${esc(value)}"></label>`:''}<div class="tools"><button class="primary">${button}</button><button type="button" data-act="tab${face>=0?2:button==='Reset'?3:1}">Cancel</button></div></form>`
+ let f=book.querySelector('form'),input=f.querySelector('input')
+ for(let b of f.querySelectorAll('[data-avatar]'))b.onclick=()=>{face=+b.dataset.avatar;for(let el of f.querySelectorAll('[data-avatar]'))el.setAttribute('aria-pressed',String(el===b))}
+ f.onsubmit=e=>{e.preventDefault();let name=input?.value.trim();if(input&&(!name||button==='Reset'&&name!=='RESET')){input.setCustomValidity(button==='Reset'?'Enter RESET':'Enter a name');input.reportValidity();return}action(name,face)}
+ if(input){input.oninput=()=>input.setCustomValidity('');input.select()}
+ book.scrollTop=0
+}
+function playSaved(tab){
+ book.close();flush()
+ if(location.hash!==links[tab])location.hash=links[tab]
+ active=null;route()
+}
+function saveStar(){
+ openLog(1)
+ let p=player(),w=engine.read(),f=p.stars.find(f=>same(f.world,w))
+ form(f?'Rename world':'Save world','Keep this starting setup for another experiment.',f?.name||by('title').textContent,name=>{
+ if(f)f.name=name;else p.stars.unshift({world:w,name})
+ let ok=flush();badge();book.close();notice(ok?'★  '+name+' saved':blocked)
+ },'Save')
+}
+book.onclick=e=>{
+ let act=e.target.closest('button')?.dataset.act
+ if(!act)return
+ let i=Number(act.match(/\d+$/)?.[0]),p=player()
+ if(act==='close')book.close()
+ if(act.startsWith('tab'))openLog(i)
+ if(act==='save')saveStar()
+ if(act==='edit'||act==='new'){
+ let add=act==='new'
+ form(add?'New explorer':'Edit explorer','Pick a pixel pal and a nickname.',add?'':p.name,(name,face)=>{
+ if(add){db.players.push(fresh(name,face));db.selected=db.players.length-1;playSaved(active)}
+ else{p.name=name;p.face=face;badge();openLog(2)}
+ },add?'Create':'Save',add?db.players.length%8:p.face)
+ }
+ if(act.startsWith('switch')){db.selected=i;playSaved(player().tab)}
+ if(act.startsWith('load')){let w=p.stars[i].world;p.last[w.tab]=w;playSaved(w.tab)}
+ if(act.startsWith('drop'))form('Remove world?',p.stars[i].name+' will leave your favourites.',null,()=>{p.stars.splice(i,1);badge();openLog(1)},'Remove')
+ if(act==='reset')form('Reset '+p.name+'?', 'Clears your records, discoveries, saved worlds and settings. Export a backup first if you want to keep them.','',()=>{db.players[db.selected]=fresh(p.name,p.face);playSaved(active)},'Reset')
+ if(act==='export'){
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='Caldera-'+new Date().toISOString().slice(0,10)+'.json';book.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+ }
+ if(act==='import')by('backupFile').click()
+}
+by('backupFile').onchange=async e=>{
+ let file=e.target.files[0];e.target.value='';if(!file)return
+ try{
+ ensure(file.size<4000000)
+ let data=decode(await file.text())
+ form('Import explorers?',`Add ${data.players.length} explorer(s) as separate copies? Your current progress stays here.`,null,()=>{
+ let n=db.players.length
+ for(let p of data.players){if(db.players.some(q=>q.name===p.name))p.name=p.name.slice(0,15)+' (copy)';db.players.push(p)}
+ if(!flush()){db.players.length=n;openLog(3,'Could not save import.');return}
+ openLog(2,'Import complete. Choose an explorer to play.')
+ },'Import')
+ }catch{openLog(3,'This file is not a supported Caldera backup. No changes were made.')}
+}
+
+
 let offlineLabel='Online only',dispose,active
 function route(){
 const tab=location.hash==='#coast'?'sea':location.hash==='#mountain'?'mount':'volcano'
 if(active===tab)return
-if(dispose)dispose()
+if(dispose)dispose();engine=null;if(book.open)book.close()
 active=tab
 document.body.classList.remove('wide')
 document.getElementById('game').replaceChildren(document.getElementById(tab==='volcano'?'lavaUI':'hazardUI').content.cloneNode(true))
@@ -124,6 +352,7 @@ btn.classList.toggle('active',id===tab)
 btn.setAttribute('aria-pressed',String(id===tab))
 }
 dispose=tab==='volcano'?volcanic():hazards()
+by('crew').onclick=()=>openLog();by('star').onclick=saveStar;remember();badge();if(blocked)notice(blocked)
 }
 function volcanic(){
 let raf
@@ -269,6 +498,7 @@ solid[i]+=freeze;mol[i]=m-freeze
 if(wet&&z[i]+solid[i]>0){if(!built++)message='New land above sea level'}
 if(mol[i]>.01)active++
 }
+best(0,covered*.0009);best(1,built*.09);if(built)earn(2);if(melted)earn(3)
 if(t===minutes)message='Vent closed · residual lava is cooling'
 if(t>=minutes&&(!active||t>minutes+1500)){run=false;done=true;message='Run complete · '+towns.filter(q=>q.hits).length+' settlements reached';ui()}
 dirty=true
@@ -300,7 +530,7 @@ $('backMap').disabled=started||maps.length===1
 C.style.cursor=placing?'crosshair':'grab';$('reset').disabled=false;$('quickGo').textContent=done?'New run':run?'Pause':started?'Resume':'Start';dirty=true
 }
 $('go').parentElement.classList.add('row');$('go').insertAdjacentHTML('afterend','<button id=reset title="Reset simulation" style="height:43px">Reset</button>')
-$('reset').onclick=()=>{reset();fit()};$('go').onclick=()=>{if(done)return reset();placing=false;started=true;run=!run;ui()}
+$('reset').onclick=()=>{reset();fit()};$('go').onclick=()=>{if(done)return reset();if(!started)begin(0);placing=false;started=true;run=!run;ui()}
 function placement(action){notice='';placing=placing===action?false:action;ui()}
 $('add').onclick=()=>placement('add')
 $('locate').onclick=()=>placement('move')
@@ -481,8 +711,8 @@ for(let j=0;j<110;j++){let p=(clockShift*(.55+rand[j]) +rand[j+240])%1;dot(x+S*(
 }}
 let last=0,acc=0,paint=0
 function frame(now){let dt=Math.min(.15,(now-last)/1000);last=now
-if($("help").open){raf=requestAnimationFrame(frame);return}if(!started||run)clock+=dt
-if(run&&charge&&t<minutes){stormTime+=dt;if(stormTime>=nextBolt){strikes++;boltTime=clock;nextBolt=stormTime+(.95+rand[strikes%N]*1.35)/charge}}
+if(book.open||$("help").open){raf=requestAnimationFrame(frame);return}if(!started||run)clock+=dt
+if(run&&charge&&t<minutes){stormTime+=dt;if(stormTime>=nextBolt){strikes++;earn(4);boltTime=clock;nextBolt=stormTime+(.95+rand[strikes%N]*1.35)/charge}}
 if(run){acc+=dt*6*speed;while(acc>=1&&run){step();acc--}}
 if((dirty||!started||run)&&now-paint>40){render();plume();paint=now;dirty=false}
 raf=requestAnimationFrame(frame)}
@@ -509,7 +739,20 @@ for(let [width,c] of [[8,'#9352ff55'],[4,'#bb9aff99'],[1.5,'#ffffff']]){g.lineWi
 g.restore()
 }
 
-preset();raf=requestAnimationFrame(frame)
+preset()
+let saved=player().last.volcano
+if(saved){
+ shape=saved.shape;seed=saved.seed;maps=[[shape,seed]]
+ $('preset').selectedIndex=saved.mode;mode=saved.mode
+ $('rock').selectedIndex=saved.rock;chemistry()
+ saved.p.forEach((v,i)=>$('s'+i).value=v)
+ $('moist').value=saved.moist
+ vents=saved.vents.map(v=>({...v}));selected=0;update();generate(true);fit()
+}
+engine={read:()=>({tab:'volcano',shape,seed,mode,p:params.slice(),rock:$('rock').selectedIndex,moist:+$('moist').value,vents:vents.map(({x,y,w})=>({x,y,w})),speed,layer})}
+if(saved){$('rates').children[[1,4,16].indexOf(saved.speed)].click();$('layers').children[saved.layer].click()}
+raf=requestAnimationFrame(frame)
+
 
 return ()=>{cancelAnimationFrame(raf);if(audio)audio.close();window.onresize=null}
 }
@@ -746,7 +989,7 @@ if(p.x>2&&p.y>2&&p.x<197&&p.y<167)live.push(p)
 }
 particles=live
 for(let i=0;i<N;i++)if(mol[i])hit(i,min(1,mol[i]+solid[i]),mol[i]+solid[i]>.3)
-if(!live.length)done=true
+best(2,peak);if(!live.length)done=true
 }
 function quake(){
 distance.fill(1e6);distance[origin]=0
@@ -779,7 +1022,7 @@ peak=max(peak,height)
 if(wave[i]>.18&&z[i]>0){flood[i]=1;hit(i,wave[i]*.4,wave[i]>1+P[4]*.025)}
 }
 }
-if(t>=(amp?206:45)){done=true;wave.fill(0)}
+best(3,peak);if(peak>.01)earn(8);if(t>=(amp?206:45)){done=true;wave.fill(0)}
 }
 function paint(i,c,r,v){
 if(layer===1&&impact[i])return flood[i]?rgb(52,198,224):rgb(255,198-139*clamp(impact[i]),61)
@@ -888,7 +1131,7 @@ $('move').onclick=()=>{placing=!placing;notice='';ui()}
 $('reset').onclick=reset
 $('go').onclick=()=>{
 if(done)reset()
-if(!started){placing=false;started=true;seaMode?quake():release()}
+if(!started){begin(seaMode?3:mud?2:1);placing=false;started=true;seaMode?quake():release()}
 run=!run;ui()
 }
 $('preset').onchange=e=>setup(seaMode,e.target.selectedIndex)
@@ -898,9 +1141,19 @@ for(let id of ['layers','rates'])Array.from($(id).children).forEach((b,j)=>b.onc
 for(let k of $(id).children)k.classList.toggle('active',k===b)
 if(id==='layers')layer=j;else speed=[1,4,16][j];dirty=true
 })
-setup(location.hash==='#coast')
+let saved=player().last[active]
+if(saved)worlds[+(active==='sea')].history=[[saved.shape,saved.seed]]
+setup(active==='sea',saved?saved.mode%4:0)
+if(saved){
+ saved.p.forEach((v,i)=>{let input=$('p'+i);input.value=v;input.oninput()})
+ origin=saved.origin;reset()
+}
+engine={read:()=>({tab:active,shape:worlds[+seaMode].history.at(-1)[0],seed,mode,p:P.slice(),origin,speed,layer})}
+if(saved){$('rates').children[[1,4,16].indexOf(saved.speed)].click();$('layers').children[saved.layer].click()}
+
 let observer=new ResizeObserver(()=>dirty=true);observer.observe(C)
 function frame(now){
+if(book.open||$("help").open){last=now;raf=requestAnimationFrame(frame);return}
 if(run){
 acc+=min(120,now-last)*speed
 while(acc>=85&&!done){acc-=85;t++;seaMode?coast():slide()}
@@ -916,6 +1169,7 @@ raf=requestAnimationFrame(frame)
 return ()=>{cancelAnimationFrame(raf);if(audio)audio.close();observer.disconnect()}
 }
 window.onhashchange=route
+if(!location.hash&&player().tab!=='volcano')history.replaceState(null,'',links[player().tab])
 route()
 if(typeof navigator!=='undefined'){
 
