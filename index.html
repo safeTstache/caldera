@@ -46,7 +46,7 @@ select{font-size:16px}input[type=range]{height:34px;background-size:100% 5px;bac
 #tabs{display:flex;gap:4px;margin-left:10px}#tabs .active{color:#ff9c75!important;background:#422d25!important;border-color:#985438}#preset{flex:1}#dice,#backMap{padding:6px;min-width:38px;font-size:18px}#backMap:disabled{opacity:.35}
 @media(max-width:980px){#net{display:none}header{gap:5px}header button{padding:6px 8px}#tabs{margin:0}}
 @media(max-width:730px){header svg,header strong{display:none}header button{min-width:0;font-size:11px;padding:5px}#tabs{gap:2px;margin:0}header{gap:3px;padding:0 4px}}
-@media(max-width:480px){header{height:auto;min-height:82px;flex-wrap:wrap;justify-content:center;padding:4px}#tabs{width:100%;justify-content:center}header button{min-height:34px;padding:4px 9px}#panel{margin:0}#view nav button{font-size:10px;padding:4px}#name b{font-size:12px}#state{max-width:120px}#name{max-width:125px}#sound{display:flex}}</style><header><svg width="35" height="32" viewBox="0 0 36 32" fill="#ff7949"><path d="M0 29 13 8h9l14 21H24l-7-12-3 5h3l4 7zm14-25-4-3 6 1 2 4 3-6 4 1-5 5h-5z"/></svg><strong>CALDERA</strong><div id=tabs><button id=volcano>Volcanos</button><button id=mount>Slides</button><button id=sea>Quakes</button></div><button id=panel aria-expanded=true>Hide settings</button><span id=net></span><button id=star title="Save world" aria-label="Save world">☆</button><button id=crew aria-label="Explorer log"></button><button id=sound>Sound off</button><button onclick="document.getElementById('help').showModal()">Guide</button></header>
+@media(max-width:480px){header{height:auto;min-height:82px;flex-wrap:wrap;justify-content:center;padding:4px}#tabs{width:100%;justify-content:center}header button{min-height:34px;padding:4px 9px}#panel{margin:0}#view nav button{font-size:10px;padding:4px}#name b{font-size:12px}#state{max-width:120px}#name{max-width:125px}#sound{display:flex}}</style><header><svg width="35" height="32" viewBox="0 0 36 32" fill="#ff7949"><path d="M0 29 13 8h9l14 21H24l-7-12-3 5h3l4 7zm14-25-4-3 6 1 2 4 3-6 4 1-5 5h-5z"/></svg><strong>CALDERA</strong><div id=tabs><button id=volcano>Volcanos</button><button id=mount>Slides</button><button id=sea>Quakes</button></div><button id=panel aria-expanded=true>Hide settings</button><span id=net></span><button id=crew aria-label="Explorer log"></button><button id=sound>Sound off</button><button onclick="document.getElementById('help').showModal()">Guide</button></header>
 <main><aside><section><h4>Scenario</h4><div class=row><select aria-label="Scenario" id=preset><option>Island arc</option><option>Shield volcano</option><option>Caldera lake</option><option>Submarine vent</option><option>Coastal fissure</option><option>Plug dome</option><option>Glacial eruption</option><option>Volcanic lightning</option></select><button id=backMap title="Previous landscape" aria-label="Previous landscape">↶</button><button id=dice title="Generate new terrain" aria-label="Generate new terrain">⚄</button></div>
 <div id=vents><div class=row><h4 id=count>Vents</h4><button id=add>+ Add vent</button></div>
 <div class=row style="margin-top:9px"><select id=source aria-label="Selected vent"></select><button id=locate>Move</button><button id=remove>Remove</button></div>
@@ -96,7 +96,7 @@ select{font-size:16px}input[type=range]{height:34px;background-size:100% 5px;bac
 #tabs{display:flex;gap:4px;margin-left:12px}#tabs .active{color:#ff9c75!important;background:#422d25!important;border-color:#985438}.base{display:flex;gap:8px}#move{width:100%;margin-top:12px}#move.on{color:coral;border-color:coral}#forecast{min-height:65px}#news{max-width:72%}#guide{display:none}@media(max-width:1100px){nav{top:70px}}@media(max-width:730px){header svg,header strong{display:none}#tabs{margin:0}header button{min-width:0;padding:4px}nav{top:6px}#name b{font-size:11px}#name{max-width:119px}#news{max-width:95%}footer .micro{font-size:8px}footer b{font-size:11px}#rates button{min-width:30px}#rates{margin:0}#view{min-height:190px}}@media(max-width:380px){#sound{display:none}}#preset{flex:1}#dice,#backMap{padding:6px;min-width:38px;font-size:18px}#backMap:disabled{opacity:.35}#tabs{display:flex;gap:4px;margin-left:10px}#tabs .active{color:#ff9c75!important;background:#422d25!important;border-color:#985438}#preset{flex:1}#dice,#backMap{padding:6px;min-width:38px;font-size:18px}#backMap:disabled{opacity:.35}
 @media(max-width:980px){#net{display:none}header{gap:5px}header button{padding:6px 8px}#tabs{margin:0}}
 @media(max-width:730px){header svg,header strong{display:none}header button{min-width:0;font-size:11px;padding:5px}#tabs{gap:2px;margin:0}header{gap:3px;padding:0 4px}}
-@media(max-width:480px){header{height:auto;min-height:82px;flex-wrap:wrap;justify-content:center;padding:4px}#tabs{width:100%;justify-content:center}header button{min-height:34px;padding:4px 9px}#panel{margin:0}#view nav button{font-size:10px;padding:4px}#name b{font-size:12px}#state{max-width:120px}#name{max-width:125px}#sound{display:flex}}</style><header><svg width="35" height="32" viewBox="0 0 36 32" fill="#ff7949"><path d="M0 29 13 8h9l14 21H24l-7-12-3 5h3l4 7zm14-25-4-3 6 1 2 4 3-6 4 1-5 5h-5z"/></svg><strong>CALDERA</strong><div id=tabs><button id=volcano>Volcanos</button><button id=mount>Slides</button><button id=sea>Quakes</button></div><button id=panel aria-expanded=true>Hide settings</button><span id=net></span><button id=star title="Save world" aria-label="Save world">☆</button><button id=crew aria-label="Explorer log"></button><button id=sound>Sound off</button><button onclick="document.getElementById('help').showModal()">Guide</button></header>
+@media(max-width:480px){header{height:auto;min-height:82px;flex-wrap:wrap;justify-content:center;padding:4px}#tabs{width:100%;justify-content:center}header button{min-height:34px;padding:4px 9px}#panel{margin:0}#view nav button{font-size:10px;padding:4px}#name b{font-size:12px}#state{max-width:120px}#name{max-width:125px}#sound{display:flex}}</style><header><svg width="35" height="32" viewBox="0 0 36 32" fill="#ff7949"><path d="M0 29 13 8h9l14 21H24l-7-12-3 5h3l4 7zm14-25-4-3 6 1 2 4 3-6 4 1-5 5h-5z"/></svg><strong>CALDERA</strong><div id=tabs><button id=volcano>Volcanos</button><button id=mount>Slides</button><button id=sea>Quakes</button></div><button id=panel aria-expanded=true>Hide settings</button><span id=net></span><button id=crew aria-label="Explorer log"></button><button id=sound>Sound off</button><button onclick="document.getElementById('help').showModal()">Guide</button></header>
 <main><aside><section><h4>Scenario</h4><div class=row><select aria-label="Scenario" id=preset></select><button id=backMap title="Previous landscape" aria-label="Previous landscape">↶</button><button id=dice title="New landscape">⚄</button></div>
 <button id=move></button><hr><h4 id=kind></h4><div id=inputs></div><hr><h4>Environment</h4><div id=env></div><hr><div id=forecast></div></section><div class=base><button id=go></button><button id=reset>Reset</button></div></aside>
 <article><div id=view><canvas id=map></canvas><div id=name><b id=title></b><div id=state></div></div><nav id=layers><button class=active>Terrain</button><button>Impact</button><button>Contours</button></nav><div id=cam class="float row"><button class=active id=orbit>Orbit</button><button id=pan>Pan</button><span id=angle></span></div><div id=zoom class=float><button id=plus>+</button><button id=home title="Fit island">⌾</button><button id=minus>−</button></div><div id=news></div></div>
@@ -110,7 +110,6 @@ select{font-size:16px}input[type=range]{height:34px;background-size:100% 5px;bac
 </template><style>
 #crew{padding:4px 9px;gap:7px;height:40px;min-height:40px}
 #crew span{max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#star{font-size:22px;padding:0;width:40px;height:40px;min-height:40px;color:#ffc16e}
 #crew svg,.badgeArt{flex:none;width:28px;height:28px;image-rendering:pixelated}
 #log{padding:0;width:min(560px,95vw);max-height:90dvh;overflow:auto;overscroll-behavior:contain;background:#151f26;box-shadow:0 22px 80px #0008}
 #log::backdrop{background:#040a10aa;backdrop-filter:blur(3px)}
@@ -144,8 +143,8 @@ select{font-size:16px}input[type=range]{height:34px;background-size:100% 5px;bac
 @media(max-width:1180px){body #net{display:none}}
 @media(max-width:1000px){body header strong,body header>svg{display:none}body header{gap:5px}body #tabs{margin:0}#crew span{max-width:60px}}
 @media(max-width:830px){#crew span{display:none}body header button{padding:5px 7px}}
-@media(max-width:620px){body header{height:auto;min-height:84px;flex-wrap:wrap;justify-content:center;gap:4px;padding:4px}body #tabs{width:100%;justify-content:center}body #panel{margin:0}body header button{font-size:11px;padding:5px 7px;min-height:34px}body #crew,body #star{width:36px;min-width:36px;height:36px;min-height:36px;padding:2px}#log .menu button{font-size:12px;padding:5px}#log .page{padding:12px}#log .menu{padding:8px 6px 0}}
-@media(min-width:621px) and (max-width:740px){body header{gap:3px}body header button{font-size:11px;padding:5px}body #crew,body #star{min-width:36px;width:36px;padding:1px}}
+@media(max-width:620px){body header{height:auto;min-height:84px;flex-wrap:wrap;justify-content:center;gap:4px;padding:4px}body #tabs{width:100%;justify-content:center}body #panel{margin:0}body header button{font-size:11px;padding:5px 7px;min-height:34px}body #crew{width:36px;min-width:36px;height:36px;min-height:36px;padding:2px}#log .menu button{font-size:12px;padding:5px}#log .page{padding:12px}#log .menu{padding:8px 6px 0}}
+@media(min-width:621px) and (max-width:740px){body header{gap:3px}body header button{font-size:11px;padding:5px}body #crew{min-width:36px;width:36px;padding:1px}}
 #crew.warn:after{content:'!';color:#ffac79}#log .page h2{font-size:20px}#log .faces svg{max-width:100%}
 </style>
 <dialog id="log" aria-label="Explorer log"></dialog><div id="note" role="status" hidden></div><input hidden type="file" accept=".json,application/json" id="backupFile">
@@ -229,7 +228,6 @@ function badge(){
  by('crew').innerHTML=icon(p.face)+`<span>${blocked?'Save error':esc(p.name)}</span>`
  by('crew').classList.toggle('warn',!!blocked)
  by('crew').title=blocked||'Explorer log • '+p.name
- by('star').textContent=engine&&p.stars.some(f=>same(f.world,engine.read()))?'★':'☆'
 }
 function same(a,b){return JSON.stringify(a)===JSON.stringify(b)}
 function remember(){
@@ -266,7 +264,7 @@ function openLog(section=0,msg=''){
  }else if(section===1){
  let w=engine.read(),exists=p.stars.some(f=>same(f.world,w))
  content=`<div class="tools">${btn('save',exists?'★ Saved · rename':'☆ Save this world','primary')}</div><p>Worlds reopen at the start with the same landscape, settings and starting points. Your latest setup in each tab saves automatically.</p><h4>Favourite worlds · ${p.stars.length}</h4>`
- content+=p.stars.map((f,i)=>row(f.name,tabs[f.world.tab]+' · '+scenarioNames[f.world.tab][f.world.mode%scenarioNames[f.world.tab].length],btn('load'+i,'Play')+btn('drop'+i,'Remove'))).join('')||'<p>Tap ☆ beside your avatar to keep a world here.</p>'
+ content+=p.stars.map((f,i)=>row(f.name,tabs[f.world.tab]+' · '+scenarioNames[f.world.tab][f.world.mode%scenarioNames[f.world.tab].length],btn('load'+i,'Play')+btn('drop'+i,'Remove'))).join('')||'<p>Save your current setup here to try it again later.</p>'
  }else if(section===2){
  content=`<h4>Choose an explorer</h4>`+db.players.map((q,i)=>row(q.name,`${Object.keys(q.earned).length} discoveries · ${q.stars.length} worlds`,i===db.selected?btn('edit','Edit'):btn('switch'+i,'Switch'),icon(q.face))).join('')+`<div class="tools">${btn('new','+ Add explorer','primary')}</div><p>Each explorer has separate records, worlds and discoveries. Switching ends the current run.</p>`
  }else {
@@ -352,7 +350,7 @@ btn.classList.toggle('active',id===tab)
 btn.setAttribute('aria-pressed',String(id===tab))
 }
 dispose=tab==='volcano'?volcanic():hazards()
-by('crew').onclick=()=>openLog();by('star').onclick=saveStar;remember();badge();if(blocked)notice(blocked)
+by('crew').onclick=()=>openLog();remember();badge();if(blocked)notice(blocked)
 }
 function volcanic(){
 let raf
