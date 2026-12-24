@@ -1,4 +1,4 @@
-const version='caldera-ipad-5',assets=['./','./app.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png']
+const version='caldera-ipad-6',assets=['./','./app.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png']
 self.addEventListener('install',event=>event.waitUntil((async()=>{
 const cache=await caches.open(version)
 await cache.addAll(assets.map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'})))
