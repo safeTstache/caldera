@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#10171c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Caldera"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="icon" href="./icon-192.png"><link rel="manifest" href="./app.webmanifest"><title>Caldera — Natural Disaster Simulator</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#10171c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Caldera"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="icon" href="./icon-192.png"><link rel="manifest" href="./app.webmanifest"><title>Caldera — Natural Disaster Simulator</title><meta name="application-version" content="2.3.3">
 <style>
 @media (forced-colors:none){
   body select,body #vents select{
@@ -47,20 +47,23 @@ select{font-size:16px}input[type=range]{height:34px;background-size:100% 5px;bac
 @media(max-width:980px){#net{display:none}header{gap:5px}header button{padding:6px 8px}#tabs{margin:0}}
 @media(max-width:730px){header svg,header strong{display:none}header button{min-width:0;font-size:11px;padding:5px}#tabs{gap:2px;margin:0}header{gap:3px;padding:0 4px}}
 @media(max-width:480px){header{height:auto;min-height:82px;flex-wrap:wrap;justify-content:center;padding:4px}#tabs{width:100%;justify-content:center}header button{min-height:34px;padding:4px 9px}#panel{margin:0}#view nav button{font-size:10px;padding:4px}#name b{font-size:12px}#state{max-width:120px}#name{max-width:125px}#sound{display:flex}}</style><header><svg width="35" height="32" viewBox="0 0 36 32" fill="#ff7949"><path d="M0 29 13 8h9l14 21H24l-7-12-3 5h3l4 7zm14-25-4-3 6 1 2 4 3-6 4 1-5 5h-5z"/></svg><strong>CALDERA</strong><div id=tabs><button id=volcano>Volcanos</button><button id=mount>Slides</button><button id=sea>Quakes</button></div><button id=panel aria-expanded=true>Hide settings</button><span id=net></span><button id=crew aria-label="Explorer log"></button><button id=sound>Sound off</button><button onclick="document.getElementById('help').showModal()">Guide</button></header>
-<main><aside><section><h4>Scenario</h4><div class=row><select aria-label="Scenario" id=preset><option>Island arc</option><option>Shield volcano</option><option>Caldera lake</option><option>Submarine vent</option><option>Coastal fissure</option><option>Plug dome</option><option>Glacial eruption</option><option>Volcanic lightning</option></select><button id=backMap title="Previous landscape" aria-label="Previous landscape">↶</button><button id=dice title="Generate new terrain" aria-label="Generate new terrain">⚄</button></div>
-<div id=vents><div class=row><h4 id=count>Vents</h4><button id=add>+ Add vent</button></div>
+<main><aside><section><details open><summary>Basic</summary><div><div class=scenarioBar><h4>Scenario</h4><button id=backMap title="Previous landscape" aria-label="Previous landscape">↶</button><button id=dice title="Generate new terrain" aria-label="Generate new terrain">⚄</button></div><select aria-label="Scenario" id=preset><option>Island arc</option><option>Shield volcano</option><option>Caldera lake</option><option>Submarine vent</option><option>Coastal fissure</option><option>Plug dome</option><option>Glacial eruption</option><option>Volcanic lightning</option></select>
+<div id=eruption></div></div></details><details id=skyPanel><summary>Environment <span class=mini id=summaryTime></span></summary><div>
+<label class=line for=dayStart>Start time<output id=startValue></output></label>
+<input id=dayStart type=range min=0 max=1440 step=15 value=960>
+<div class=skyTicks aria-hidden=true><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#c0c8ff" d="M7 1H5V3H3V5H2V11H4V13H6V14H11V12H13V10H9V9H7V7H6V3H7Z"/></svg><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#ff9e68" d="M1 11H15V12H1ZM4 10V7H6V5H10V7H12V10ZM7 1H9V4H7ZM1 5H3V7H1ZM13 5H15V7H13ZM4 13H12V14H4Z"/></svg><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#ffd571" d="M5 5H11V11H5ZM7 1H9V4H7ZM7 12H9V15H7ZM1 7H4V9H1ZM12 7H15V9H12ZM2 2H4V4H2ZM12 2H14V4H12ZM2 12H4V14H2ZM12 12H14V14H12Z"/></svg><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#ff9e68" d="M1 11H15V12H1ZM4 10V7H6V5H10V7H12V10ZM7 1H9V4H7ZM1 5H3V7H1ZM13 5H15V7H13ZM4 13H12V14H4Z"/></svg><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#c0c8ff" d="M7 1H5V3H3V5H2V11H4V13H6V14H11V12H13V10H9V9H7V7H6V3H7Z"/></svg></div>
+<button id=cycle role=switch aria-checked=true>Day/night cycle<i></i></button></div></details><details ><summary>Vents</summary><div><div id=vents><div class=row><h4 id=count>Vents</h4><button id=add>+ Add vent</button></div>
 <div class=row style="margin-top:9px"><select id=source aria-label="Selected vent"></select><button id=locate>Move</button><button id=remove>Remove</button></div>
-<div id=ventInfo></div><div id=split><label class=line for=weight>Relative strength<output id=share></output></label><input id=weight type=range min=1 max=10 step=1 value=5></div></div><h4>Magma</h4><select aria-label="Composition" id=rock><option>Basalt · 50% silica</option><option>Andesite · 60% silica</option><option>Dacite · 67% silica</option><option>Rhyolite · 74% silica</option></select><div id=magma></div>
-<hr><h4>Eruption</h4><div id=eruption></div>
-<hr><h4>Environment</h4><label class=line for=moist>Plume moisture<output id=moistVal></output></label><input id=moist type=range min=0 max=100 value=45 step=5><div id=environment></div><hr><div id=forecast></div></section><div class=base><button id=go></button></div></aside>
-<article><div id=view><canvas id=map></canvas><div id=name><b id=title></b><div id=state></div></div><nav id=layers><button class=active>Terrain</button><button>Thermal</button><button>Contours</button></nav><div id=cam class="float row"><button class=active id=orbit>Orbit</button><button id=pan>Pan</button><span id=angle></span></div><div id=zoom class=float><button id=plus>+</button><button id=home title="Fit island">⌾</button><button id=minus>−</button></div><div id=news></div></div>
-<footer><div><span class=micro>Elapsed</span><b id=time></b></div><div><span class=micro>Lava km²</span><b id=area></b></div><div><span class=micro>Buildings lost</span><b id=lost></b></div><div><span class=micro>New land ha</span><b id=land></b></div><div class="row end" id=rates><button class=active>1×</button><button>4×</button><button>16×</button></div><div id=quick><button id=quickGo>Start</button><button id=quickReset>Reset</button></div></footer></article></main>
-<dialog id=help><button style="float:right" onclick="this.closest('dialog').close()">Close</button><h2>Field guide</h2>
+<div id=ventInfo></div><div id=split><label class=line for=weight>Relative strength<output id=share></output></label><input id=weight type=range min=1 max=10 step=1 value=5></div></div></div></details><details ><summary>Advanced · magma</summary><div><h4>Magma</h4><select aria-label="Composition" id=rock><option>Basalt · 50% silica</option><option>Andesite · 60% silica</option><option>Dacite · 67% silica</option><option>Rhyolite · 74% silica</option></select><div id=magma></div>
+</div></details><details ><summary>Advanced · world</summary><div><label class=line for=moist>Plume moisture<output id=moistVal></output></label><input id=moist type=range min=0 max=100 value=45 step=5><div id=environment></div></div></details><div id=forecast></div></section><div class=base><button id=go></button></div></aside>
+<article><div id=view><canvas id=map></canvas><div id=name><b id=title></b><div id=state></div><span id=localTime></span></div><nav id=layers><button class=active>Terrain</button><button>Thermal</button><button>Contours</button></nav><div id=cam class="float row"><button class=active id=orbit>Orbit</button><button id=pan>Pan</button><span id=angle></span></div><div id=zoom class=float><button id=plus>+</button><button id=home title="Fit island">⌾</button><button id=minus>−</button></div><div id=fps hidden></div><div id=news></div></div>
+<footer><div><span class=micro>Elapsed</span><b id=time></b></div><div><span class=micro>Lava km²</span><b id=area></b></div><div><span class=micro>Buildings hit</span><b id=lost></b></div><div><span class=micro>New land ha</span><b id=land></b></div><div class="row end" id=rates><button class=active>1×</button><button>4×</button><button>16×</button></div><div id=quick><button id=quickGo>Start</button><button id=quickReset>Reset</button></div></footer></article></main>
+<dialog id=help><button style="float:right" onclick="this.closest('dialog').close()">Close</button><h2>Field guide</h2><p>Open Environment to choose a start time. One hour in the simulation advances the sky one hour. Turn off Day/night cycle to hold the current light. Reset returns to your start time. Quakes and slides last only seconds or minutes.</p>
 <p>Drag left or right to orbit, up or down to tilt. Use two fingers to pan and pinch to zoom. You can also Shift-drag or choose Pan. Scroll to zoom with a mouse. The centre target restores the view. Reset clears the eruption and keeps the terrain and settings. Roll the die for six kinds of volcanic terrain. Tap ↶ to revisit a landscape. Place a vent on a slope to target a valley, or just offshore to build land. Reset restores the same landscape for repeat experiments.</p>
 <b>Multiple vents</b><p>Choose Add vent and tap the terrain or sea. Add up to eight vents before starting. Use the numbered list to move or remove one. Dragging still rotates the map. Reset keeps the layout. Rolling new terrain or choosing a scenario starts over.</p><p>All vents share the total discharge. Set relative strengths of 2 and 6 to send 25% to the first and 75% to the second. Flows can join, pool and redirect each other. Try a second vent on a valley floor below the summit. In Coastal fissure each source is a line of openings.</p><b>Ice and lightning</b><p>Frostfell has an ice layer that melts on contact with lava. Steam marks recent melting. The readout estimates melted ice volume. Runoff is omitted.</p><p>Mount Fulgar combines gas-rich andesite with a moist plume. Ash collisions can separate charge, and ice particles in a tall, moist plume can enhance charging. Try lowering dissolved gas and moisture. Bolt timing is illustrative. <a style="color:coral" href="https://volcanoes.usgs.gov/volcanic_ash/lightning.html" target="_blank">USGS · Lightning ↗</a></p><b>Try three experiments</b><p>Reach two villages with one flow. Grow a 10 ha island with a submarine vent. Then try the same discharge with cooler, silica-rich magma and compare the area covered.</p>
 <b>How the model works</b><p>Each cell spans 30 m. Every simulated minute, lava moves down the changing surface, pools, builds levees and solidifies. At 1×, one second represents six minutes. Hot basalt spreads easily. Cooler, silica-rich melts resist motion and trap gas, favouring explosive fragmentation. Wind carries the visible plume.</p>
 <p>Water chills lava rapidly. New land counts cells built above sea level. Thermal colours run from dark red through orange to pale yellow with increasing molten depth. Contours are spaced 100 m apart.</p>
-<p>This is a simplified sandbox. Flow rates and cooling are approximate. Fragmented material leaves the flow budget. Ash fallout, pyroclastic currents, ocean erosion and building resistance are omitted. Only lava damages buildings.</p><a style="color:coral" href="https://volcano.wr.usgs.gov/volcanic_ash/eruption_styles.html" target=_blank>USGS · Eruption styles ↗</a></dialog>
+<p>This is a simplified sandbox. Flow rates and cooling are approximate. Fragmented material leaves the flow budget. In explosive eruptions, a column of ash can collapse. A hot cloud of gas and rock races downhill, leaving a grey trail. Try Plug dome and watch the valleys. The model uses one simplified pulse. Buildings hit counts each home once, even if both lava and hot ash reach it. Lava area only measures the lava footprint.</p><a style="color:coral" href="https://volcano.wr.usgs.gov/volcanic_ash/eruption_styles.html" target=_blank>USGS · Eruption styles ↗</a></dialog>
 </template><template id="hazardUI"><style>
 *{box-sizing:border-box}body{margin:0;background:#10171c;color:#f1f4f4;font:14px system-ui;--o:#ff7949;--b:#303a40;--m:#a1b0b8}body,main,aside{display:flex}body,aside{flex-direction:column;height:100dvh}header,footer,.row,nav,button,.line{display:flex;align-items:center;gap:10px}header{padding:0 22px;height:64px;flex:none;border-bottom:1px solid var(--b)}strong{letter-spacing:3px;font-size:18px}small,.micro,h4{font:600 11px ui-monospace,monospace;letter-spacing:1.3px;text-transform:uppercase;color:var(--m)}small{border-left:1px solid #45515a;padding-left:16px;margin-left:5px}.end{margin-left:auto}button,select{font:600 13px system-ui;color:inherit;cursor:pointer;background:#202a31;border:1px solid #39454c;border-radius:7px;padding:9px 12px;justify-content:center}button:hover,select:hover{border-color:#94a5aa}button:disabled{opacity:.45;cursor:default}main{flex:1;min-height:0}aside{width:310px;flex:none;height:100%;background:#161e24;border-right:1px solid var(--b)}section{overflow:auto;scrollbar-width:thin;scrollbar-color:#435058 transparent;padding:20px;flex:1}h4{margin:0 0 13px}select{width:100%;min-width:0;padding:11px}hr{border:none;border-top:1px solid var(--b);margin:20px 0}.line{justify-content:space-between;margin:15px 0 6px;font-size:13px}output{color:#ff986c;font:13px monospace}input{width:100%;margin:4px 0;appearance:none;border-radius:5px;height:4px;background:linear-gradient(to right,var(--o) var(--v),#3d494e var(--v));cursor:pointer}input::-webkit-slider-thumb{appearance:none;background:#ff8956;width:13px;height:13px;border-radius:50%}input{accent-color:var(--o)}.base{padding:16px 20px;border-top:1px solid var(--b)}#go{width:100%;background:var(--o);color:#201711;border:none;height:47px;font-size:15px}#go:hover{background:#ff966a}article{flex:1;display:flex;flex-direction:column;min-width:0}#view{position:relative;flex:1;overflow:hidden;background:#12445a}canvas{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}nav,.float{position:absolute;background:#111b21ed;border:1px solid #ffffff24;border-radius:9px;padding:4px;box-shadow:0 3px 14px #00121d33}nav{top:18px;right:18px;gap:2px}nav button,.float button,#rates button{background:none;border:none;color:#bfcbd1;padding:8px 11px}.active{background:#3b494f!important;color:white!important}#zoom{right:18px;bottom:20px}#zoom button{font-size:19px;width:35px}#name{position:absolute;left:21px;top:22px;text-shadow:0 2px 5px #002533}#name b{font-size:21px}#state{font:11px monospace;letter-spacing:1px;margin-top:6px;color:#fff}footer{padding:16px 22px;gap:4%;border-top:1px solid var(--b);flex-wrap:wrap;row-gap:12px}footer b{display:block;font:500 19px monospace;margin-top:5px}#rates{gap:1px}#rates button{padding:8px}#news{position:absolute;left:20px;bottom:22px;font:12px system-ui;background:#0e1a20cd;border-radius:5px;padding:8px 12px;max-width:65%}dialog{color:inherit;background:#192329;border:1px solid #415059;border-radius:14px;width:min(460px,95vw);padding:24px;line-height:1.55}dialog::backdrop{background:#040b10aa}p{color:#bfccd2;font-size:13px}h2{margin-top:0}#forecast{line-height:1.5;color:#bdcbd2;font-size:13px}#forecast b{color:#ff9466}#dice{font-size:19px;height:41px}#locate{width:100%;margin-top:10px}#locate.on{color:var(--o)}#sound{min-width:37px}svg{flex:none}
 @media(max-width:950px){aside{width:265px}section{padding:15px}footer{padding:12px;gap:14px}footer b{font-size:16px}#name b{font-size:16px}nav{top:12px;right:10px}nav button{padding:7px}small{display:none}}
@@ -97,16 +100,20 @@ select{font-size:16px}input[type=range]{height:34px;background-size:100% 5px;bac
 @media(max-width:980px){#net{display:none}header{gap:5px}header button{padding:6px 8px}#tabs{margin:0}}
 @media(max-width:730px){header svg,header strong{display:none}header button{min-width:0;font-size:11px;padding:5px}#tabs{gap:2px;margin:0}header{gap:3px;padding:0 4px}}
 @media(max-width:480px){header{height:auto;min-height:82px;flex-wrap:wrap;justify-content:center;padding:4px}#tabs{width:100%;justify-content:center}header button{min-height:34px;padding:4px 9px}#panel{margin:0}#view nav button{font-size:10px;padding:4px}#name b{font-size:12px}#state{max-width:120px}#name{max-width:125px}#sound{display:flex}}</style><header><svg width="35" height="32" viewBox="0 0 36 32" fill="#ff7949"><path d="M0 29 13 8h9l14 21H24l-7-12-3 5h3l4 7zm14-25-4-3 6 1 2 4 3-6 4 1-5 5h-5z"/></svg><strong>CALDERA</strong><div id=tabs><button id=volcano>Volcanos</button><button id=mount>Slides</button><button id=sea>Quakes</button></div><button id=panel aria-expanded=true>Hide settings</button><span id=net></span><button id=crew aria-label="Explorer log"></button><button id=sound>Sound off</button><button onclick="document.getElementById('help').showModal()">Guide</button></header>
-<main><aside><section><h4>Scenario</h4><div class=row><select aria-label="Scenario" id=preset></select><button id=backMap title="Previous landscape" aria-label="Previous landscape">↶</button><button id=dice title="New landscape">⚄</button></div>
-<button id=move></button><hr><h4 id=kind></h4><div id=inputs></div><hr><h4>Environment</h4><div id=env></div><hr><div id=forecast></div></section><div class=base><button id=go></button><button id=reset>Reset</button></div></aside>
-<article><div id=view><canvas id=map></canvas><div id=name><b id=title></b><div id=state></div></div><nav id=layers><button class=active>Terrain</button><button>Impact</button><button>Contours</button></nav><div id=cam class="float row"><button class=active id=orbit>Orbit</button><button id=pan>Pan</button><span id=angle></span></div><div id=zoom class=float><button id=plus>+</button><button id=home title="Fit island">⌾</button><button id=minus>−</button></div><div id=news></div></div>
+<main><aside><section><details open><summary>Basic</summary><div><div class=scenarioBar><h4>Scenario</h4><button id=backMap title="Previous landscape" aria-label="Previous landscape">↶</button><button id=dice title="New landscape">⚄</button></div><select aria-label="Scenario" id=preset></select>
+<button id=move></button><div id=primary></div></div></details><details id=skyPanel><summary>Environment <span class=mini id=summaryTime></span></summary><div>
+<label class=line for=dayStart>Start time<output id=startValue></output></label>
+<input id=dayStart type=range min=0 max=1440 step=15 value=960>
+<div class=skyTicks aria-hidden=true><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#c0c8ff" d="M7 1H5V3H3V5H2V11H4V13H6V14H11V12H13V10H9V9H7V7H6V3H7Z"/></svg><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#ff9e68" d="M1 11H15V12H1ZM4 10V7H6V5H10V7H12V10ZM7 1H9V4H7ZM1 5H3V7H1ZM13 5H15V7H13ZM4 13H12V14H4Z"/></svg><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#ffd571" d="M5 5H11V11H5ZM7 1H9V4H7ZM7 12H9V15H7ZM1 7H4V9H1ZM12 7H15V9H12ZM2 2H4V4H2ZM12 2H14V4H12ZM2 12H4V14H2ZM12 12H14V14H12Z"/></svg><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#ff9e68" d="M1 11H15V12H1ZM4 10V7H6V5H10V7H12V10ZM7 1H9V4H7ZM1 5H3V7H1ZM13 5H15V7H13ZM4 13H12V14H4Z"/></svg><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#c0c8ff" d="M7 1H5V3H3V5H2V11H4V13H6V14H11V12H13V10H9V9H7V7H6V3H7Z"/></svg></div>
+<button id=cycle role=switch aria-checked=true>Day/night cycle<i></i></button></div></details><details ><summary>Advanced settings</summary><div><h4 id=kind></h4><div id=inputs></div><div id=env></div></div></details><div id=forecast></div></section><div class=base><button id=go></button><button id=reset>Reset</button></div></aside>
+<article><div id=view><canvas id=map></canvas><div id=name><b id=title></b><div id=state></div><span id=localTime></span></div><nav id=layers><button class=active>Terrain</button><button>Impact</button><button>Contours</button></nav><div id=cam class="float row"><button class=active id=orbit>Orbit</button><button id=pan>Pan</button><span id=angle></span></div><div id=zoom class=float><button id=plus>+</button><button id=home title="Fit island">⌾</button><button id=minus>−</button></div><div id=fps hidden></div><div id=news></div></div>
 <footer><div><span class=micro>Elapsed</span><b id=time></b></div><div><span class=micro>Area km²</span><b id=area></b></div><div><span class=micro>Homes hit</span><b id=lost></b></div><div><span class=micro><span id=metric></span></span><b id=land></b></div><div class="row end" id=rates><button class=active>1×</button><button>4×</button><button>16×</button></div><div id=quick><button id=quickGo>Start</button><button id=quickReset>Reset</button></div></footer></article></main>
-<dialog id=help><button style="float:right" onclick="this.closest('dialog').close()">Close</button><h2>Field guide</h2>
+<dialog id=help><button style="float:right" onclick="this.closest('dialog').close()">Close</button><h2>Field guide</h2><p>Open Environment to choose a start time. One hour in the simulation advances the sky one hour. Turn off Day/night cycle to hold the current light. Reset returns to your start time. Quakes and slides last only seconds or minutes.</p>
 
 <p>Drag to orbit and tilt. Pinch to zoom or switch to Pan to move the map. Tap ⌾ to return home. Roll the die for a new landscape. Tap ↶ to revisit the previous one. Reset keeps your settings and starting point.</p>
-<b>Mountain</b><p>Move the release uphill. Powder picks up speed on steep slopes. Water helps mud follow channels farther down the valley. Try the same run with more trees.</p>
-<b>Coast</b><p>Compare the same earthquake under a town and under the sea. Lifting the seabed pushes water outwards. Sideways slip alone produces no tsunami here. Watch for a second wave.</p>
-<b>Impact view</b><p>Gold marks the path, red marks strong shaking or deep debris, and cyan marks flooding. Contours are 100 m apart. Area counts affected land. Homes hit counts each damaged building once.</p><p>These are simplified experiments with exaggerated heights and compressed time. Distances, speeds, damage and wave heights are illustrative.</p></dialog>
+<b>Mountain</b><p>Move the release uphill. Powder picks up speed on steep slopes. Water helps mud follow channels farther down the valley. Try the same run with more trees. Look for snapped trunks, snowy rooftops and cabins pushed downhill by mud.</p>
+<b>Coast</b><p>Compare the same earthquake under a town and under the sea. Lifting the seabed pushes water outwards. Sideways slip alone produces no tsunami here. Watch for a second wave. Look for cracked walls after shaking and pieces of roofs carried inland or back out to sea.</p>
+<b>Impact view</b><p>Gold marks the path, red marks strong shaking or deep debris, and cyan marks flooding. Contours are 100 m apart. Area counts affected land. Homes hit counts each major impact once per house. Small cracks alone don’t count.</p><p>These are simplified experiments with exaggerated heights and compressed time. Distances, speeds, damage and wave heights are illustrative.</p></dialog>
 </template><style>
 #crew{padding:4px 9px;gap:7px;height:40px;min-height:40px}
 #crew span{max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -148,7 +155,263 @@ select{font-size:16px}input[type=range]{height:34px;background-size:100% 5px;bac
 #crew.warn:after{content:'!';color:#ffac79}#log .page h2{font-size:20px}#log .faces svg{max-width:100%}
 </style>
 <dialog id="log" aria-label="Explorer log"></dialog><div id="note" role="status" hidden></div><input hidden type="file" accept=".json,application/json" id="backupFile">
-<script>
+<style>
+body section{padding:4px 16px 18px}
+details{border-bottom:1px solid #344047}
+summary{cursor:pointer;display:flex;align-items:center;min-height:52px;gap:9px;list-style:none;font-weight:650;letter-spacing:.15px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";width:7px;height:7px;border:solid #91a7b2;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:-4px 6px 0 auto}
+details[open]>summary:after{transform:rotate(225deg);margin-top:4px}
+details[open]>summary{color:#ff9e76}
+details>div{padding:0 1px 17px}
+details>div>h4{margin:4px 0 9px}
+details #vents{margin:0;padding:0 0 16px;border:none}
+summary .mini{color:#94acba;font:11px ui-monospace,monospace}
+#localTime{display:block;font:600 12px ui-monospace,monospace;margin-top:5px;letter-spacing:.5px}
+#dayStart{background:linear-gradient(90deg,#53568b,#ce7e80 23%,#ffb368 28%,#78cbeb 50%,#ffad62 73%,#c46070 80%,#53568b) center/100% 6px no-repeat;height:30px;margin:0}
+#dayStart::-webkit-slider-thumb{width:20px;height:20px;background:#fff;border:3px solid #ff8859;box-shadow:0 1px 5px #0009}
+#cycle{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:8px;padding:9px 10px;min-height:44px}
+#cycle i{width:34px;height:20px;background:#546675;display:block;border-radius:20px;padding:3px}
+#cycle i:before{display:block;content:"";width:14px;height:14px;border-radius:50%;background:white}
+#cycle[aria-checked=true] i{background:#f47a4b}
+#cycle[aria-checked=true] i:before{margin-left:14px}
+.skyTicks{display:flex;justify-content:space-between;color:#d4dfeb;font:10px monospace}
+.skyTicks svg{width:18px;height:18px}
+#fps{position:absolute;right:12px;bottom:86px;color:#9bfad8;background:#061e27e6;padding:6px;font:11px monospace;pointer-events:none}
+#forecast{margin-top:16px}
+#name{text-shadow:0 1px 4px #051523,0 0 10px #0c2638}
+@media(min-width:731px) and (max-width:900px){body nav#layers{top:12px;right:9px}body nav#layers button{font-size:11px;padding-inline:6px}body #name b{font-size:15px}body #state{max-width:145px}body footer{gap:7px}body footer b{font-size:14px}body footer .micro{font-size:9px}}
+@media(max-width:730px){summary{min-height:44px}#localTime{font-size:10px}body #news{max-width:92%;bottom:48px}body section{padding:0 12px 12px}}
+section .scenarioBar{display:flex;align-items:center;gap:6px;margin:0 0 8px}
+section .scenarioBar h4{margin:0 auto 0 0}
+section .scenarioBar button{height:36px;min-height:36px}
+@media(pointer:coarse){section .scenarioBar button{height:44px}}
+@media(max-width:900px){body #localTime{font-size:11px}body #name{max-width:152px}}
+@media(min-width:731px) and (max-width:900px){body #layers{max-width:55%}body #layers button{padding:6px}}
+</style><script>
+function raster({N,W,width,height,Xp,Yp,Zp,depth,pick,pixels,col}){
+function tri(i,j,k){
+let x=Xp[i],y=Yp[i],a=Xp[j]-x,b=Yp[j]-y,c=Xp[k]-x,d=Yp[k]-y,det=a*d-b*c
+if(Math.abs(det)<.00001)return
+let left=Math.max(0,Math.ceil(x+Math.min(0,a,c))),right=Math.min(width-1,Math.floor(x+Math.max(0,a,c))),bottom=Math.min(height-1,Math.floor(y+Math.max(0,b,d)))
+for(let py=Math.max(0,Math.ceil(y+Math.min(0,b,d)));py<=bottom;py++){
+let u=((left-x)*d-(py-y)*c)/det,v=(a*(py-y)-b*(left-x))/det
+for(let px=left,l=py*width+left;px<=right;px++,l++,u+=d/det,v-=b/det){
+if(u<-.00001||v<-.00001||u+v>1.00001)continue
+let r=1-u-v,z0=Zp[i]*r+Zp[j]*u+Zp[k]*v
+if(z0<=depth[l])continue
+depth[l]=z0;let m=r>=u&&r>=v?i:u>v?j:k
+pick[l]=m;if(col[m])pixels[l]=col[m]
+}}
+}
+
+for(let i=0;i<N-W;i++){if(i%W===W-1)continue;tri(i,i+1,i+W);tri(i+W+1,i+W,i+1)}
+}
+// A cylindrical panorama shares the terrain's yaw. Screen-space panning
+// translates nearby geometry only. The horizon is independent of map bounds.
+function viewGeometry(width,height,pitch,yaw,zoom){
+ const horizon=height*(.504-.357*Math.tan(pitch))
+ const radians=Math.min(2.52,Math.max(1.65,1.9*width/height))
+ const focal=width/radians
+ const project=az=>width*.5+Math.atan2(Math.sin(az+yaw),Math.cos(az+yaw))*focal
+ // Compress only the far end of the orthographic map into the sea.
+ const span=Math.max(12,Math.min(.155*height,(height*.6-horizon)*.48))
+ const bend=y=>{let d=y-horizon;return d>=span?y:horizon+span/(2-d/span)}
+ return {horizon,project,bend,focal,yaw,pitch}
+}
+function cameraMotion(){
+ let y,p,x,v,z,stamp
+ return function(now,yaw,pitch,dx,dy,zoom){
+ let dt=now-(stamp||0);stamp=now
+ let f=y==null||dt>160||matchMedia('(prefers-reduced-motion: reduce)').matches?1:1-Math.exp(-Math.max(8,dt)/36)
+ const glide=(a,b,eps)=>a==null||Math.abs(a-b)<eps||f===1?b:a+(b-a)*f
+ y=glide(y,yaw,.00018);p=glide(p,pitch,.00018);x=glide(x,dx,.09);v=glide(v,dy,.09);z=glide(z,zoom,.0003)
+ return {yaw:y,pitch:p,dx:x,dy:v,zoom:z,moving:y!==yaw||p!==pitch||x!==dx||v!==dy||z!==zoom}
+}
+}
+function mixPixel(a,b,k){
+ if(k<=0)return a
+ if(k>=1)return b
+ let r=(a&255)*(1-k)+(b&255)*k,g=(a>>8&255)*(1-k)+(b>>8&255)*k,bl=(a>>16&255)*(1-k)+(b>>16&255)*k
+ return 0xff000000|r|g<<8|bl<<16
+}
+function createSky({z,W,N,rand,hot,dirty}){
+ const $=by,cl=x=>Math.min(1,Math.max(0,x)),mod=n=>(n%1440+1440)%1440
+ const shadows=new Float32Array(N),glow=new Float32Array(N)
+ const slider=$('dayStart'),toggle=$('cycle'),fps=$('fps'),showStats=new URLSearchParams(location.search).has('perf')
+ let start=960,cycle=true,lastElapsed=0,offset=0,minute=960,key=-1,heatKey=-1,quality=1,lag=0,nframes=0,period=0
+ const label=n=>{n=Math.floor(mod(n));return (Math.floor(n/60)%12||12)+':'+String(n%60).padStart(2,'0')+(n<720?' AM':' PM')}
+ function sync(){
+ slider.value=start;slider.setAttribute('aria-valuetext',label(start));$('startValue').value=label(start)
+ toggle.setAttribute('aria-checked',cycle);dirty()
+ }
+ slider.oninput=()=>{start=+slider.value;offset=0;sync()}
+ toggle.onclick=()=>{cycle=!cycle;offset=minute-start-(cycle?lastElapsed:0);sync()}
+ const ridge=new Float32Array(N)
+ function cast(sx,sy,elev){
+ // Propagate the upstream terrain silhouette, interpolating between the
+ // two up-sun neighbours. Height is converted to the same units as projection.
+ let horizontal=Math.abs(sx)>Math.abs(sy),stride=horizontal?1:W,along=horizontal?W:N/W
+ let cross=horizontal?N/W:W,step=horizontal?W:1
+ let major=horizontal?sx:sy,minor=horizontal?sy:sx
+ let sign=major>0?-1:1,mix=Math.abs(minor/major),adj=minor>0?1:-1
+ let drop=(.065+elev*.88)/(.046*Math.abs(major))
+ for(let n=0;n<along;n++){
+ let i=(sign>0?n:along-1-n)*stride
+ for(let m=0;m<cross;m++,i+=step){
+ let up=i-sign*stride,j=up+adj*step
+ let top=n?ridge[up]+((m+adj<0||m+adj>=cross?0:ridge[j])-ridge[up])*mix-drop:0
+ let ground=Math.max(0,z[i])
+ ridge[i]=Math.max(top,ground)
+ shadows[i]=cl((top-ground)/45)
+ }}
+ }
+ function fire(){
+ glow.fill(0)
+ for(let i=W+1;i<N-W-1;i++)if(hot[i]>.012)glow[i]=.5+Math.min(.5,hot[i])
+ for(let i=W+1;i<N-W;i++)glow[i]=Math.max(glow[i],Math.max(glow[i-W],i%W?glow[i-1]:0)*.79)
+ for(let i=N-W-2;i>=W;i--)glow[i]=Math.max(glow[i],Math.max(glow[i+W],i%W===W-1?0:glow[i+1])*.79)
+ }
+ function startFrame(elapsed,t,flash,storm){
+ if(elapsed<lastElapsed||!elapsed)offset=0
+ lastElapsed=elapsed;minute=mod(start+offset+(cycle?elapsed:0))
+ let txt=label(minute)
+ if($('localTime').textContent!==txt){$('localTime').textContent=txt;$('summaryTime').textContent=txt}
+ const phase=(minute>=360&&minute<1140?(minute-360)/780:1+mod(minute-1140)/660)*Math.PI,alt=Math.sin(phase),sun=Math.cos(phase),elev=Math.abs(alt)
+ let day=cl((alt+.19)*2.1),warm=cl(1-Math.abs(alt-.055)*2.7),night=1-day
+ const az=(alt<0?-sun:sun)*-1.04,sx=Math.sin(az),sy=-Math.cos(az)
+ let k=Math.floor(minute/3)
+ if(k!==key){cast(sx,sy,elev);key=k}
+ if(hot&&heatKey!==t){heatKey=t;if(t)fire();else glow.fill(0)}
+ const slope=.020-.009*elev,shadeX=-sx*slope,shadeY=-sy*slope
+ let red=.25+.79*day+.34*warm,green=.39+.64*day-.16*warm,blue=.71+.3*day-.31*warm
+ let fill=flash*94
+ function tint(c,i,sea=false){
+ let f=1-shadows[i]*(.12+.15*day),heat=glow[i]*(sea?1.32:1)
+ let r=(c&255)*red*f+heat*170+fill+warm*15
+ let g=(c>>>8&255)*green*f+heat*52+fill+night*3
+ let b=(c>>>16&255)*blue*(f*.76+.24)+night*15+fill*1.25+warm*10
+ return 0xff000000|Math.min(255,r)|Math.min(255,g)<<8|Math.min(255,b)<<16
+ }
+ const colours=['#2c5844','#27513f','#5c8b48','#487444','#87a94e','#f7eaca','#a8987b','#c6613e','#506071','#ffc383','#537787','#edf9ff'].map(hex=>{
+ let n=parseInt(hex.slice(1),16),c=tint((n>>16)|(n&65280)|(n&255)<<16,0)
+ return 'rgb('+(c&255)+','+(c>>>8&255)+','+(c>>>16&255)+')'
+ })
+ return {az,sx,sy,glow,day,warm,night,shadeX,shadeY,colours,tint,alt,sun,flash,storm,minute}
+ }
+ function backdrop(L,pixels,w,h,view,B,rgb){
+ const {day,warm,night,alt,flash,storm,az}=L,{horizon,project,focal}=view
+ const end=Math.max(0,Math.min(h,Math.round(horizon)))
+ const x0=Math.round(project(az)),y0=Math.round(horizon-h*.186*Math.abs(alt))
+ const moon=alt<0,amber=warm*day,dim=storm?.69:1,f=flash*125
+ const haze=rgb((49+day*152+warm*98)*dim+f,(80+day*138-warm*22)*dim+f,(130+day*102-warm*63)*dim+f)
+ L.haze=haze
+ for(let y=0;y<h;y++){
+ let c
+ if(y<end){
+ let k=Math.floor(y/end*46)/46
+ c=rgb((10+day*42+k*(24+112*day)+warm*(27+135*k))*dim+f,(17+day*91+k*(45+75*day)-warm*29)*dim+f,(45+day*115+k*(63+24*day)-warm*70)*dim+f)
+ c=mixPixel(c,haze,cl((k-.8)*5)*.65)
+ }else{
+ let a=y/h,b=Math.max(0,1-(y-horizon)/(h*.21))
+ c=mixPixel(L.tint(rgb(15+7*a,57+39*a,82+35*a),0,true),haze,.55*b*b)
+ }
+ pixels.fill(c,y*w,(y+1)*w)
+ }
+ const u=Math.max(1,Math.round(B*1.7)),radius=Math.max(4,Math.min(11,Math.round(h*.029/u)))
+ function box(x,y,len,ht,c){
+ if(x>=w||x+len<=0)return
+ for(let j=Math.max(0,y);j<Math.min(end,y+ht);j++)pixels.fill(c,j*w+Math.max(0,x),j*w+Math.min(w,x+len))
+ }
+ if(end>0){
+ if(night>.02)for(let i=0;i<1000;i++){
+ let x=Math.floor(project(rand[i+10]*Math.PI*2)),y=Math.floor(horizon-h*.52*rand[i+1400])
+ if(x<0||x>=w||y<0||y>=end)continue
+ let v=night*(.28+.72*rand[i+2700])*cl((end-y)/35)
+ let old=pixels[y*w+x],c=rgb((old&255)+201*v,(old>>>8&255)+174*v,(old>>>16&255)+130*v)
+ box(x,y,u,u,c)
+ if(i%26===0){box(x-u,y,3*u,u,c);box(x,y-u,u,3*u,c)}
+ }
+ if(x0>-radius*3*u&&x0<w+radius*3*u)for(let j=-radius*3;j<=radius*3;j++)for(let i=-radius*3;i<=radius*3;i++){
+ let d=(i*i+j*j)/(radius*radius),x=x0+i*u,y=y0+j*u
+ if(d>9||y<0||y>=end||x<0||x>=w)continue
+ let c=pixels[y*w+x],a=Math.floor(9-d)/9
+ if(d<=1){
+ let crater=moon&&((i+3)**2+(j-2)**2<5||(i-3)**2+(j+3)**2<3)
+ c=moon?(crater?rgb(177,205,224):rgb(222,239,248)):rgb(255,251-amber*50,202-warm*95)
+ }else c=rgb((c&255)+a*(moon?10:65),(c>>>8&255)+a*(moon?17:40),(c>>>16&255)+a*(moon?30:8))
+ box(x,y,u,u,c)
+ }
+ }
+ return x0
+ }
+ function sample(ms){
+ lag=lag*.93+ms*.07
+ if(lag>24&&quality>.68){quality-=.1;lag=13}
+ if(showStats){let now=performance.now();nframes++;if(now-period>900){fps.hidden=false;fps.textContent=Math.round(nframes*1000/(now-period))+' fps · '+lag.toFixed(1)+' ms · '+Math.round(quality*100)+'%';period=now;nframes=0}}
+ }
+ return {startFrame,backdrop,sample,get quality(){return quality},reset(){key=heatKey=-1;lastElapsed=offset=0},load(w){start=w?.start??960;cycle=w?.cycle??true;sync()},save(){return {start,cycle}}}
+}
+function foreground({W,N,h,hidden,trees,roof,seen,layer,Xp,Yp,B,w,l,scale,rand,g,L,snow,wave,epic,t,shake,cx,glow,pick,width,height,horizon,view,damage}){
+ let [pine,deep,leaf,fern,tip,wall,side,tile,slate,rim,frost,ice]=L.colours
+ const rect=(x,y,a,b,c)=>{g.fillStyle=c;g.fillRect(x,y,a,b)}
+ // A single field of wavelets replaces the two differently aligned oceans.
+ // A ripple's bearing is fixed in the world and distant parallax tends to zero.
+ let edge=Math.max(0,horizon/B),size=l-edge
+ let dxLight=L.sx*L.cs-L.sy*L.sn,dyLight=(L.sx*L.sn+L.sy*L.cs)*L.st
+ let reach=1.86-1.42*Math.abs(L.alt)
+ function shadow(x,y,a){
+   let u=-dxLight*reach*a,v=-dyLight*reach*a
+   rect(x+Math.min(u,0)-a*.2,y+Math.min(v,0),Math.abs(u)+a*.42,Math.abs(v)+a*.27,'#09132252')
+ }
+ for(let j=1;j<3300;j++){
+ let f=rand[j+3601],x=view.project(rand[j+1081]*Math.PI*2)/B
+ let y=edge+f*f*size
+ if(x<0||x>=w||y<edge+1||y>=l)continue
+ let k=pick[Math.floor(y*B)*width+Math.floor(x*B)]
+ if(k>=0&&(h(k)>=0||wave?.[k]>.1))continue
+ let sparkle=horizon>0&&Math.abs(x-cx)<(5+rand[j]*42)*(.6+f)
+ let warm=k>=0&&glow[k]>.04
+ if(!sparkle&&!warm&&rand[j+800]<.38)continue
+ rect(x,y,(2+rand[j+820]*9)*(.25+f),sparkle||warm?1.45:.85,warm?'#ff9c508c':sparkle?(L.warm>.25?'#ffcd86af':'#ecfaff87'):L.night>.5?'#9ac8ff24':'#d4ebff2e')
+ }
+ for(let i=0;i<N;i++){
+ let r=rand[i]
+ if(!trees[i]&&!roof[i])continue
+ let x=Xp[i]/B,y=Yp[i]/B,s=scale
+ if(y<0||y>l+20||x<0||x>w||hidden(i))continue
+ let at=epic>=0&&roof[i]?t-Math.hypot(i%W-epic%W,(i/W|0)-(epic/W|0))/6:-1
+ if(!layer&&damage&&damage(i,x,y,s))continue
+ if(seen[i]||layer!==0){
+ if(roof[i]&&seen[i]&&!layer){
+ rect(x-s*.65,y-s*.45,s*1.4,s*.62,side);rect(x-s*.12,y-s*.72,s*.54,s*.48,slate)
+ if(at>=0&&at<15){
+ let u=at/15
+ rect(x+(r-.5)*s*3*u,y-s*(.6+4*u*(1-u)),s*.4,s*.32,tile)
+ g.globalAlpha=.7*(1-u);rect(x-s*(.4+u),y-s*(.5+2*u),s*(1+u),s*(.6+u),'#d8bf9d');g.globalAlpha=1
+ }}
+ continue
+ }
+ if(trees[i]){
+ let a=s*trees[i]
+ if(snow&&h(i)>190){rect(x,y-s,s*.6,s,frost);rect(x,y-s,s*.5,s*.4,ice)}
+ else{
+ shadow(x,y,a)
+ rect(x-a*.37,y-a*.85,a*.8,a,r>.5?pine:deep);rect(x-a*.39,y-a,a*.6,a*.68,r>.5?leaf:fern);rect(x-a*.25,y-a*1.24,a*.35,a*.5,tip)
+ }}
+ if(roof[i]){
+ let a=s*1.3,b=a*(.72+r),lit=L.night>.16+r*.42
+ if(at>=0&&at<20)x+=Math.sin(at*1.7+r)*a*.38*(1-at/20)
+ shadow(x,y,a)
+ rect(x-a/2,y-b,a,b,wall);rect(x+.1*a,y-b,a*.45,b,side)
+ rect(x-a*.6,y-b-.2*a,1.25*a,.49*a,r>.23?tile:slate);rect(x-.58*a,y-b-.23*a,a,.16*a,rim)
+ if(lit){
+ rect(x-a*.9,y-a,a*1.85,a*1.6,'#ff962b3d')
+ rect(x-a*.36,y-b*.51,Math.max(1.7,a*.43),Math.max(1.5,b*.36),r>.3?'#ffdc79':'#fff3be')
+ }
+ }}
+}
+
 const by=id=>document.getElementById(id),book=by('log'),key='caldera.explorers',version=1
 const tabs={volcano:'Volcanos',mount:'Slides',sea:'Quakes'},links={volcano:'#volcano',mount:'#mountain',sea:'#coast'}
 const medals=[
@@ -180,7 +443,7 @@ function ensure(ok){if(!ok)throw Error('Invalid backup')}
 const int=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b
 const label=(s,n)=>typeof s==='string'&&s.trim().length>0&&s.length<=n
 function checkWorld(w){
- ensure(w&&typeof w.tab==="string"&&Object.hasOwn(tabs,w.tab)&&int(w.seed,1,2147483647)&&int(w.shape,0,5)&&int(w.mode,0,7)&&int(w.layer,0,2)&&[1,4,16].includes(w.speed)&&Array.isArray(w.p))
+ ensure(w&&(!w.light||(int(w.light.start,0,1440)&&typeof w.light.cycle==='boolean'))&&typeof w.tab==="string"&&Object.hasOwn(tabs,w.tab)&&int(w.seed,1,2147483647)&&int(w.shape,0,5)&&int(w.mode,0,7)&&int(w.layer,0,2)&&[1,4,16].includes(w.speed)&&Array.isArray(w.p))
  const lava=w.tab==='volcano'
  let limits=lava?[[700,1250],[0,7],[50,5000],[1,48],[-60,60],[-100,100],[0,8]]:w.tab==='mount'?[[1,9],[6,38],[0,100],[30,100],[0,100]]:[[5,9.5],[5,100],[0,15],[-2,3],[0,100]]
  ensure(w.p.length===limits.length&&w.p.every((v,i)=>Number.isFinite(v)&&v>=limits[i][0]&&v<=limits[i][1]))
@@ -451,6 +714,7 @@ if(mode===3&&d<12)h=-13-d*1.4+n*.22
 if(mode===4)h=ground+Math.max(0,34-Math.hypot(u*.47,v))*10
 }
 z[i]=Math.min(h,Math.min(x,y,W-1-x,H-1-y)*17-60)-params[5]
+if(params[5]<-50)z[i]=Math.min(z[i],Math.min(x,y,W-1-x,H-1-y)*26-58)
 initial[i]=mode===6?clamp((z[i]-45+n)/270)*(.8+rand[i]*2.4):0
 if(z[i]>12&&z[i]<440&&R()<.32)trees[i]=.4+R()
 }
@@ -469,7 +733,55 @@ let i=k+a+b*W;if(q.x+a>=0&&q.x+a<W&&z[i]>2&&Math.hypot(a,b)<(j?6:9)+R()*2){trees
 reset();if(!keep)fit()
 }
 function fit(){yaw=-.36;pitch=.57;zoom=1;dx=dy=0;dirty=true}
-function reset(){notice="";ice.set(initial);steam.fill(0);melted=strikes=stormTime=clock=acc=0;nextBolt=1.3;boltTime=-10;mol.fill(0);solid.fill(0);seen.fill(0);towns.forEach(q=>q.hits=0);t=killed=covered=built=0;done=run=started=placing=false;message='';ui();dirty=true}
+// Keep the lava footprint separate from destruction and ash deposition.
+const hitAt=new Uint16Array(N),ashAt=new Uint16Array(N),pressure=A(),nextPressure=A()
+let front=[],nextFront=[],clouds=[]
+function clearDamage(){
+ hitAt.fill(0);ashAt.fill(0);pressure.fill(0);nextPressure.fill(0)
+ front=[];nextFront=[];clouds=[]
+}
+function strike(i){
+ if(hitAt[i]||!(roof[i]||trees[i]))return
+ hitAt[i]=t
+ if(roof[i]){
+   let q=towns[roof[i]-1];killed++
+   if(!q.hits++)message=(ashAt[i]?'Hot ash has reached ':'Lava has entered ')+q.name
+   if(q.hits===q.size)message=q.name+' · all buildings hit'
+ }
+}
+// One column collapse per explosive vent. A pulse loses energy to distance,
+// uphill travel and roughness. Only visit its moving edge, once per cell.
+function surge(){
+ if(t===12&&frag>.45){
+   for(let v of vents){
+     let i=v.x+v.y*W
+     if(h(i)<=0||pressure[i])continue
+     pressure[i]=(7+frag*23)*Math.sqrt(v.flow/rate)*clamp(params[2]/900,.4,1.12)
+     front.push(i)
+   }
+   if(front.length)message='Pyroclastic flow · hot ash and gas rush downhill'
+ }
+ if(!front.length)return
+ for(let i of front){
+   ashAt[i]=t;strike(i)
+ }
+ for(let i of front){
+   let x=i%W
+   if(!x||x===W-1||i<W||i>=N-W)continue
+   for(let j=0;j<8;j++){
+     let k=i+neighbours[j]
+     if(ashAt[k]||h(k)<=0)continue
+     let drop=h(i)-h(k)
+     let energy=pressure[i]-(j<4?1:1.42)*(.85+.55*rand[k])+Math.min(.8,drop*(drop<0?.19:.033))
+     if(energy<=nextPressure[k])continue
+     if(!nextPressure[k])nextFront.push(k)
+     nextPressure[k]=energy
+   }
+ }
+ for(let i of nextFront){pressure[i]=nextPressure[i];nextPressure[i]=0}
+ let prev=front;front=nextFront;nextFront=prev;nextFront.length=0
+}
+function reset(){clearDamage();sky.reset();notice="";ice.set(initial);steam.fill(0);melted=strikes=stormTime=clock=acc=0;nextBolt=1.3;boltTime=-10;mol.fill(0);solid.fill(0);seen.fill(0);towns.forEach(q=>q.hits=0);t=killed=covered=built=0;done=run=started=placing=false;message='';ui();dirty=true}
 const neighbours=[1,-1,W,-W,W+1,W-1,1-W,-W-1],dif=new Float64Array(8)
 function inject(){
 for(const {x:vx,y:vy,flow} of vents){if(mode===4){for(let j=-7;j<=7;j++)mol[vy*W+vx+j]+=flow/225}
@@ -477,7 +789,7 @@ else{for(let j=-2;j<=2;j++)for(let k=-2;k<=2;k++)if(j*j+k*k<=4)mol[(vy+j)*W+vx+k
 }
 function step(){
 if(t<minutes)inject()
-t++;delta.fill(0)
+t++;surge();delta.fill(0)
 for(let i=W;i<N-W;i++){
 let m=mol[i];if(!m||i%W<1||i%W>=W-1)continue
 let surface=z[i]+solid[i]+m+ice[i],sum=0,max=0
@@ -488,8 +800,9 @@ delta[i]-=f*sum;for(let j=0;j<8;j++)delta[i+neighbours[j]]+=dif[j]*f}
 let active=0
 for(let i=0;i<N;i++){
 steam[i]*=.91;let m=mol[i]+delta[i];if(m<=0){mol[i]=0;continue}
-if(!seen[i]&&m+solid[i]>.08){covered++;seen[i]=1;if(roof[i]){let q=towns[roof[i]-1];killed++;if(!q.hits++)message='Lava has entered '+q.name;if(q.hits===q.size)message=q.name+' is buried'}}
+if(!seen[i]&&m+solid[i]>.08){covered++;seen[i]=1;strike(i)}
 let wet=z[i]+solid[i]<=0
+if(wet&&m>.04&&z[i]+solid[i]>-8)steam[i]=Math.min(1,steam[i]+m*.6)
 let freeze=Math.min(m,wet?Math.max(.5,m*.72):.006+vis*.029+m*.004)
 if(ice[i]>0){let loss=Math.min(ice[i],m*2.2);ice[i]-=loss;melted+=loss*900;steam[i]=Math.min(1,steam[i]+loss);freeze=Math.min(m,freeze+loss*.19)}
 solid[i]+=freeze;mol[i]=m-freeze
@@ -498,7 +811,7 @@ if(mol[i]>.01)active++
 }
 best(0,covered*.0009);best(1,built*.09);if(built)earn(2);if(melted)earn(3)
 if(t===minutes)message='Vent closed · residual lava is cooling'
-if(t>=minutes&&(!active||t>minutes+1500)){run=false;done=true;message='Run complete · '+towns.filter(q=>q.hits).length+' settlements reached';ui()}
+if(t>=minutes&&!front.length&&(!active||t>minutes+1500)){run=false;done=true;message='Run complete · '+towns.filter(q=>q.hits).length+' settlements reached';ui()}
 dirty=true
 }
 function ventInfo(){
@@ -513,7 +826,7 @@ $('split').hidden=vents.length===1
 dirty=true
 }
 function ui(){
-document.querySelectorAll('section input,section button,section select').forEach(e=>e.disabled=started)
+document.querySelectorAll('section input,section button,section select').forEach(e=>e.disabled=started&&!e.closest("#skyPanel"))
 $('go').innerHTML=done?'↻　New run':run?'Ⅱ　Pause eruption':started?'▶　Resume eruption':'▶　Start eruption'
 $('source').innerHTML=vents.map((v,i)=>'<option value="'+i+'">Vent '+(i+1)+'</option>').join('')
 $('source').value=selected;$('source').disabled=false
@@ -583,14 +896,21 @@ p[0]=x;p[1]=y;dirty=true
 }
 C.onpointerup=e=>{if(placing&&points.get(e.pointerId)?.[3]&&!started)place(e);points.delete(e.pointerId)}
 C.onlostpointercapture=C.onpointercancel=e=>points.delete(e.pointerId)
-function hidden(i){return depth[Math.round(Yp[i])*back.width+Math.round(Xp[i])]>Zp[i]+2}
+function hidden(i){let x=Math.round(Xp[i]),y=Math.round(Yp[i]);return x>=0&&x<back.width&&y>=0&&y<back.height&&depth[y*back.width+x]>Zp[i]+2}
 let audio,gain
 $('sound').onclick=()=>{if(!audio){audio=new AudioContext();let b=audio.createBuffer(1,audio.sampleRate*4,audio.sampleRate),a=b.getChannelData(0),s=0;for(let i=0;i<a.length;i++)a[i]=s=.98*s+.07*(Math.random()-.5);let src=audio.createBufferSource();src.buffer=b;src.loop=true;gain=audio.createGain();src.connect(gain).connect(audio.destination);src.start();gain.gain.value=0}let on=$('sound').textContent==='Sound off';$('sound').textContent=on?'Sound on':'Sound off';gain.gain.setTargetAtTime(on?.24:0,audio.currentTime,.05)}
 const h=i=>z[i]+solid[i]+mol[i]+ice[i]
 const rgb=(r,g,b)=>255<<24|clamp(b,0,255)<<16|clamp(g,0,255)<<8|clamp(r,0,255)
 let back=document.createElement('canvas'),bg=back.getContext('2d'),img,pixels
+const sky=createSky({z,W,N,rand,hot:mol,dirty:()=>dirty=true})
+const glide=cameraMotion()
+function camera(){return glide(performance.now(),yaw,pitch,dx,dy,zoom)}
 function render(){
-let w=C.clientWidth,l=C.clientHeight,D=Math.min(2,devicePixelRatio),B=Math.min(1.5,1350/w)
+let {yaw,pitch,dx,dy,zoom,moving}=camera()
+dirty=moving
+let before=performance.now(),L=sky.startFrame(t,t,strikes&&clock-boltTime<.35?.78*(1-(clock-boltTime)/.35):0,charge>.25)
+
+let w=C.clientWidth,l=C.clientHeight,D=Math.min(1.5,devicePixelRatio),B=Math.min(1.06,990/w)*sky.quality
 if(C.width!==Math.floor(w*D)||C.height!==Math.floor(l*D)){C.width=w*D;C.height=l*D}
 g.setTransform(D,0,0,D,0,0)
 let width=Math.floor(w*B),height=Math.floor(l*B)
@@ -599,71 +919,154 @@ ratio=B
 if(!img||width!==back.width||height!==back.height){back.width=width;back.height=height;img=bg.createImageData(width,height);pixels=new Uint32Array(img.data.buffer);depth=new Float32Array(width*height);pick=new Int32Array(width*height)}
 depth.fill(-1e6);pick.fill(-1)
 let cs=Math.cos(yaw),sn=Math.sin(yaw),ct=Math.cos(pitch),st=Math.sin(pitch)
+L.cs=cs;L.sn=sn;L.st=st
+const view=viewGeometry(width,height,pitch,yaw,zoom)
+let horizon=view.horizon,sunX=sky.backdrop(L,pixels,width,height,view,B,rgb)
 scale=Math.min(w/205,l/(118+51*st))*zoom
 ox=w*.5+dx;oy=l*(.68-.15*st)+dy
 $('angle').textContent=Math.round(((yaw/tau%1+1)%1)*360)%360+'° / '+Math.round(pitch*180/Math.PI)+'°'
 for(let i=0;i<N;i++){
 let x=i%W-99,y=(i/W|0)-78,d=x*sn+y*cs,v=Math.max(0,h(i))*.046
 Xp[i]=B*(ox+(x*cs-y*sn)*scale)
-Yp[i]=B*(oy+(d*st-v*ct)*scale)
+Yp[i]=view.bend(B*(oy+d*st*scale))-B*v*ct*scale
 Zp[i]=d*ct+v*st
 }
-let horizon=(oy-142*scale*st)*B
-for(let y=0;y<height;y++){
-let a=y/height,k=clamp(y/Math.max(1,horizon)),storm=charge>.25
-let sky=storm?rgb(26+64*k,31+58*k,57+57*k):rgb(51+139*k,102+120*k,148+85*k)
-pixels.fill(y<horizon?sky:rgb(15+7*a,57+39*a,82+35*a),y*width,(y+1)*width)}
-function tri(i,j,k){
-let x=Xp[i],y=Yp[i],a=Xp[j]-x,b=Yp[j]-y,c=Xp[k]-x,d=Yp[k]-y,det=a*d-b*c
-if(Math.abs(det)<.00001)return
-let left=Math.max(0,Math.ceil(x+Math.min(0,a,c))),right=Math.min(width-1,Math.floor(x+Math.max(0,a,c))),bottom=Math.min(height-1,Math.floor(y+Math.max(0,b,d)))
-for(let py=Math.max(0,Math.ceil(y+Math.min(0,b,d)));py<=bottom;py++){
-let u=((left-x)*d-(py-y)*c)/det,v=(a*(py-y)-b*(left-x))/det
-for(let px=left,l=py*width+left;px<=right;px++,l++,u+=d/det,v-=b/det){
-if(u<-.00001||v<-.00001||u+v>1.00001)continue
-let r=1-u-v,z0=Zp[i]*r+Zp[j]*u+Zp[k]*v
-if(z0<=depth[l])continue
-depth[l]=z0;let m=r>=u&&r>=v?i:u>v?j:k
-pick[l]=m;pixels[l]=col[m]
-}}
-}
+
 for(let i=0;i<N;i++){
 let v=h(i),r=rand[i],c
+let border=Math.min(i%W,W-1-i%W,i/W|0,H-1-(i/W|0))
 if(v<=0){
-let a=clamp(1+v/87),f=Yp[i]/height
+let a=clamp(1+v/87),f=clamp(Yp[i]/height)
 c=rgb(15+7*f+a*a*35,57+39*f+a*a*96,82+35*f+a*a*77)
 if(v>-4)c=rgb(155,222,211)
 }else{
-let shade=clamp(.83+(h(i+1)-h(i-1))*.026+(h(i+W)-h(i-W))*.015+(r-.5)*.22,.39,1.36)
+let shade=clamp(.83+(h(i+1)-h(i-1))*L.shadeX+(h(i+W)-h(i-W))*L.shadeY+(r-.5)*.22,.57,1.36)
 let a=clamp((v-260)/370),d=clamp(v/180)
 let red=165-76*d+38*a,green=173-49*d-17*a,blue=89-15*d+23*a
 if(v<10){red=224;green=205;blue=147}
 if(mode===6){let snow=clamp(ice[i]*4+.45+rand[i]*.28);red=115+snow*113;green=141+snow*100;blue=165+snow*90;shade=.57+shade*.49}
 if(layer===2){red=95;green=146;blue=128;if(Math.floor(v/100)!=Math.floor(h(i+W)/100)||Math.floor(v/100)!=Math.floor(h(i+1)/100)){red=207;green=226;blue=193}}
 if(layer===1){red=51;green=66;blue=80}
+if(ashAt[i]&&!layer){red=137+r*27;green=125+r*23;blue=125+r*21}
 if(solid[i]>.025){red=66;green=54;blue=54}
 c=rgb(red*shade,green*shade,blue*shade)
 if(mol[i]>.012){let hot=clamp(Math.sqrt(mol[i])*.58+(layer===1?0:(r-.5)*.5));c=rgb(190+hot*150,28+hot*180,10+hot**3*85)}
 }
-col[i]=c
+col[i]=layer!==0||mol[i]>.012?c:L.tint(c,i,v<=0)
+
+if(v<=0){
+ // A zero colour preserves the continuous ocean, including its horizon haze.
+ // Retain the hit map for placing offshore vents and earthquake epicentres.
+ let waterWeight=clamp(border/6)*clamp(1+v/88)
+ if(mol[i]>.012||L.glow[i]>.02)waterWeight=clamp(border/4)
+ let haze=clamp(1-(Yp[i]-horizon)/(height*.21))
+ let offshore=L.tint(rgb(15+7*clamp(Yp[i]/height),57+39*clamp(Yp[i]/height),82+35*clamp(Yp[i]/height)),0,true)
+ let sea=mixPixel(offshore,L.haze,.55*haze*haze)
+ col[i]=waterWeight<=0?0:mixPixel(sea,col[i],waterWeight)
+}else if(!layer){
+ let fog=clamp(1-(Yp[i]-horizon)/(height*.25))*clamp(-Zp[i]/65)
+ col[i]=mixPixel(col[i],L.haze,fog*.22)
 }
-for(let i=0;i<N-W;i++){if(i%W===W-1)continue;tri(i,i+1,i+W);tri(i+W+1,i+W,i+1)}
-bg.putImageData(img,0,0);g.drawImage(back,0,0,w,l)
+}
+raster({N,W,width,height,Xp,Yp,Zp,depth,pick,pixels,col})
+bg.putImageData(img,0,0);g.imageSmoothingEnabled=false;g.drawImage(back,0,0,w,l)
 function rect(x,y,a,b,c){g.fillStyle=c;g.fillRect(x,y,a,b)}
-for(let i=0;i<N;i++){
-let x=Xp[i]/B,y=Yp[i]/B,r=rand[i],s=scale;if(hidden(i))continue
-if(y<0||y>l+20||x<0||x>w)continue
-if(h(i)<0&&r>.96){rect(x,y,s*(.5+rand[i-1]*2),.8,'#acf7ff40');continue}
-if(seen[i]||layer!==0)continue
-if(mode===6&&trees[i]){rect(x,y-s,s*.6,s,"#496e78");rect(x,y-s,s*.5,s*.4,"#effaff")}else if(trees[i]){let a=s*trees[i];rect(x,y,a,.34*a,'#162f2955');rect(x-a*.37,y-a*.85,a*.8,a,r>.5?'#295541':'#28513b');rect(x-a*.39,y-a,a*.6,a*.68,r>.5?'#508046':'#416d40');rect(x-a*.25,y-a*1.24,a*.35,a*.5,'#71934b')}
-if(roof[i]){let a=s*.84,b=a*(.6+r);rect(x,y,a*1.4,a*.45,'#29251f88');rect(x-a/2,y-b,a,b,'#fff1cf');rect(x+.1*a,y-b,a*.45,b,'#9a917d');rect(x-a*.6,y-b-.2*a,1.25*a,.49*a,r>.23?'#c56440':'#526071');rect(x-.58*a,y-b-.23*a,a,.18*a,'#ffc58a')}
+// Render relative to the hit cell so orbit, pause and zoom preserve debris.
+let sparks=0,houseSparks=0
+function damage(i,x,y,s){
+ if(!hitAt[i])return false
+ let r=rand[i],age=done?100:t-hitAt[i],blast=ashAt[i]===hitAt[i],house=roof[i]>0
+ let life=blast?5:house?24+16*r:11+9*r,p=clamp(age/life)
+ let burial=clamp((solid[i]+mol[i])/(house?6:3))
+ let u=Math.max(1,s*.25),a=s*1.3
+ function block(X,Y,W,H,c){
+   g.fillStyle=c;g.fillRect(Math.round(x+X*a),Math.round(y+Y*a),Math.max(1,Math.round(W*a)),Math.max(1,Math.round(H*a)))
+ }
+ if(p===1&&(burial>=1||(!house&&!blast&&(mol[i]>.03||solid[i]>.24||r<.64))))return true
+ let fall=clamp((p-.34)/.51),height=(.72+r)*(1-fall)*(1-burial*.85)
+ if(house){
+   block(-.72,-.14,1.48,.36,'#201b23a6')
+   if(height>.08){
+     block(-.5,-height,1,height,p<.3?'#a26047':'#544047')
+     block(.09,-height,.42,height,'#302731')
+     block(-.38,-height*.8,.2,.38,p<.58&&!blast?'#ffdb74':'#241f2a')
+     block(-.62-fall*.32,-height-.22,.66,.39,p<.28?'#cc5435':'#4d3740')
+     block(.02+fall*.47,-height-.19+fall*.18,.59,.41,'#362937')
+   }
+   if(p>.36){
+     block(-.69,-.2,.57,.26,'#705c57');block(-.46,-.34,.23,.19,'#988078')
+     block(.12,-.25,.54,.32,'#493943');block(.46,-.41,.16,.29,'#302833')
+     block(-.14,.04,.47,.12,'#a58974')
+   }
+ }else{
+   let lean=r>.5?1:-1
+   block(-.09,-.22,.2,.31,'#2a2228')
+   if(blast||fall>.4){
+     block(lean>0?0:-.63,-.07,.66,.15,'#372c31')
+     block(lean>0?.54:-.95,-.16,.4,.16,'#50413c')
+   }else block(-.08,-.85*(1-fall),.15,.85*(1-fall),'#352631')
+ }
+ if(p>=1)return true
+ if(house){if(houseSparks>=64)return true;houseSparks++}
+ else {if(sparks>=76||r<.44)return true;sparks++}
+ let phase=Math.floor(clock*10+i)%4
+ if(!blast&&p<.85){
+   let f=(house?1:.7)*(1-p*.75),top=-height*.64
+   block(-f,top-f,2*f,1.5*f,'#ff681944')
+   block(-.46*f,top-.68*f,.87*f,.99*f,'#ec411a')
+   block(-.33*f,top-(phase===1?1.28:.93)*f,.25*f,1.07*f,'#ff9220')
+   block(.11*f,top-(phase===2?.89:1.19)*f,.21*f,1.22*f,'#ffb132')
+   block(-.19*f,top-.52*f,.4*f,.69*f,'#fff296')
+ }
+ let q=(clock*.83+r)%1
+ g.globalAlpha=.72*(1-q)
+ block(q*q*wind*.06*L.cs-q*.5,-height-3*q-.4,.52+q,.64+q,blast?'#c1aba0':'#39323b')
+ g.globalAlpha=1
+ if(!blast)block(q*wind*.05*L.cs+r-.5,-height-q*2.7,u/a,u/a,'#ffc455')
+ if(house&&p>.26&&p<.97){
+   let k=(p-.26)/.71
+   for(let j=-1;j<=1;j+=2)block(j*k*(.9+r),-4*k*(1-k)*(1.3+r),.28,.24,j>0?'#a77758':'#372932')
+ }
+ return true
 }
+foreground({W,N,h,hidden,trees,roof,seen,layer,Xp,Yp,B,w,l,scale,rand,g,L,damage,snow:mode===6,wave:null,epic:-1,t,cx:sunX/B,glow:L.glow,pick,width,height,horizon,view})
+billows(L,w,l,B)
+sky.sample(performance.now()-before)
 for(let q of towns){
 let k=q.x+q.y*W;if(hidden(k))continue;let x=Xp[k]/B,y=Yp[k]/B+16
 g.font='600 12px system-ui';g.textAlign='center';g.lineWidth=3;g.strokeStyle='#142528cb';g.fillStyle=q.hits?'#ffac7b':'white';let label=q.name+(q.hits?' −'+q.hits:'');g.strokeText(label,x,y);g.fillText(label,x,y)}
 $('state').textContent=done?'■  COMPLETE':!started?'●  READY':!run?'Ⅱ  PAUSED':t>=minutes?'●  COOLING':'●  ERUPTING'
 $('time').textContent=Math.floor(t/60)+'h '+String(t%60).padStart(2,'0')+'m';$('area').textContent=(covered*.0009).toFixed(2);$('lost').textContent=killed+' / '+total;$('land').textContent=(built*.09).toFixed(2)
 $('news').textContent=placing?(notice||('Tap to '+(placing==='add'?'add vent '+(vents.length+1):'move vent '+(selected+1)))):message||(!started?vents.length+(vents.length===1?' vent':' vents')+'  ·  '+(frag>.6?'Explosive':frag>.23?'Mixed':'Effusive'):'Lava discharge  '+Math.round(t<minutes?rate:0)+' m³/s')
+}
+// Sample visible sources into separate bounded lists, even on a wide front.
+function billows(L,w,l,B){
+ if(layer||!started||done)return
+ let ash=0,mist=0
+ for(let i=0;i<N;i++){
+   let hot=ashAt[i]&&t-ashAt[i]<14,wet=steam[i]>.045
+   if(!hot&&!wet)continue
+   let x=Xp[i]/B,y=Yp[i]/B
+   if(x< -40||x>w+40||y<0||y>l+50||hidden(i))continue
+   let count=hot?++ash:++mist,cap=hot?116:72
+   let slot=count<=cap?count-1:Math.floor(rand[i]*count)
+   if(slot<cap)clouds[slot+(hot?0:116)]=i
+ }
+ function puff(i,hot){
+   let r=rand[(i+473)%N],p=hot?(t-ashAt[i])/14:(clock*.76+r)%1
+   let a=scale*(hot?2.3+3*p:1+2*p),d=wind*scale*.08*p*p
+   let x=Xp[i]/B+d*L.cs,y=Yp[i]/B+d*L.sn*L.st-scale*p*(hot?3:7)
+   let u=Math.max(1,Math.round(a/5))
+   x=Math.round(x)-2*u;y=Math.round(y)-3*u
+   g.globalAlpha=hot?.85*(1-p):Math.min(.65,steam[i]*1.6)*(1-p)
+   g.fillStyle=hot?(r>.55?'#73636a':'#554e5b'):'#cbebf6'
+   g.fillRect(x,y,5*u,2*u);g.fillRect(x+u,y-u,3*u,u);g.fillRect(x+u,y+2*u,3*u,u)
+   g.fillStyle=hot?'#ad9583':'#ffffff'
+   g.fillRect(x+u,y-u,2*u,u);g.fillRect(x,y,u,u)
+ }
+ for(let j=0;j<Math.min(ash,116);j++)puff(clouds[j],true)
+ for(let j=0;j<Math.min(mist,72);j++)puff(clouds[116+j],false)
+ g.globalAlpha=1
 }
 function plume(){
 let order=vents.map((v,i)=>i).sort((i,j)=>Zp[vents[i].y*W+vents[i].x]-Zp[vents[j].y*W+vents[j].x])
@@ -683,10 +1086,7 @@ function dot(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,tau);g.fill()}
 let rise=Math.min(S*(a?22+60*b:12)*(.32+.68*Math.cos(pitch)),Math.max(20,y-65)),drift=wind*S*.64*Math.cos(yaw)
 if(index===0&&mode===6&&started){
 $('state').textContent+=' · '+Math.round(melted).toLocaleString()+' m³ melted'
-for(let i=0;i<N;i++)if(steam[i]>.05&&rand[i]>.69&&!hidden(i)){
-let p=(clock*.62+rand[i-1])%1;g.globalAlpha=.52*steam[i]*(1-p)
-dot(Xp[i]/B+drift*p*.15,Yp[i]/B-p*S*7,S*(.7+2*p),'#f2fbff')}
-g.globalAlpha=1}
+}
 if(index===0&&charge>0&&started)$('state').textContent+=' · '+strikes+(strikes===1?' bolt':' bolts')
 if(vents.length===1&&!started&&!placing&&(mode===6||mode===7))$('news').textContent=mode===6?'Glacial ice · up to 3.2 m thick':'Volcanic lightning · '+(charge>.65?'high':charge?'possible':'unlikely')
 if(done||started&&!a)return
@@ -705,14 +1105,16 @@ dot(xx,yy,r,b>.25?(j%2?'#514946':'#827976'):'#ece8da')}
 g.globalAlpha=1
 if(a){if(index===strikes%vents.length)lightning(x,y,rise,drift,S);
 if(hidden(vy*W+vx))return;let rad=12*S,gr=g.createRadialGradient(x,y,0,x,y,rad);gr.addColorStop(0,'#ffb62fbb');gr.addColorStop(1,'#ff4e0000');dot(x,y,rad,gr)
-for(let j=0;j<110;j++){let p=(clockShift*(.55+rand[j]) +rand[j+240])%1;dot(x+S*(rand[j+400]-.5)*p*18,y-S*(4*p*(1-p)*(4+rand[j+300]*(12+b*32))-p*p*5),S*(.12+rand[j]*.28),j%3?'#ff6322':'#ffdf66')}
+for(let j=0;j<Math.ceil(110/Math.sqrt(vents.length));j++){let p=(clockShift*(.55+rand[j]) +rand[j+240])%1;let u=Math.max(1,Math.round(S*(.24+rand[j]*.46)))
+g.fillStyle=j%3?'#ff6322':'#ffdf66'
+g.fillRect(Math.round(x+S*(rand[j+400]-.5)*p*18+drift*p*p*.38),Math.round(y-S*(4*p*(1-p)*(4+rand[j+300]*(12+b*32))-p*p*5)),u,u)}
 }}
 let last=0,acc=0,paint=0
 function frame(now){let dt=Math.min(.15,(now-last)/1000);last=now
 if(book.open||$("help").open){raf=requestAnimationFrame(frame);return}if(!started||run)clock+=dt
 if(run&&charge&&t<minutes){stormTime+=dt;if(stormTime>=nextBolt){strikes++;earn(4);boltTime=clock;nextBolt=stormTime+(.95+rand[strikes%N]*1.35)/charge}}
 if(run){acc+=dt*6*speed;while(acc>=1&&run){step();acc--}}
-if((dirty||!started||run)&&now-paint>40){render();plume();paint=now;dirty=false}
+if((dirty||!started||run)&&now-paint>(run||dirty?15:65)){render();plume();paint=now}
 raf=requestAnimationFrame(frame)}
 window.onresize=()=>dirty=true
 function lightning(x,y,rise,drift,S){
@@ -747,7 +1149,8 @@ if(saved){
  $('moist').value=saved.moist
  vents=saved.vents.map(v=>({...v}));selected=0;update();generate(true);fit()
 }
-engine={read:()=>({tab:'volcano',shape,seed,mode,p:params.slice(),rock:$('rock').selectedIndex,moist:+$('moist').value,vents:vents.map(({x,y,w})=>({x,y,w})),speed,layer})}
+sky.load(saved?.light)
+engine={read:()=>({light:sky.save(),tab:'volcano',shape,seed,mode,p:params.slice(),rock:$('rock').selectedIndex,moist:+$('moist').value,vents:vents.map(({x,y,w})=>({x,y,w})),speed,layer})}
 if(saved){$('rates').children[[1,4,16].indexOf(saved.speed)].click();$('layers').children[saved.layer].click()}
 raf=requestAnimationFrame(frame)
 
@@ -795,7 +1198,7 @@ p[0]=x;p[1]=y;dirty=true
 }
 C.onpointerup=e=>{if(placing&&points.get(e.pointerId)?.[3]&&!started)place(e);points.delete(e.pointerId)}
 C.onlostpointercapture=C.onpointercancel=e=>points.delete(e.pointerId)
-function hidden(i){return depth[Math.round(Yp[i])*back.width+Math.round(Xp[i])]>Zp[i]+2}
+function hidden(i){let x=Math.round(Xp[i]),y=Math.round(Yp[i]);return x>=0&&x<back.width&&y>=0&&y<back.height&&depth[y*back.width+x]>Zp[i]+2}
 let audio,gain
 $('sound').onclick=()=>{if(!audio){audio=new AudioContext();let b=audio.createBuffer(1,audio.sampleRate*4,audio.sampleRate),a=b.getChannelData(0),s=0;for(let i=0;i<a.length;i++)a[i]=s=.98*s+.07*(Math.random()-.5);let src=audio.createBufferSource();src.buffer=b;src.loop=true;gain=audio.createGain();src.connect(gain).connect(audio.destination);src.start();gain.gain.value=0}let on=$('sound').textContent==='Sound off';$('sound').textContent=on?'Sound on':'Sound off';gain.gain.setTargetAtTime(on?.24:0,audio.currentTime,.05)}
 const rgb=(r,g,b)=>255<<24|clamp(b,0,255)<<16|clamp(g,0,255)<<8|clamp(r,0,255)
@@ -815,11 +1218,11 @@ $('title').textContent=coast?'Crescent Bay':mud?'Cedar Valley':'Glacier Pass'
 $('metric').textContent=coast?'Wave m':'Peak km/h'
 P=defaults[mode].slice()
 let fields=coast?[['Magnitude',5,9.5,.1,''],['Depth',5,100,5,' km'],['Seabed lift',0,15,1,' m'],['Tide',-2,3,.5,' m'],['Building strength',0,100,5,'%']]:[[mud?'Soil depth':'Snow depth',1,9,.5,' m'],['Release width',6,38,2,' cells'],[mud?'Water content':'Loose powder',0,100,1,'%'],['Slope steepness',30,100,1,'%'],['Forest cover',0,100,5,'%']]
-$('inputs').innerHTML=$('env').innerHTML=''
+$('primary').innerHTML=$('inputs').innerHTML=$('env').innerHTML=''
 fields.forEach(([label,a,b,s,u],j)=>{
 let wrap=document.createElement('div')
 wrap.innerHTML='<label class=line for=p'+j+'>'+label+'<output></output></label><input type=range id=p'+j+' min='+a+' max='+b+' step='+s+' value='+P[j]+'>'
-$(j<3?'inputs':'env').append(wrap)
+$(j<2?'primary':j<3?'inputs':'env').append(wrap)
 let el=wrap.lastChild
 function sync(){P[j]=+el.value;el.style.setProperty('--v',100*(P[j]-a)/(b-a)+'%');wrap.querySelector('output').value=el.value+u}
 sync();el.oninput=()=>{sync();if(j>=3)terrain();reset()}
@@ -934,7 +1337,34 @@ if(d<best){best=d;origin=i}
 }
 }
 }
-function reset(){
+// Separate the first impact from later inundation. Debris stays in map coordinates.
+const broken=A(),washed=A(),load=A(),fault=A(),flowX=A(),flowY=A()
+const spray=new Uint16Array(96),drift=[]
+let sprayCount=0
+function clearScene(){
+ for(let a of [broken,washed,load,fault,flowX,flowY])a.fill(0)
+ drift.length=sprayCount=0
+}
+function carry(i){
+ if(washed[i]||!(roof[i]||trees[i]))return
+ washed[i]=t
+ if(drift.length>=130||(!roof[i]&&(rand[i]<.84||drift.length>=46)))return
+ let n=roof[i]?2:1
+ for(let j=0;j<n&&drift.length<130;j++)drift.push({x:X(i),y:Y(i),r:rand[(i+j*313)%N],kind:roof[i]?j+1:0})
+}
+function advanceWreckage(){
+ for(let p of drift){
+   let i=idx(p.x,p.y)
+   if(wave[i]<.38)continue
+   let phase=t*1.38-distance[i],back=(phase>10&&phase<29)||phase>42
+   let dx=X(i)-X(origin),dy=Y(i)-Y(origin),d=max(1,hypot(dx,dy))
+   let rate=clamp(wave[i]/6)*(.22+p.r*.38)*(back?-.65:1)
+   let x=clamp(p.x+rate*(dx/d+.45*(p.r-.5)),1,W-2)
+   let y=clamp(p.y+rate*(dy/d-.4*(p.r-.5)),1,H-2)
+   if(wave[idx(x,y)]>.14){p.x=x;p.y=y}
+ }
+}
+function reset(){sky.reset();clearScene();
 particles=[];for(let a of [wave,impact,flood,solid,mol,seen])a.fill(0)
 for(let q of towns)q.hits=0
 t=killed=covered=peak=shake=acc=0;started=done=run=placing=false;notice='';ui()
@@ -947,7 +1377,7 @@ $('move').textContent=placing?'Cancel':seaMode?'⌖  Move epicentre':'⌖  Move 
 $('move').classList.toggle('on',placing);$('move').disabled=started
 $('go').textContent=$('quickGo').textContent=done?'Run again':run?'Ⅱ  Pause':started?'▶  Resume':seaMode?'Trigger earthquake':mud?'Start mudslide':'Start avalanche'
 $('forecast').textContent=seaMode?amplitude()>0?'The seabed will rise. Watch the wave slow and grow near the beach.':offshore()?'No vertical lift. Expect shaking without a tsunami.':'The fault is inland. Move it offshore to displace water.':mud?'Wet soil flows through low channels. Try adding water and compare how far it travels.':'Snow gathers speed downhill. Try moving the release above a different village.'
-document.querySelectorAll('input').forEach(el=>el.disabled=started)
+document.querySelectorAll('#game input:not(#dayStart)').forEach(el=>el.disabled=started)
 }
 function place(e){
 let b=C.getBoundingClientRect(),x=round((e.clientX-b.left)*ratio),y=round((e.clientY-b.top)*ratio),i=pick?.[y*back.width+x]
@@ -957,7 +1387,8 @@ origin=i;reset()
 function hit(i,f,damage){
 if(!impact[i]&&z[i]>0)covered++
 impact[i]=max(impact[i],f)
-if(damage&&!seen[i]){seen[i]=1;if(roof[i]){killed++;towns[owner[i]].hits++}}
+if(damage&&seaMode&&wave[i]>1+P[4]*.025)carry(i)
+if(damage&&!seen[i]){seen[i]=1;broken[i]=t;if(roof[i]){killed++;towns[owner[i]].hits++}}
 }
 function release(){
 rng=seed
@@ -978,6 +1409,7 @@ let speed=hypot(p.u,p.v),lim=(mud?1.05:1.75)+f*.8
 if(speed>lim){p.u*=lim/speed;p.v*=lim/speed;speed=lim}
 peak=max(peak,speed*88)
 let stop=++p.age>145||speed<.14&&p.age>15||z[i]<=0
+if(!seen[i]&&(roof[i]||trees[i])){flowX[i]=p.u;flowY[i]=p.v}
 solid[i]+=P[0]*(stop?.085:.00095)
 mol[i]+=P[0]*.066
 if(!stop){
@@ -986,11 +1418,23 @@ if(p.x>2&&p.y>2&&p.x<197&&p.y<167)live.push(p)
 }
 }
 particles=live
-for(let i=0;i<N;i++)if(mol[i])hit(i,min(1,mol[i]+solid[i]),mol[i]+solid[i]>.3)
+for(let i=0;i<N;i++)if(mol[i]){
+ load[i]=max(load[i],mol[i]+solid[i])
+ hit(i,min(1,mol[i]+solid[i]),mol[i]+solid[i]>.3)
+}
+if(!live.length)mol.fill(0)
 best(2,peak);if(!live.length)done=true
 }
 function quake(){
 distance.fill(1e6);distance[origin]=0
+if(!offshore()&&P[0]>=6.8){
+ // A short irregular rupture near a shallow inland epicentre.
+ let span=round((P[0]-6.5)*24*exp(-P[1]/55))
+ for(let j=-span;j<=span;j++){
+   let x=X(origin)+j,y=Y(origin)+round(j*.39+1.6*sin(j*.33)+rand[j+128]*1.8)
+   if(x>0&&x<W-1&&y>0&&y<H-1&&z[idx(x,y)]>0)fault[idx(x,y)]=1
+ }
+}
 if(!amplitude())return
 let q=[origin]
 for(let j=0;j<q.length;j++){
@@ -1005,11 +1449,13 @@ if(next+.01<distance[n]){distance[n]=next;q.push(n)}
 }
 function coast(){
 let amp=amplitude(),strength=(P[0]-4.8)*.4*exp(-P[1]/110)
-shake=t<33?sin(t*2.5)*strength*4*(1-t/33):0
+sprayCount=0
+shake=t<33?sin(t*2.5)*0.44*(1-t/33):0
 for(let i=0;i<N;i++){
 let d=hypot(X(i)-X(origin),Y(i)-Y(origin))
 if(z[i]>0&&t<45&&Math.abs(d-t*6)<4){
 let s=strength*exp(-d/68)
+if(fault[i]&&s>.36)solid[i]=min(3,s*2.1)
 if(s>.18)hit(i,s,s>.24+P[4]*.005+rand[i]*.5)
 }
 if(amp){
@@ -1017,15 +1463,22 @@ let a=t*1.38-distance[i],crest=max(exp(-(((a-6)/6)**2)),.74*exp(-(((a-37)/8)**2)
 let height=amp*crest*(1+2.8*clamp(1+z[i]/80))*Math.sqrt(70/(70+d))
 wave[i]=max(0,height-max(0,z[i])*.73)
 peak=max(peak,height)
+if(wave[i]>.65&&min(X(i),199-X(i),Y(i),169-Y(i))>5&&z[i]>-20&&crest>.46){
+ let j=sprayCount<spray.length?sprayCount:Math.floor(rand[i]*(sprayCount+1))
+ if(j<spray.length)spray[j]=i
+ sprayCount++
+}
 if(wave[i]>.18&&z[i]>0){flood[i]=1;hit(i,wave[i]*.4,wave[i]>1+P[4]*.025)}
 }
 }
+if(amp)advanceWreckage()
 best(3,peak);if(peak>.01)earn(8);if(t>=(amp?206:45)){done=true;wave.fill(0)}
 }
 function paint(i,c,r,v){
 if(layer===1&&impact[i])return flood[i]?rgb(52,198,224):rgb(255,198-139*clamp(impact[i]),61)
 if(seaMode){
 if(wave[i]>.12){let f=clamp(wave[i]/max(.2,amplitude())*.74);return f+r*.32>1?'0xfffcfaf1'|0:rgb(22+118*f,126+97*f,170+77*f)}
+if(fault[i]&&solid[i]&&!layer)return rgb(74,53,46)
 if(flood[i])return rgb(71+23*r,133+21*r,134+31*r)
 if(started&&t<42&&Math.abs(hypot(X(i)-X(origin),Y(i)-Y(origin))-t*6)<1.8)return rgb(255,191,100)
 }else if(mol[i]||solid[i]){
@@ -1034,8 +1487,15 @@ return mud?rgb(99+89*f,55+67*f,34+43*f):mol[i]?rgb(240,251,255):rgb(121+71*f,175
 }
 return c
 }
+const sky=createSky({z,W,N,rand,dirty:()=>dirty=true})
+const glide=cameraMotion()
+function camera(){return glide(performance.now(),yaw,pitch,dx,dy,zoom)}
 function render(){
-let w=C.clientWidth,l=C.clientHeight,D=Math.min(2,devicePixelRatio),B=Math.min(1.5,1350/w)
+let {yaw,pitch,dx,dy,zoom,moving}=camera()
+dirty=moving
+let before=performance.now(),L=sky.startFrame(t*(seaMode?3:1.2)/60,t,0,false)
+
+let w=C.clientWidth,l=C.clientHeight,D=Math.min(1.5,devicePixelRatio),B=Math.min(1.06,990/w)*sky.quality
 if(C.width!==Math.floor(w*D)||C.height!==Math.floor(l*D)){C.width=w*D;C.height=l*D}
 g.setTransform(D,0,0,D,0,0)
 let width=Math.floor(w*B),height=Math.floor(l*B)
@@ -1044,42 +1504,29 @@ ratio=B
 if(!img||width!==back.width||height!==back.height){back.width=width;back.height=height;img=bg.createImageData(width,height);pixels=new Uint32Array(img.data.buffer);depth=new Float32Array(width*height);pick=new Int32Array(width*height)}
 depth.fill(-1e6);pick.fill(-1)
 let cs=Math.cos(yaw),sn=Math.sin(yaw),ct=Math.cos(pitch),st=Math.sin(pitch)
+L.cs=cs;L.sn=sn;L.st=st
+const view=viewGeometry(width,height,pitch,yaw,zoom)
+let horizon=view.horizon,sunX=sky.backdrop(L,pixels,width,height,view,B,rgb)
 scale=Math.min(w/213,l/((seaMode?123:173)+51*st))*zoom
 ox=w*.5+dx;oy=l*((seaMode?.63:.71)-.15*st)+dy+shake
 $('angle').textContent=Math.round(((yaw/tau%1+1)%1)*360)%360+'° / '+Math.round(pitch*180/Math.PI)+'°'
 for(let i=0;i<N;i++){
-let x=i%W-99,y=(i/W|0)-78,d=x*sn+y*cs,v=Math.max(0,h(i),wave[i]*8)*.046
+let fade=wave[i]&&z[i]<=0?clamp(min(X(i),199-X(i),Y(i),169-Y(i))/9):1
+let x=i%W-99,y=(i/W|0)-78,d=x*sn+y*cs,v=Math.max(0,h(i),wave[i]*8*fade*fade*(3-2*fade))*.046+(seaMode&&started&&t<33&&z[i]>0?1.5*Math.sin(.65*(Math.hypot(x+99-X(origin),y+78-Y(origin))-6*t))*clamp(1-Math.abs(Math.hypot(x+99-X(origin),y+78-Y(origin))-6*t)/13):0)
 Xp[i]=B*(ox+(x*cs-y*sn)*scale)
-Yp[i]=B*(oy+(d*st-v*ct)*scale)
+Yp[i]=view.bend(B*(oy+d*st*scale))-B*v*ct*scale
 Zp[i]=d*ct+v*st
 }
-let horizon=(oy-142*scale*st)*B
-for(let y=0;y<height;y++){
-let a=y/height,k=clamp(y/Math.max(1,horizon)),storm=false
-let sky=storm?rgb(26+64*k,31+58*k,57+57*k):rgb(51+139*k,102+120*k,148+85*k)
-pixels.fill(y<horizon?sky:rgb(15+7*a,57+39*a,82+35*a),y*width,(y+1)*width)}
-function tri(i,j,k){
-let x=Xp[i],y=Yp[i],a=Xp[j]-x,b=Yp[j]-y,c=Xp[k]-x,d=Yp[k]-y,det=a*d-b*c
-if(Math.abs(det)<.00001)return
-let left=Math.max(0,Math.ceil(x+Math.min(0,a,c))),right=Math.min(width-1,Math.floor(x+Math.max(0,a,c))),bottom=Math.min(height-1,Math.floor(y+Math.max(0,b,d)))
-for(let py=Math.max(0,Math.ceil(y+Math.min(0,b,d)));py<=bottom;py++){
-let u=((left-x)*d-(py-y)*c)/det,v=(a*(py-y)-b*(left-x))/det
-for(let px=left,l=py*width+left;px<=right;px++,l++,u+=d/det,v-=b/det){
-if(u<-.00001||v<-.00001||u+v>1.00001)continue
-let r=1-u-v,z0=Zp[i]*r+Zp[j]*u+Zp[k]*v
-if(z0<=depth[l])continue
-depth[l]=z0;let m=r>=u&&r>=v?i:u>v?j:k
-pick[l]=m;pixels[l]=col[m]
-}}
-}
+
 for(let i=0;i<N;i++){
 let v=h(i),r=rand[i],c
+let border=Math.min(i%W,W-1-i%W,i/W|0,H-1-(i/W|0))
 if(v<=0){
-let a=clamp(1+v/87),f=Yp[i]/height
+let a=clamp(1+v/87),f=clamp(Yp[i]/height)
 c=rgb(15+7*f+a*a*35,57+39*f+a*a*96,82+35*f+a*a*77)
 if(v>-4)c=rgb(155,222,211)
 }else{
-let shade=clamp(.83+(h(i+1)-h(i-1))*.026+(h(i+W)-h(i-W))*.015+(r-.5)*.22,.39,1.36)
+let shade=clamp(.83+(h(i+1)-h(i-1))*L.shadeX+(h(i+W)-h(i-W))*L.shadeY+(r-.5)*.22,.57,1.36)
 let a=clamp((v-260)/370),d=clamp(v/180)
 let red=165-76*d+38*a,green=173-49*d-17*a,blue=89-15*d+23*a
 if(v<10){red=224;green=205;blue=147}
@@ -1088,19 +1535,101 @@ if(layer===2){red=95;green=146;blue=128;if(Math.floor(v/100)!=Math.floor(h(i+W)/
 if(layer===1){red=51;green=66;blue=80}
 c=rgb(red*shade,green*shade,blue*shade)
 }
-col[i]=paint(i,c,r,v)
+c=paint(i,c,r,v)
+col[i]=layer!==0||seaMode&&(wave[i]>.12||started&&t<42&&Math.abs(hypot(X(i)-X(origin),Y(i)-Y(origin))-t*6)<1.8)?c:L.tint(c,i,v<=0)
+
+if(v<=0){
+ // A zero colour preserves the continuous ocean, including its horizon haze.
+ // Retain the hit map for placing offshore vents and earthquake epicentres.
+ let waterWeight=clamp(border/6)*clamp(1+v/88)
+ if(wave[i]>.12||seaMode&&started&&t<42&&Math.abs(hypot(X(i)-X(origin),Y(i)-Y(origin))-t*6)<1.8)waterWeight=wave[i]>.12?clamp(border/9)*clamp(wave[i]/1.5):clamp(border/4)
+ let haze=clamp(1-(Yp[i]-horizon)/(height*.21))
+ let offshore=L.tint(rgb(15+7*clamp(Yp[i]/height),57+39*clamp(Yp[i]/height),82+35*clamp(Yp[i]/height)),0,true)
+ let sea=mixPixel(offshore,L.haze,.55*haze*haze)
+ col[i]=waterWeight<=0?0:mixPixel(sea,col[i],waterWeight)
+}else if(!layer){
+ let fog=clamp(1-(Yp[i]-horizon)/(height*.25))*clamp(-Zp[i]/65)
+ col[i]=mixPixel(col[i],L.haze,fog*.22)
 }
-for(let i=0;i<N-W;i++){if(i%W===W-1)continue;tri(i,i+1,i+W);tri(i+W+1,i+W,i+1)}
-bg.putImageData(img,0,0);g.drawImage(back,0,0,w,l)
+}
+raster({N,W,width,height,Xp,Yp,Zp,depth,pick,pixels,col})
+bg.putImageData(img,0,0);g.imageSmoothingEnabled=false;g.drawImage(back,0,0,w,l)
 function rect(x,y,a,b,c){g.fillStyle=c;g.fillRect(x,y,a,b)}
-for(let i=0;i<N;i++){
-let x=Xp[i]/B,y=Yp[i]/B,r=rand[i],s=scale;if(hidden(i))continue
-if(y<0||y>l+20||x<0||x>w)continue
-if(h(i)<0&&r>.96&&!wave[i]){rect(x,y,s*(.5+rand[i-1]*2),.8,'#acf7ff40');continue}
-if(seen[i]||layer!==0){if(roof[i]&&seen[i])rect(x,y,s*1.45,s*.65,"#653f37");continue}
-if(!seaMode&&!mud&&trees[i]&&z[i]>190){rect(x,y-s,s*.6,s,"#496e78");rect(x,y-s,s*.5,s*.4,"#effaff")}else if(trees[i]){let a=s*trees[i];rect(x,y,a,.34*a,'#162f2955');rect(x-a*.37,y-a*.85,a*.8,a,r>.5?'#295541':'#28513b');rect(x-a*.39,y-a,a*.6,a*.68,r>.5?'#508046':'#416d40');rect(x-a*.25,y-a*1.24,a*.35,a*.5,'#71934b')}
-if(roof[i]){let a=s*1.25,b=a*(.6+r);rect(x,y,a*1.4,a*.45,'#29251f88');rect(x-a/2,y-b,a,b,'#fff1cf');rect(x+.1*a,y-b,a*.45,b,'#9a917d');rect(x-a*.6,y-b-.2*a,1.25*a,.49*a,r>.23?'#c56440':'#526071');rect(x-.58*a,y-b-.23*a,a,.18*a,'#ffc58a')}
+// Pixel sprites share the projected terrain anchor and simulation clock.
+let dustBudget=84
+function damage(i,x,y,s){
+ let r=rand[i],house=roof[i],f=washed[i],age=done?100:t-(f||broken[i])
+ let shock=seaMode?t-hypot(X(i)-X(origin),Y(i)-Y(origin))/6:-1
+ let cracked=seaMode&&house&&impact[i]>.33&&!flood[i]
+ if(!broken[i]&&!cracked)return false
+ let a=s*1.3,u=clamp(age/(f?8:seaMode?12:9)),side=r>.5?1:-1
+ let vx=flowX[i],vy=flowY[i],len=max(.1,hypot(vx,vy))
+ let dx=(vx*cs-vy*sn)/len,dy=(vx*sn+vy*cs)*st/len
+ let snow=!seaMode&&!mud
+ function b(X,Y,W,H,c){
+   rect(round(x+X*a),round(y+Y*a),max(1,round(W*a)),max(1,round(H*a)),c)
+ }
+ if(seaMode&&shock>=0&&shock<18)x+=sin(shock*1.7+r)*a*.32*(1-shock/18)
+ if(!house){
+   if(f)return true
+   let v=seaMode?side:dx,k=seaMode?.16:dy
+   if(!seaMode&&(solid[i]>1.7||u===1&&r<.57))return true
+   b(-.11,-.22,.2,.31,'#594235')
+   for(let j=0;j<4;j++)b(j*v*u*.29,j*(k*u-.95*(1-u))*.29,.32,.18,j===3?'#be9766':'#553f32')
+   if(snow)b(-.22,-.08,.54,.14,'#e8f5ff')
+   return true
+ }
+ if(!broken[i]){
+   let h=.72+r
+   b(-.5,-h,1,h,L.colours[5]);b(.1,-h,.42,h,L.colours[6])
+   b(-.59,-h-.22,1.23,.43,L.colours[7])
+   b(-.39,-h*.63,.27,.29,'#374452')
+   b(.12,-h*.79,.12,h*.37,'#493b39');b(-.02,-h*.46,.18,.13,'#493b39');b(-.09,-h*.38,.1,h*.38,'#493b39')
+   return true
+ }
+ if(f){
+   if(wave[i]>.45){
+     if(age<6){b(-.48,-.21,.91,.29,'#70453b');b(-.6,-.26,.77,.12,'#ffdac2')}
+     return true
+   }
+   b(-.63,-.1,1.18,.23,'#484443');b(.27,-.32,.18,.29,'#98755a')
+   b(-.52,-.21,.62,.14,'#b69574');return true
+ }
+ let fall=seaMode?clamp((u-.2)*1.35):u
+ let bury=seaMode?0:clamp((solid[i]+.2*mol[i])*.36+load[i]*.105)
+ if(!seaMode){
+   let shift=(mud?1.65:.48)*fall
+   x+=dx*a*shift;y+=dy*a*shift
+ }
+ let high=(.72+r)*(1-fall*(seaMode?.94:mud?.8:.44))*(1-bury)
+ if(bury<.98){
+   b(-.65,-.08,1.34,.25,'#22263366')
+   b(-.51,-high,1.02,high,L.colours[5]);b(.08,-high,.46,high,L.colours[6])
+   if(high>.45)b(-.34,-high*.73,.28,.26,'#313944')
+   let split=fall*(snow?.06:.35)
+   b(-.62-split,-high-.25,.69,.39,seaMode&&fall>.6?'#72483b':L.colours[7])
+   b(.04+split,-high-.25+split*.52,.58,.36,L.colours[8])
+   b(-.59-split,-high-.29,.72,.13,snow?'#f6fdff':'#d7ad87')
+   if(snow)b(.04,-high-.26,.61,.14,'#d2ebfb')
+ }
+ if(!seaMode){
+   b(-.77,-.14,.94,.26,snow?'#d2edfc':'#785038')
+   b(-.45,-.23,.58,.13,snow?'#ffffff':'#a47c53')
+   if(mud)b(.19,-.1,.76,.16,'#50382d')
+ }else if(fall>.4){
+   b(-.31,-.31,.36,.37,'#7e7770');b(-.68,-.2,.53,.21,'#b3a38c');b(.38,-.41,.2,.48,'#594940')
+ }
+ if(u<1&&dustBudget-->0){
+   for(let j=-1;j<=1;j+=2)b(j*u*(1+r),-u*(1-u)*5,.32,.24,j>0?'#694734':'#bf9673')
+   g.globalAlpha=(1-u)*.67
+   b(-.62-u,-.74-u,1.28+2*u,.85+u,snow?'#f5fcff':mud?'#be8f60':'#ddc8a9')
+   b(-.41-u,-.97-u,.78+u,.3,snow?'#fff':'#efdbbc')
+   g.globalAlpha=1
+ }
+ return true
 }
+foreground({W,N,h,hidden,trees,roof,seen,damage,layer,Xp,Yp,B,w,l,scale,rand,g,L,snow:!seaMode&&!mud,wave:wave,epic:seaMode&&started?origin:-1,t,cx:sunX/B,glow:L.glow,pick,width,height,horizon,view})
+sky.sample(performance.now()-before)
 for(let q of towns){
 let k=q.x+q.y*W;if(hidden(k))continue;let x=Xp[k]/B,y=Yp[k]/B+16
 g.font='600 12px system-ui';g.textAlign='center';g.lineWidth=3;g.strokeStyle='#142528cb';g.fillStyle=q.hits?'#ffac7b':'white';let label=q.name+(q.hits?' −'+q.hits:'');g.strokeText(label,x,y);g.fillText(label,x,y)}
@@ -1112,11 +1641,40 @@ g.beginPath();g.arc(px,py,8,0,tau);g.fill();g.stroke()
 g.strokeStyle='white';g.beginPath();g.arc(px,py,12,0,tau);g.stroke()
 if(!seaMode){g.strokeStyle='#ff7949';g.lineWidth=3;g.beginPath();for(let j=-P[1]/2;j<=P[1]/2;j++){let k=origin+j;if(k>=0&&k<N&&Y(k)==Y(origin))g.lineTo(Xp[k]/B,Yp[k]/B)}g.stroke()}
 }
-if(!seaMode&&layer===0){
-for(let j=0;j<particles.length;j+=7){
-let p=particles[j],i=idx(p.x,p.y),r=rand[(i+j)%N]
-if(!hidden(i))rect(Xp[i]/B,Yp[i]/B-r*scale*(mud?1.4:4),scale*.78,scale*.85,mud?'#eab072aa':'#ffffffbb')
-}
+if(started&&!layer){
+ // Use a fixed sample budget independent of release width and flooded area.
+ function puff(i,r,foam){
+   let x=Xp[i]/B,y=Yp[i]/B
+   if(x<0||x>w||y<0||y>l+18||hidden(i))return
+   let p=(t*.116+r)%1,wet=foam||!mud
+   let lift=foam?2.2:mud?2.35:mode===1?2.7:4.2
+   let u=max(1,round(scale*(foam?.39:mud?.51:.58)*(1+p)))
+   x=round(x+(r-.5)*scale*2);y=round(y-scale*lift*p*(2-p))
+   g.globalAlpha=(1-p)*.76
+   rect(x-2*u,y,5*u,2*u,wet?'#ceeafa':'#723c24')
+   rect(x-u,y-u,3*u,u,wet?'#ffffff':'#ecb979')
+   g.globalAlpha=1
+   rect(x+round(2*u*r),y-2*u,u,u,wet?'#ffffff':r>.5?'#402a20':'#ffdaa1')
+ }
+ if(seaMode){
+   for(let j=0;j<min(sprayCount,spray.length)&&!done;j++)puff(spray[j],rand[spray[j]],true)
+   for(let p of drift){
+     let i=idx(p.x,p.y)
+     if(hidden(i))continue
+     let x=Xp[i]/B,y=Yp[i]/B,sz=scale*(.72+p.r*.84)
+     let bob=wave[i]>.35?sin(t*.7+p.r*6)*scale*.18:0
+     x=round(x-sz*.5);y=round(y+bob)
+     rect(x,y,sz,max(1.6,sz*.43),p.kind===1?'#a24731':'#63452e')
+     rect(x,y-1,sz*.66,max(1,sz*.14),p.kind===1?'#ffb179':'#d1ac78')
+     if(wave[i]>.4)rect(x-1,y+sz*.34,sz*1.2,1,'#ecffff')
+   }
+ }else{
+   let step=max(1,Math.ceil(particles.length/148))
+   for(let j=0;j<particles.length;j+=step){
+     let p=particles[j]
+     if(p.u*p.u+p.v*p.v>.1)puff(idx(p.x,p.y),rand[j],false)
+   }
+ }
 }
 $('state').textContent=done?'■ COMPLETE':!started?'● READY':!run?'Ⅱ PAUSED':seaMode?t<30?'● SHAKING':amplitude()?'● TSUNAMI':'● SETTLING':mud?'● FLOWING':'● SLIDING'
 $('time').textContent=round(t*(seaMode?3:1.2))+' s'
@@ -1146,7 +1704,8 @@ if(saved){
  saved.p.forEach((v,i)=>{let input=$('p'+i);input.value=v;input.oninput()})
  origin=saved.origin;reset()
 }
-engine={read:()=>({tab:active,shape:worlds[+seaMode].history.at(-1)[0],seed,mode,p:P.slice(),origin,speed,layer})}
+sky.load(saved?.light)
+engine={read:()=>({light:sky.save(),tab:active,shape:worlds[+seaMode].history.at(-1)[0],seed,mode,p:P.slice(),origin,speed,layer})}
 if(saved){$('rates').children[[1,4,16].indexOf(saved.speed)].click();$('layers').children[saved.layer].click()}
 
 let observer=new ResizeObserver(()=>dirty=true);observer.observe(C)
@@ -1158,7 +1717,7 @@ while(acc>=85&&!done){acc-=85;t++;seaMode?coast():slide()}
 if(done){run=false;ui()}
 dirty=true
 }
-if(dirty){render();dirty=false}
+if(dirty)render()
 if(gain)gain.gain.setTargetAtTime(run&&$('sound').textContent==='Sound on'?.23:0,audio.currentTime,.08)
 last=now;raf=requestAnimationFrame(frame)
 }
@@ -1182,4 +1741,4 @@ navigator.serviceWorker.addEventListener('controllerchange',()=>{offlineLabel=do
 }).catch(()=>{offlineLabel=document.getElementById('net').textContent='Online only'})
 }
 }
-</script></html>
+</script></body></html>
