@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#10171c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Caldera"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="icon" href="./icon-192.png"><link rel="manifest" href="./app.webmanifest"><title>Caldera — Natural Disaster Simulator</title><meta name="application-version" content="2.5">
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#10171c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Caldera"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="icon" href="./icon-192.png"><link rel="manifest" href="./app.webmanifest"><title>Caldera — Natural Disaster Simulator</title><meta name="application-version" content="2.7.2">
 <style>
 @media (forced-colors:none){
   body select,body #vents select{
@@ -11,7 +11,15 @@
   @media(max-width:900px){body #vents button{padding-inline:6px}}
 }
 </style>
-<body><div id="game" style="display:contents"></div><template id="lavaUI"><style>
+<body><div id="game" style="display:contents"></div><button id=showUI aria-label="Restore interface" title="Show UI (H or Escape)">⛶ <span>Show UI</span></button><style>
+#showUI{display:none;position:fixed;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));z-index:20;background:#111b21b8;color:white;border:1px solid #ffffff44;border-radius:7px;padding:10px 13px;font:600 13px system-ui;min-height:44px;cursor:pointer}
+body.clean #showUI{display:flex;gap:6px;align-items:center}
+body.clean #game header,body.clean #game aside,body.clean #game footer,body.clean #game #view> :not(canvas){display:none!important}
+body.clean,body.clean #game article{padding:0!important}
+body.clean #game main{height:100dvh;flex-direction:row!important}
+body.clean #note,body.clean #toastRail{visibility:hidden!important}
+@media(max-width:620px){body header #hideUI{min-width:0;padding-inline:7px}}
+</style><template id="lavaUI"><style>
 *{box-sizing:border-box}body{margin:0;background:#10171c;color:#f1f4f4;font:14px system-ui;--o:#ff7949;--b:#303a40;--m:#a1b0b8}body,main,aside{display:flex}body,aside{flex-direction:column;height:100dvh}header,footer,.row,nav,button,.line{display:flex;align-items:center;gap:10px}header{padding:0 22px;height:64px;flex:none;border-bottom:1px solid var(--b)}strong{letter-spacing:3px;font-size:18px}small,.micro,h4{font:600 11px ui-monospace,monospace;letter-spacing:1.3px;text-transform:uppercase;color:var(--m)}small{border-left:1px solid #45515a;padding-left:16px;margin-left:5px}.end{margin-left:auto}button,select{font:600 13px system-ui;color:inherit;cursor:pointer;background:#202a31;border:1px solid #39454c;border-radius:7px;padding:9px 12px;justify-content:center}button:hover,select:hover{border-color:#94a5aa}button:disabled{opacity:.45;cursor:default}main{flex:1;min-height:0}aside{width:310px;flex:none;height:100%;background:#161e24;border-right:1px solid var(--b)}section{overflow:auto;scrollbar-width:thin;scrollbar-color:#435058 transparent;padding:20px;flex:1}h4{margin:0 0 13px}select{width:100%;min-width:0;padding:11px}hr{border:none;border-top:1px solid var(--b);margin:20px 0}.line{justify-content:space-between;margin:15px 0 6px;font-size:13px}output{color:#ff986c;font:13px monospace}input{width:100%;margin:4px 0;appearance:none;border-radius:5px;height:4px;background:linear-gradient(to right,var(--o) var(--v),#3d494e var(--v));cursor:pointer}input::-webkit-slider-thumb{appearance:none;background:#ff8956;width:13px;height:13px;border-radius:50%}input{accent-color:var(--o)}.base{padding:16px 20px;border-top:1px solid var(--b)}#go{width:100%;background:var(--o);color:#201711;border:none;height:47px;font-size:15px}#go:hover{background:#ff966a}article{flex:1;display:flex;flex-direction:column;min-width:0}#view{position:relative;flex:1;overflow:hidden;background:#12445a}canvas{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}nav,.float{position:absolute;background:#111b21ed;border:1px solid #ffffff24;border-radius:9px;padding:4px;box-shadow:0 3px 14px #00121d33}nav{top:18px;right:18px;gap:2px}nav button,.float button,#rates button{background:none;border:none;color:#bfcbd1;padding:8px 11px}.active{background:#3b494f!important;color:white!important}#zoom{right:18px;bottom:20px}#zoom button{font-size:19px;width:35px}#name{position:absolute;left:21px;top:22px;text-shadow:0 2px 5px #002533}#name b{font-size:21px}#state{font:11px monospace;letter-spacing:1px;margin-top:6px;color:#fff}footer{padding:16px 22px;gap:4%;border-top:1px solid var(--b);flex-wrap:wrap;row-gap:12px}footer b{display:block;font:500 19px monospace;margin-top:5px}#rates{gap:1px}#rates button{padding:8px}#news{position:absolute;left:20px;bottom:22px;font:12px system-ui;background:#0e1a20cd;border-radius:5px;padding:8px 12px;max-width:65%}dialog{color:inherit;background:#192329;border:1px solid #415059;border-radius:14px;width:min(460px,95vw);padding:24px;line-height:1.55}dialog::backdrop{background:#040b10aa}p{color:#bfccd2;font-size:13px}h2{margin-top:0}#forecast{line-height:1.5;color:#bdcbd2;font-size:13px}#forecast b{color:#ff9466}#dice{font-size:19px;height:41px}#locate{width:100%;margin-top:10px}#locate.on{color:var(--o)}#sound{min-width:37px}svg{flex:none}
 @media(max-width:950px){aside{width:265px}section{padding:15px}footer{padding:12px;gap:14px}footer b{font-size:16px}#name b{font-size:16px}nav{top:12px;right:10px}nav button{padding:7px}small{display:none}}
 @media(max-width:730px){header{height:49px;padding:0 10px}strong{font-size:14px}main{flex-direction:column-reverse}aside{width:100%;height:39%;flex:none}article{min-height:0}section{padding:12px 16px}.base{padding:8px 14px}#go{height:38px}#name{left:10px;top:10px}#name b{font-size:14px}nav button{font-size:11px;padding:6px}nav{top:7px}footer{gap:7px;justify-content:space-between;padding:7px 10px}.micro{font-size:9px;letter-spacing:.4px}footer b{font-size:13px}#rates button{padding:4px;font-size:11px}#news{bottom:7px;left:7px;font-size:10px}#zoom{bottom:7px;right:7px}#zoom button{padding:3px;width:25px}header button{font-size:11px;padding:6px}#rates{margin:0}}
@@ -46,7 +54,7 @@ select{font-size:16px}input[type=range]{height:34px;background-size:100% 5px;bac
 #tabs{display:flex;gap:4px;margin-left:10px}#tabs .active{color:#ff9c75!important;background:#422d25!important;border-color:#985438}#preset{flex:1}#dice,#backMap{padding:6px;min-width:38px;font-size:18px}#backMap:disabled{opacity:.35}
 @media(max-width:980px){#net{display:none}header{gap:5px}header button{padding:6px 8px}#tabs{margin:0}}
 @media(max-width:730px){header svg,header strong{display:none}header button{min-width:0;font-size:11px;padding:5px}#tabs{gap:2px;margin:0}header{gap:3px;padding:0 4px}}
-@media(max-width:480px){header{height:auto;min-height:82px;flex-wrap:wrap;justify-content:center;padding:4px}#tabs{width:100%;justify-content:center}header button{min-height:34px;padding:4px 9px}#panel{margin:0}#view nav button{font-size:10px;padding:4px}#name b{font-size:12px}#state{max-width:120px}#name{max-width:125px}#sound{display:flex}}</style><header><svg width="35" height="32" viewBox="0 0 36 32" fill="#ff7949"><path d="M0 29 13 8h9l14 21H24l-7-12-3 5h3l4 7zm14-25-4-3 6 1 2 4 3-6 4 1-5 5h-5z"/></svg><strong>CALDERA</strong><div id=tabs><button id=volcano>Volcanos</button><button id=mount>Slides</button><button id=sea>Quakes</button></div><button id=panel aria-expanded=true>Hide settings</button><span id=net></span><button id=crew aria-label="Explorer log"></button><button id=sound>Sound off</button><button onclick="document.getElementById('help').showModal()">Guide</button></header>
+@media(max-width:480px){header{height:auto;min-height:82px;flex-wrap:wrap;justify-content:center;padding:4px}#tabs{width:100%;justify-content:center}header button{min-height:34px;padding:4px 9px}#panel{margin:0}#view nav button{font-size:10px;padding:4px}#name b{font-size:12px}#state{max-width:120px}#name{max-width:125px}#sound{display:flex}}</style><header><svg width="35" height="32" viewBox="0 0 36 32" fill="#ff7949"><path d="M0 29 13 8h9l14 21H24l-7-12-3 5h3l4 7zm14-25-4-3 6 1 2 4 3-6 4 1-5 5h-5z"/></svg><strong>CALDERA</strong><div id=tabs><button id=volcano>Volcanos</button><button id=mount>Slides</button><button id=sea>Quakes</button><button id=asteroid>Asteroids</button></div><div id=headerActions><button id=panel aria-expanded=true>Hide settings</button><button id=sound type=button aria-label="Sound" aria-pressed=false title="Enable sound"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><g class=sound-waves><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></g><g class=sound-mute><path d="m16 9 5 6m0-6-5 6"/></g></svg></button><div id=explorerMenu><button id=crew aria-label="Explorer menu" aria-expanded=false aria-controls=explorerDropdown></button><div id=explorerDropdown hidden role=group aria-label="Explorer options"><button id=openExplorer><svg viewBox="0 0 20 20" aria-hidden=true><path d="M4 3h6c2 0 3 1 3 3v11H7c-2 0-3-1-3-3zM13 6h3v11h-3M7 7h3m-3 3h3"/></svg><span>Explorer log</span><i class=menu-arrow aria-hidden=true></i></button><div class=menu-rule></div><button id=hideUI title="Hide interface (H)" aria-label="Hide interface"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2H2v4m8-4h4v4M2 10v4h4m8-4v4h-4"/></svg><span>Hide UI</span></button><button id=openGuide>Field guide</button><div class=menu-status><span id=net></span></div></div></div></div></header>
 <main><aside><section><details open><summary>Basic</summary><div><div class=scenarioBar><h4>Scenario</h4><button id=backMap title="Previous landscape" aria-label="Previous landscape">↶</button><button id=dice title="Generate new terrain" aria-label="Generate new terrain">⚄</button></div><select aria-label="Scenario" id=preset><option>Island arc</option><option>Shield volcano</option><option>Caldera lake</option><option>Submarine vent</option><option>Coastal fissure</option><option>Plug dome</option><option>Glacial eruption</option><option>Volcanic lightning</option></select>
 <div id=eruption></div></div></details><details id=skyPanel><summary>Environment <span class=mini id=summaryTime></span></summary><div>
 <label class=line for=dayStart>Start time<output id=startValue></output></label>
@@ -99,7 +107,7 @@ select{font-size:16px}input[type=range]{height:34px;background-size:100% 5px;bac
 #tabs{display:flex;gap:4px;margin-left:12px}#tabs .active{color:#ff9c75!important;background:#422d25!important;border-color:#985438}.base{display:flex;gap:8px}#move{width:100%;margin-top:12px}#move.on{color:coral;border-color:coral}#forecast{min-height:65px}#news{max-width:72%}#guide{display:none}@media(max-width:1100px){nav{top:70px}}@media(max-width:730px){header svg,header strong{display:none}#tabs{margin:0}header button{min-width:0;padding:4px}nav{top:6px}#name b{font-size:11px}#name{max-width:119px}#news{max-width:95%}footer .micro{font-size:8px}footer b{font-size:11px}#rates button{min-width:30px}#rates{margin:0}#view{min-height:190px}}@media(max-width:380px){#sound{display:none}}#preset{flex:1}#dice,#backMap{padding:6px;min-width:38px;font-size:18px}#backMap:disabled{opacity:.35}#tabs{display:flex;gap:4px;margin-left:10px}#tabs .active{color:#ff9c75!important;background:#422d25!important;border-color:#985438}#preset{flex:1}#dice,#backMap{padding:6px;min-width:38px;font-size:18px}#backMap:disabled{opacity:.35}
 @media(max-width:980px){#net{display:none}header{gap:5px}header button{padding:6px 8px}#tabs{margin:0}}
 @media(max-width:730px){header svg,header strong{display:none}header button{min-width:0;font-size:11px;padding:5px}#tabs{gap:2px;margin:0}header{gap:3px;padding:0 4px}}
-@media(max-width:480px){header{height:auto;min-height:82px;flex-wrap:wrap;justify-content:center;padding:4px}#tabs{width:100%;justify-content:center}header button{min-height:34px;padding:4px 9px}#panel{margin:0}#view nav button{font-size:10px;padding:4px}#name b{font-size:12px}#state{max-width:120px}#name{max-width:125px}#sound{display:flex}}</style><header><svg width="35" height="32" viewBox="0 0 36 32" fill="#ff7949"><path d="M0 29 13 8h9l14 21H24l-7-12-3 5h3l4 7zm14-25-4-3 6 1 2 4 3-6 4 1-5 5h-5z"/></svg><strong>CALDERA</strong><div id=tabs><button id=volcano>Volcanos</button><button id=mount>Slides</button><button id=sea>Quakes</button></div><button id=panel aria-expanded=true>Hide settings</button><span id=net></span><button id=crew aria-label="Explorer log"></button><button id=sound>Sound off</button><button onclick="document.getElementById('help').showModal()">Guide</button></header>
+@media(max-width:480px){header{height:auto;min-height:82px;flex-wrap:wrap;justify-content:center;padding:4px}#tabs{width:100%;justify-content:center}header button{min-height:34px;padding:4px 9px}#panel{margin:0}#view nav button{font-size:10px;padding:4px}#name b{font-size:12px}#state{max-width:120px}#name{max-width:125px}#sound{display:flex}}</style><header><svg width="35" height="32" viewBox="0 0 36 32" fill="#ff7949"><path d="M0 29 13 8h9l14 21H24l-7-12-3 5h3l4 7zm14-25-4-3 6 1 2 4 3-6 4 1-5 5h-5z"/></svg><strong>CALDERA</strong><div id=tabs><button id=volcano>Volcanos</button><button id=mount>Slides</button><button id=sea>Quakes</button><button id=asteroid>Asteroids</button></div><div id=headerActions><button id=panel aria-expanded=true>Hide settings</button><button id=sound type=button aria-label="Sound" aria-pressed=false title="Enable sound"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><g class=sound-waves><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></g><g class=sound-mute><path d="m16 9 5 6m0-6-5 6"/></g></svg></button><div id=explorerMenu><button id=crew aria-label="Explorer menu" aria-expanded=false aria-controls=explorerDropdown></button><div id=explorerDropdown hidden role=group aria-label="Explorer options"><button id=openExplorer><svg viewBox="0 0 20 20" aria-hidden=true><path d="M4 3h6c2 0 3 1 3 3v11H7c-2 0-3-1-3-3zM13 6h3v11h-3M7 7h3m-3 3h3"/></svg><span>Explorer log</span><i class=menu-arrow aria-hidden=true></i></button><div class=menu-rule></div><button id=hideUI title="Hide interface (H)" aria-label="Hide interface"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2H2v4m8-4h4v4M2 10v4h4m8-4v4h-4"/></svg><span>Hide UI</span></button><button id=openGuide>Field guide</button><div class=menu-status><span id=net></span></div></div></div></div></header>
 <main><aside><section><details open><summary>Basic</summary><div><div class=scenarioBar><h4>Scenario</h4><button id=backMap title="Previous landscape" aria-label="Previous landscape">↶</button><button id=dice title="New landscape">⚄</button></div><select aria-label="Scenario" id=preset></select>
 <button id=move></button><div id=primary></div></div></details><details id=skyPanel><summary>Environment <span class=mini id=summaryTime></span></summary><div>
 <label class=line for=dayStart>Start time<output id=startValue></output></label>
@@ -146,7 +154,28 @@ select{font-size:16px}input[type=range]{height:34px;background-size:100% 5px;bac
 #log button{min-height:40px}
 #log .warn,#crew.warn{color:#ffb58d;border-color:#dc7048}
 #log .item button{padding:8px}
-#note{position:fixed;left:50%;transform:translateX(-50%);bottom:15%;width:max-content;max-width:92vw;background:#101a22f5;color:#fff3da;border:1px solid #8f6545;border-radius:10px;padding:11px 16px;pointer-events:none;z-index:20;box-shadow:0 6px 22px #0005}
+#log .progressHero{display:flex;align-items:center;gap:14px;padding:14px 16px;margin:0 0 18px;border:1px solid #4e4940;border-radius:9px;background:#292a29}
+#log .progressHero>div{min-width:0;flex:1}
+#log .progressHero b{font:700 30px ui-monospace,monospace;display:block;margin:5px 0;color:#ffbd7d}
+#log .progressHero small{font:500 16px ui-monospace,monospace;letter-spacing:0;color:#9caeb7;border:0;padding:0;margin:0}
+#log .logProgress{height:6px;background:#465057;border-radius:9px;overflow:hidden}
+#log .logProgress i{height:100%;display:block;background:#ffad72;border-radius:9px}
+#log .discoveryGroup{display:flex;justify-content:space-between;align-items:center;margin:22px 0 8px}
+#log .discoveryGroup span{color:#91a3ae;font:11px ui-monospace,monospace}
+#log .discoveryMark{display:grid;place-items:center;flex:none;width:36px;height:36px;background:#233039;border:1px solid #43515b;border-radius:8px;color:#81929d;font-size:22px}
+#log .discoveryMark.unlocked{color:#ffc275;background:#45362b;border-color:#8b593c}
+#log .unlockDate{color:#adbcc4;font:11px ui-monospace,monospace;text-align:right;white-space:nowrap}
+@media(max-width:420px){#log .progressHero{padding:11px;gap:10px}#log .progressHero button{padding:6px 8px;font-size:11px}#log .unlockDate{font-size:9px;white-space:normal;max-width:63px}}
+
+ #note{position:fixed;right:16px;left:auto;top:50%;bottom:auto;transform:translateY(-50%);width:max-content;max-width:92vw;background:#101a22f5;color:#fff3da;border:1px solid #8f6545;border-radius:10px;padding:11px 16px;pointer-events:none;z-index:20;box-shadow:0 6px 22px #0005}
+#toastRail{position:fixed!important;top:0!important;bottom:0!important;right:0!important;left:auto!important;width:360px;max-width:100vw;display:flex!important;align-items:center!important;justify-content:flex-end!important;box-sizing:border-box;overflow:hidden;padding-right:16px;padding-right:max(16px,env(safe-area-inset-right,16px));padding-left:16px;pointer-events:none!important;z-index:100!important}
+#discoveryToast{position:relative;inset:auto;flex:0 1 auto;transform:translateX(calc(100% + 40px));opacity:0;transition:transform .32s cubic-bezier(.16,1,.3,1),opacity .24s;display:flex;align-items:center;gap:12px;width:max-content;max-width:320px;padding:13px 17px 13px 12px;background:#1b252cfa;color:#f5f7f8;border:1px solid #95613e;border-radius:9px;box-shadow:0 8px 30px #0007;pointer-events:none}
+#discoveryToast.visible{transform:translateX(0);opacity:1}
+#discoveryToast .discoveryToastStar{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:7px;background:#4a3628;border:1px solid #91603c;color:#ffc275;font-size:25px;line-height:1}
+#discoveryToast .discoveryToastText{min-width:0;display:flex;flex-direction:column;gap:4px}
+#discoveryToastLabel{font:600 10px ui-monospace,monospace;letter-spacing:1px;text-transform:uppercase;color:#e6ae79}
+#discoveryToastName{font:650 15px system-ui;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){#discoveryToast{transition:none}}
 @media(max-width:1180px){body #net{display:none}}
 @media(max-width:1000px){body header strong,body header>svg{display:none}body header{gap:5px}body #tabs{margin:0}#crew span{max-width:60px}}
 @media(max-width:830px){#crew span{display:none}body header button{padding:5px 7px}}
@@ -154,7 +183,59 @@ select{font-size:16px}input[type=range]{height:34px;background-size:100% 5px;bac
 @media(min-width:621px) and (max-width:740px){body header{gap:3px}body header button{font-size:11px;padding:5px}body #crew{min-width:36px;width:36px;padding:1px}}
 #crew.warn:after{content:'!';color:#ffac79}#log .page h2{font-size:20px}#log .faces svg{max-width:100%}
 </style>
-<dialog id="log" aria-label="Explorer log"></dialog><div id="note" role="status" hidden></div><input hidden type="file" accept=".json,application/json" id="backupFile">
+<style>
+body #game header{position:relative;z-index:5;flex-wrap:nowrap;min-height:56px;height:64px;justify-content:flex-start;padding:0 18px;gap:10px;overflow:visible}
+body #game header>svg,body #game header>strong{display:block}
+body #game #tabs{width:auto;flex:0 0 auto;margin-left:10px;gap:4px}
+#headerActions{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
+body #game #panel{display:flex;align-items:center;gap:7px;min-height:40px;padding:8px 12px;margin:0;white-space:nowrap}
+body #game #hideUI svg{display:block;flex:none}
+body #game #sound{display:inline-flex;align-items:center;justify-content:center;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;margin:0;color:#a7b5be;flex:none}
+body #game #sound svg{display:block;flex:none;width:20px;height:20px}
+body #game #sound[aria-pressed=false] .sound-waves,body #game #sound[aria-pressed=true] .sound-mute{display:none}
+body #game #sound[aria-pressed=true]{color:#ffab87;border-color:#985438;background:#422d25}
+body #game #sound:focus-visible{outline:2px solid #ffab87;outline-offset:2px}
+#explorerMenu{position:relative;display:flex}
+body #game #crew{width:auto;min-width:0;height:40px;min-height:40px;padding:4px 10px 4px 6px;gap:8px}
+body #game #crew span{display:block;max-width:95px;overflow:hidden;text-overflow:ellipsis}
+body #game #crew .crew-chevron{flex:none;width:7px;height:7px;margin:0 1px 3px 1px;border:solid #a4b1ba;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .15s}
+body #game #crew[aria-expanded=true] .crew-chevron{transform:rotate(225deg);margin-top:5px}
+body #game #crew[aria-expanded=true]{border-color:#7b8c96;background:#293640}
+#explorerDropdown{position:absolute;top:calc(100% + 9px);right:0;width:220px;max-width:calc(100vw - 18px);padding:5px;background:#19242c;border:1px solid #46545e;border-radius:9px;box-shadow:0 12px 30px #0007;z-index:6}
+#explorerDropdown[hidden]{display:none!important}
+body #game #explorerDropdown button{display:flex;align-items:center;justify-content:flex-start;gap:10px;text-align:left;background:transparent;border:1px solid transparent;border-radius:5px;width:100%;min-width:0;min-height:43px;padding:10px 12px;margin:0;font-size:13px;white-space:nowrap;color:#e5edf0}
+body #game #explorerDropdown button:hover,body #game #explorerDropdown button:focus-visible{background:#2b3943;border-color:#43545f;outline:none}
+body #game #explorerDropdown button svg{display:block;flex:none;width:19px;height:19px;fill:none;stroke:#a1b1ba;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+body #game #openExplorer{font-weight:700}
+.menu-arrow{margin-left:auto;width:6px;height:6px;transform:rotate(-45deg);border:solid #a1b1ba;border-width:0 1.5px 1.5px 0}
+.menu-rule{height:1px;background:#35434d;margin:5px 6px}
+.menu-status{border-top:1px solid #35434d;margin:4px 6px 0;padding:10px 7px 7px}
+body #game #explorerDropdown #net{display:block!important;color:#9ac5bb;font:11px ui-monospace,monospace;letter-spacing:.4px}
+@media(max-width:850px){
+ body #game header>svg,body #game header>strong{display:none}
+ body #game header{padding:0 10px;gap:7px;height:56px}
+ body #game #tabs{margin:0}
+}
+@media(max-width:620px){
+ body #game header{padding:0 6px;gap:4px;height:50px;min-height:50px}
+ body #game #tabs{gap:2px}
+ body #game #tabs button{padding:7px 6px;min-height:38px;font-size:11px}
+ #headerActions{gap:4px}
+ body #game #panel{font-size:11px;padding:7px 8px;min-height:40px}
+ body #game #explorerDropdown #hideUI svg{display:block}
+ body #game #crew{padding:3px 8px 3px 4px;gap:5px;min-height:40px}
+ body #game #crew span{display:none}
+ body #game #crew svg{width:26px;height:26px}
+}
+@media(max-width:490px){
+ body #game header{height:auto;min-height:88px;padding:5px 6px;flex-wrap:wrap;row-gap:3px}
+ body #game #tabs{width:100%;justify-content:center}
+ body #game #tabs button{font-size:12px;padding:6px 9px;min-height:34px}
+ #headerActions{margin-left:auto}
+ body #game #crew span{display:block;max-width:88px}
+}
+</style>
+<dialog id="log" aria-label="Explorer log"></dialog><div id="note" role="status" hidden></div><div id="toastRail" style="position:fixed;top:0;bottom:0;right:0;left:auto;display:flex;align-items:center;justify-content:flex-end;pointer-events:none;z-index:24"><div id="discoveryToast" role="status" aria-live="polite" aria-atomic="true"><span class="discoveryToastStar" aria-hidden="true">★</span><div class="discoveryToastText"><span id="discoveryToastLabel"></span><b id="discoveryToastName"></b></div></div></div><input hidden type="file" accept=".json,application/json" id="backupFile">
 <style>
 body section{padding:4px 16px 18px}
 details{border-bottom:1px solid #344047}
@@ -412,12 +493,15 @@ function foreground({W,N,h,hidden,trees,roof,seen,layer,Xp,Yp,B,w,l,scale,rand,g
  }}
 }
 
-const by=id=>document.getElementById(id),book=by('log'),key='caldera.explorers',version=1
-const tabs={volcano:'Volcanos',mount:'Slides',sea:'Quakes'},links={volcano:'#volcano',mount:'#mountain',sea:'#coast'}
+const by=id=>document.getElementById(id),book=by('log'),key='caldera.local27',version=3
+const tabs={volcano:'Volcanos',mount:'Slides',sea:'Quakes',asteroid:'Asteroids'},links={volcano:'#volcano',mount:'#mountain',sea:'#coast',asteroid:'#asteroid'}
 const medals=[
- ['First eruption','Start a volcanic eruption.'],['Double trouble','Erupt from two or more vents.'],['Land maker','Cool lava into new land above sea level.'],['Fire and ice','Melt ice with lava.'],['Storm cloud','See lightning in an ash plume.'],['Snow surfer','Start an avalanche.'],['Mud runner','Start a mudslide.'],['Ground shaker','Trigger an earthquake.'],['Wave watcher','Make a tsunami.'],['Field explorer','Try all three simulators.']
+ ['First eruption','Start a volcanic eruption.'],['Double trouble','Erupt from two or more vents.'],['Land maker','Cool lava into new land above sea level.'],['Fire and ice','Melt ice with lava.'],['Storm cloud','See lightning in an ash plume.'],['Snow surfer','Start an avalanche.'],['Mud runner','Start a mudslide.'],['Ground shaker','Trigger an earthquake.'],['Wave watcher','Make a tsunami.'],['Field explorer','Try volcanoes, slides and quakes.'],['Space rock','Launch an asteroid.'],['Crater maker','Watch a surface impact form a crater.'],['Ocean splash','Generate waves from an asteroid hitting the ocean.'],['Sky burst','Watch an asteroid airburst.'],['Planet explorer','Start an experiment in all four simulators.']
 ]
-const faces=['Fox','Polar bear','Frog','Panda','Owl','Tiger','Penguin','Corgi']
+const runNames=['Eruptions','Avalanches','Mudslides','Earthquakes','Asteroids']
+const recordDefs=[['Largest lava flow','km²'],['Most new land','ha'],['Fastest slide','km/h'],['Highest quake wave','m'],['Widest crater','km'],['Highest impact wave','m'],['Largest airburst radius','km']]
+const medalGroups=[['Volcanoes',[0,1,2,3,4]],['Slides',[5,6]],['Earthquakes',[7,8]],['Asteroids',[10,11,12,13]],['Exploration',[9,14]]]
+const faces=['Fox' ,'Polar bear','Frog','Panda','Owl','Tiger','Penguin','Corgi']
 function icon(i){
  const [coat,tip,bg]=[['#fa8748','#76372c','#2c4d56'],['#f1f8ff','#9cc2d2','#44607a'],['#8fcb60','#d2f591','#335548'],['#edece0','#24303e','#577678'],['#cb8153','#714732','#41405b'],['#ffac40','#58302d','#654037'],['#344259','#181f29','#5d8393'],['#dfa159','#f9d2aa','#535272']][i]
  const ink='#14222c',snow='#fff4d7'
@@ -436,23 +520,38 @@ function icon(i){
  return `<svg class="badgeArt" aria-hidden="true" viewBox="0 0 16 16" shape-rendering="crispEdges">${art}</svg>`
 }
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
-const fresh=(name='Explorer',face=0)=>({name,face,counts:[0,0,0,0],records:[0,0,0,0],earned:{},last:{},stars:[],tab:'volcano'})
-let db={format:'Caldera',version,selected:0,players:[fresh()]},raw=null,blocked='',timer,engine,toastTimer
+const fresh=(name='Explorer',face=0)=>({name,face,counts:runNames.map(()=>0),records:recordDefs.map(()=>0),earned:{},last:{},stars:[],tab:'volcano'})
+let db={format:'Caldera',version,selected:0,players:[fresh()]},raw=null,blocked='',originalSave=null,timer,engine,toastTimer,medalToastTimer,discoveryHideTimer,pendingMedals=[]
 const player=()=>db.players[db.selected]
 function ensure(ok){if(!ok)throw Error('Invalid backup')}
 const int=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b
 const label=(s,n)=>typeof s==='string'&&s.trim().length>0&&s.length<=n
 function checkWorld(w){
  ensure(w&&(!w.light||(int(w.light.start,0,1440)&&typeof w.light.cycle==='boolean'))&&typeof w.tab==="string"&&Object.hasOwn(tabs,w.tab)&&int(w.seed,1,2147483647)&&int(w.shape,0,5)&&int(w.mode,0,7)&&int(w.layer,0,2)&&[1,4,16].includes(w.speed)&&Array.isArray(w.p))
- const lava=w.tab==='volcano'
- let limits=lava?[[700,1250],[0,7],[50,5000],[1,48],[-60,60],[-100,100],[0,8]]:w.tab==='mount'?[[1,9],[6,38],[0,100],[30,100],[0,100]]:[[5,9.5],[5,100],[0,15],[-2,3],[0,100]]
+ const lava=w.tab==='volcano',asteroid=w.tab==='asteroid'
+ let limits=asteroid?[[10,200],[11,35],[15,90],[1,8],[0,100]]:lava?[[700,1250],[0,7],[50,5000],[1,48],[-60,60],[-100,100],[0,8]]:w.tab==='mount'?[[1,9],[6,38],[0,100],[30,100],[0,100]]:[[5,9.5],[5,100],[0,15],[-2,3],[0,100]]
  ensure(w.p.length===limits.length&&w.p.every((v,i)=>Number.isFinite(v)&&v>=limits[i][0]&&v<=limits[i][1]))
  if(lava){
  ensure(int(w.rock,0,3)&&int(w.moist,0,100)&&int(w.p[6],0,8)&&Array.isArray(w.vents)&&int(w.vents.length,1,8)&&w.vents.every(v=>int(v.x,9,190)&&int(v.y,4,165)&&int(v.w,1,10)))
- }else ensure(int(w.origin,0,33999)&&w.origin%200>=3&&w.origin%200<=196&&w.origin>=600&&w.origin<33400&&(w.mode<4)===(w.tab==='mount'))
+ }else ensure(int(w.origin,0,33999)&&w.origin%200>=3&&w.origin%200<=196&&w.origin>=600&&w.origin<33400&&(asteroid?w.mode<4:(w.mode<4)===(w.tab==='mount')))
  return w
 }
-const migrations={}
+const migrations={
+ 1(data){for(const p of data.players){ensure(Array.isArray(p.counts)&&p.counts.length===4&&Array.isArray(p.records)&&p.records.length===4);p.counts.push(0);p.records.push(0)}data.version=2;return data},
+ 2(data){for(const p of data.players){ensure(Array.isArray(p.records)&&p.records.length===5);p.records.push(0,0)}data.version=3;return data}
+}
+function inferMedals(p){
+ const now=Date.now(),grant=id=>{if(!p.earned[id])p.earned[id]=now}
+ p.counts.forEach((n,i)=>{if(n>0)grant([0,5,6,7,10][i])})
+ if(p.records[1]>0)grant(2)
+ if(p.records[3]>0)grant(8)
+ if(p.records[4]>0)grant(11)
+ if(p.records[5]>0)grant(12)
+ if(p.records[6]>0)grant(13)
+ if(p.counts[0]&&p.counts[3]&&(p.counts[1]||p.counts[2])){
+   grant(9);if(p.counts[4])grant(14)
+ }
+}
 function decode(str){
  ensure(str.length<=4000000)
  let data=JSON.parse(str)
@@ -461,15 +560,22 @@ function decode(str){
  ensure(data.format==='Caldera'&&data.version===version&&Array.isArray(data.players)&&data.players.length&&int(data.selected,0,data.players.length-1))
  for(let p of data.players){
  ensure(label(p.name,22)&&int(p.face,0,7)&&typeof p.tab==="string"&&Object.hasOwn(tabs,p.tab))
- for(let a of [p.counts,p.records])ensure(Array.isArray(a)&&a.length===4&&a.every(n=>Number.isFinite(n)&&n>=0))
- ensure(p.earned&&typeof p.earned==='object'&&!Array.isArray(p.earned)&&Object.entries(p.earned).every(([i,t])=>int(+i,0,medals.length-1)&&int(t,1,8640000000000000)))
+ ensure(Array.isArray(p.counts)&&p.counts.length===runNames.length&&p.counts.every(n=>Number.isSafeInteger(n)&&n>=0))
+ ensure(Array.isArray(p.records)&&p.records.length===recordDefs.length&&p.records.every(n=>Number.isFinite(n)&&n>=0))
+ ensure(p.earned&&typeof p.earned==='object'&&!Array.isArray(p.earned)&&Object.entries(p.earned).every(([i,t])=>String(+i)===i&&int(+i,0,medals.length-1)&&int(t,1,8640000000000000)))
  ensure(p.last&&typeof p.last==='object'&&!Array.isArray(p.last)&&Array.isArray(p.stars))
  for(let [tab,w] of Object.entries(p.last))ensure(checkWorld(w).tab===tab)
- for(let f of p.stars)ensure(label(f.name,40)&&checkWorld(f.world))
+ for(let f of p.stars)ensure(f&&label(f.name,40)&&checkWorld(f.world))
+ inferMedals(p)
  }
  return data
 }
-try{raw=localStorage.getItem(key);if(raw!==null)db=decode(raw)}catch{blocked='Could not read this save. Existing data is untouched.'}
+try{
+ raw=localStorage.getItem(key)
+ originalSave=raw??localStorage.getItem('caldera.local26')??localStorage.getItem('caldera.local21')
+ if(originalSave!==null)db=decode(originalSave)
+ originalSave=null
+}catch{blocked='Could not read this save. Existing data is untouched.'}
 function notice(msg){by('note').textContent=msg;by('note').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>by('note').hidden=true,3300)}
 function flush(){
  clearTimeout(timer);timer=null
@@ -477,10 +583,12 @@ function flush(){
  try{
  let next=JSON.stringify(db)
  if(next===raw)return true
+ if(next.length>4000000)throw Error('capacity')
+ try{decode(next)}catch{throw Error('invalid')}
  if(localStorage.getItem(key)!==raw)throw Error('conflict')
  localStorage.setItem(key,next);raw=next;return true
  }catch(e){
- blocked=e.message==='conflict'?'Another tab changed your save. Reload before continuing.':'Storage unavailable. Export a backup before closing.'
+ blocked=e.message==='conflict'?'Another tab changed your save. Reload before continuing.':e.message==='capacity'?'Save is too large. Export a backup before closing.':e.message==='invalid'?'Could not validate this save. Export a backup before closing.':'Storage unavailable. Export a backup before closing.'
  badge();notice(blocked);return false
  }
 }
@@ -488,30 +596,47 @@ function queue(){if(!timer)timer=setTimeout(()=>{timer=null;flush()},400)}
 function badge(){
  if(!by('crew'))return
  let p=player()
- by('crew').innerHTML=icon(p.face)+`<span>${blocked?'Save error':esc(p.name)}</span>`
+ by('crew').innerHTML=icon(p.face)+`<span>${blocked?'Save error':esc(p.name)}</span><i class=crew-chevron aria-hidden=true></i>`
  by('crew').classList.toggle('warn',!!blocked)
- by('crew').title=blocked||'Explorer log • '+p.name
+ by('crew').title=blocked||'Explorer menu • '+p.name
 }
 function same(a,b){return JSON.stringify(a)===JSON.stringify(b)}
 function remember(){
  if(!engine)return
  let p=player(),w=engine.read()
+ try{checkWorld(w)}catch{return}
  if(!same(p.last[active],w)||p.tab!==active){p.last[active]=w;p.tab=active;badge();queue()}
 }
+function showDiscoveryToast(names){
+ const toast=by('discoveryToast'),rail=by('toastRail')
+ if(!names.length||!toast||!rail)return
+ if(rail.parentElement!==document.body)document.body.appendChild(rail)
+ by('discoveryToastLabel').textContent=names.length===1?'Discovery unlocked':names.length+' discoveries unlocked'
+ by('discoveryToastName').textContent=names.join(' · ')
+ toast.classList.add('visible')
+ clearTimeout(discoveryHideTimer)
+ discoveryHideTimer=setTimeout(()=>toast.classList.remove('visible'),3800)
+}
+function hideDiscoveryToast(){clearTimeout(discoveryHideTimer);by('discoveryToast')?.classList.remove('visible')}
 function earn(id){
  let p=player()
- if(p.earned[id])return
- p.earned[id]=Date.now();notice('★  '+medals[id][0]);queue()
+ if(!int(id,0,medals.length-1)||p.earned[id])return
+ p.earned[id]=Date.now();pendingMedals.push(medals[id][0]);queue()
+ if(!medalToastTimer)medalToastTimer=setTimeout(()=>{
+   medalToastTimer=null
+   const names=pendingMedals.splice(0)
+   if(names.length&&!blocked)showDiscoveryToast(names)
+ },100)
 }
 function begin(kind){
  remember()
- let p=player();p.counts[kind]++
- earn([0,5,6,7][kind])
- if(kind===0&&p.last.volcano.vents.length>1)earn(1)
- if(p.counts[0]&&p.counts[3]&&(p.counts[1]||p.counts[2]))earn(9)
+ let p=player();if(!int(kind,0,runNames.length-1))return;p.counts[kind]++
+ earn([0,5,6,7,10][kind])
+ if(kind===0&&engine?.read().vents?.length>1)earn(1)
+ if(p.counts[0]&&p.counts[3]&&(p.counts[1]||p.counts[2])){earn(9);if(p.counts[4])earn(14)}
  flush()
 }
-function best(i,n){let p=player();if(n>p.records[i]){p.records[i]=n;queue()}}
+function best(i,n){let p=player();if(int(i,0,recordDefs.length-1)&&Number.isFinite(n)&&n>p.records[i]){p.records[i]=n;queue()}}
 for(let ev of ['input','change','click','pointerup'])document.addEventListener(ev,e=>{if(by('game').contains(e.target))remember()})
 window.addEventListener('pagehide',()=>{remember();flush()})
 document.addEventListener('visibilitychange',()=>{if(document.hidden){remember();flush()}})
@@ -522,8 +647,15 @@ function openLog(section=0,msg=''){
  let content='',num=n=>n.toLocaleString('en-CA',{maximumFractionDigits:2})
  let btn=(act,label,style='')=>`<button class="${style}" data-act="${act}">${label}</button>`
  if(section===0){
- content=`<div class="scores">${p.counts.map((n,i)=>score(num(n),['Eruptions','Avalanches','Mudslides','Earthquakes'][i])).join('')}</div><h4>Personal records</h4><div class="scores">${p.records.map((n,i)=>score(n?num(n)+[' km²',' ha',' km/h',' m'][i]:'—',['Largest lava flow','Most new land','Fastest slide','Highest wave'][i])).join('')}</div><h4>Discoveries · ${Object.keys(p.earned).length} / ${medals.length}</h4>`
- content+=medals.map(([name,hint],i)=>row(name,p.earned[i]?new Date(p.earned[i]).toLocaleDateString('en-CA')+' · '+hint:hint,'',`<b class="${p.earned[i]?'gold':'sub'}">${p.earned[i]?'★':'◇'}</b>`)).join('')
+ const total=p.counts.reduce((a,b)=>a+b,0),earned=Object.keys(p.earned).length
+ content=`<div class="progressHero"><div><div class="micro">Discoveries</div><b>${earned} <small>/ ${medals.length}</small></b><div class="logProgress" role="progressbar" aria-label="Discoveries unlocked" aria-valuenow="${earned}" aria-valuemin="0" aria-valuemax="${medals.length}"><i style="width:${earned/medals.length*100}%"></i></div></div>${btn('tab4','View discoveries','primary')}</div><h4>Experiments started · ${num(total)}</h4><div class="scores">${p.counts.map((n,i)=>score(num(n),runNames[i])).join('')}</div><h4>Personal records</h4><div class="scores">${p.records.map((n,i)=>score(n?num(n)+' '+recordDefs[i][1]:'—',recordDefs[i][0])).join('')}</div>` 
+ }else if(section===4){
+ const earned=Object.keys(p.earned).length
+ content=`<div class="progressHero"><div><div class="micro">Discoveries unlocked</div><b>${earned} <small>/ ${medals.length}</small></b><div class="logProgress" role="progressbar" aria-label="Discoveries unlocked" aria-valuenow="${earned}" aria-valuemin="0" aria-valuemax="${medals.length}"><i style="width:${earned/medals.length*100}%"></i></div></div></div>`
+ content+=medalGroups.map(([group,ids])=>`<h4 class="discoveryGroup">${group}<span>${ids.filter(i=>p.earned[i]).length}/${ids.length}</span></h4>`+ids.map(i=>{
+   const [name,hint]=medals[i],unlocked=Boolean(p.earned[i])
+   return row(name,hint,unlocked?`<span class="unlockDate" title="Unlocked">${new Date(p.earned[i]).toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric'})}</span>`:'',`<span class="discoveryMark ${unlocked?'unlocked':''}" aria-label="${unlocked?'Unlocked':'Locked'}">${unlocked?'★':'◇'}</span>`)
+ }).join('')).join('')
  }else if(section===1){
  let w=engine.read(),exists=p.stars.some(f=>same(f.world,w))
  content=`<div class="tools">${btn('save',exists?'★ Saved · rename':'☆ Save this world','primary')}</div><p>Worlds reopen at the start with the same landscape, settings and starting points. Your latest setup in each tab saves automatically.</p><h4>Favourite worlds · ${p.stars.length}</h4>`
@@ -531,13 +663,13 @@ function openLog(section=0,msg=''){
  }else if(section===2){
  content=`<h4>Choose an explorer</h4>`+db.players.map((q,i)=>row(q.name,`${Object.keys(q.earned).length} discoveries · ${q.stars.length} worlds`,i===db.selected?btn('edit','Edit'):btn('switch'+i,'Switch'),icon(q.face))).join('')+`<div class="tools">${btn('new','+ Add explorer','primary')}</div><p>Each explorer has separate records, worlds and discoveries. Switching ends the current run.</p>`
  }else {
- content=`<h4>Saved on this device</h4><p>Progress stays in this browser or installed app. It can disappear if website data is cleared. Save a copy to Files to take it to another device.</p><div class="tools">${btn('export','Export backup','primary')}${btn('import','Import backup')}</div><p>Exports include all explorers and their worlds. Imports add copies and leave your current explorers untouched.</p><hr>${btn('reset','Reset my progress','warn')}<p>Only resets the selected explorer.</p>`
+ content=`<h4>Saved on this device</h4><p>Progress stays in this browser or installed app. It can disappear if website data is cleared. Save a copy to Files to take it to another device.</p><div class="tools">${btn('export','Export backup','primary')}${btn('import','Import backup')}</div><p>Exports include all explorers and their worlds. Imports add copies and leave your current explorers untouched.</p>${originalSave!==null?`<p class=warn>The original save could not be read. Download it before attempting recovery.</p><div class=tools>${btn('exportOriginal','Download original save','warn')}</div>`:''}<hr>${btn('reset','Reset my progress','warn')}<p>Only resets the selected explorer.</p>`
  }
- book.innerHTML=`<div class="head">${icon(p.face)}<div class="grow"><div class="micro">Explorer log</div><div class="who">${esc(p.name)}</div></div>${btn('edit','Edit')}${btn('close','Close')}</div><div class="menu">${['Progress','Worlds','Explorers','Backup'].map((name,i)=>`<button data-act="tab${i}" aria-pressed="${i===section}">${name}</button>`).join('')}</div><div class="page">${blocked?`<p class="warn">${esc(blocked)}</p>`:''}${msg?`<p role="status" class="gold">${esc(msg)}</p>`:''}${content}</div>`
+ book.innerHTML=`<div class="head">${icon(p.face)}<div class="grow"><div class="micro">Explorer log</div><div class="who">${esc(p.name)}</div></div>${btn('edit','Edit')}${btn('close','Close')}</div><div class="menu">${[['Progress',0],['Discoveries',4],['Worlds',1],['Explorers',2],['Backup',3]].map(([name,i])=>`<button data-act="tab${i}" aria-pressed="${i===section}">${name}</button>`).join('')}</div><div class="page">${blocked?`<p class="warn">${esc(blocked)}</p>`:''}${msg?`<p role="status" class="gold">${esc(msg)}</p>`:''}${content}</div>`
  if(!book.open)book.showModal()
  book.scrollTop=0
 }
-const scenarioNames={volcano:['Island arc','Shield volcano','Caldera lake','Submarine vent','Coastal fissure','Plug dome','Glacial eruption','Volcanic lightning'],mount:['Powder avalanche','Wet avalanche','Forest mudslide','Flash mudslide'],sea:['Offshore uplift','Inland fault','Sideways slip','Great tsunami']}
+const scenarioNames={volcano:['Island arc','Shield volcano','Caldera lake','Submarine vent','Coastal fissure','Plug dome','Glacial eruption','Volcanic lightning'],mount:['Powder avalanche','Wet avalanche','Forest mudslide','Flash mudslide'],sea:['Offshore uplift','Inland fault','Sideways slip','Great tsunami'],asteroid:['Rocky asteroid','Iron asteroid','Ocean impact','Airburst']}
 function form(title,copy,value,action,button,face=-1){
  book.querySelector('.page').innerHTML=`<form><h2>${esc(title)}</h2><p>${esc(copy)}</p>${face>=0?`<div class="faces">${faces.map((name,i)=>`<button type="button" aria-label="${name}" aria-pressed="${face===i}" data-avatar="${i}">${icon(i)}</button>`).join('')}</div>`:''}${value!==null?`<label>${button==='Reset'?'Type RESET to confirm':face>=0?'Explorer nickname':'World name'}<input type="text" maxlength="${face>=0?22:40}" required autocomplete="off" value="${esc(value)}"></label>`:''}<div class="tools"><button class="primary">${button}</button><button type="button" data-act="tab${face>=0?2:button==='Reset'?3:1}">Cancel</button></div></form>`
  let f=book.querySelector('form'),input=f.querySelector('input')
@@ -547,7 +679,7 @@ function form(title,copy,value,action,button,face=-1){
  book.scrollTop=0
 }
 function playSaved(tab){
- book.close();flush()
+ clearTimeout(medalToastTimer);medalToastTimer=null;pendingMedals.length=0;hideDiscoveryToast();book.close();flush()
  if(location.hash!==links[tab])location.hash=links[tab]
  active=null;route()
 }
@@ -577,21 +709,43 @@ book.onclick=e=>{
  if(act.startsWith('load')){let w=p.stars[i].world;p.last[w.tab]=w;playSaved(w.tab)}
  if(act.startsWith('drop'))form('Remove world?',p.stars[i].name+' will leave your favourites.',null,()=>{p.stars.splice(i,1);badge();openLog(1)},'Remove')
  if(act==='reset')form('Reset '+p.name+'?', 'Clears your records, discoveries, saved worlds and settings. Export a backup first if you want to keep them.','',()=>{db.players[db.selected]=fresh(p.name,p.face);playSaved(active)},'Reset')
- if(act==='export'){
- let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='Caldera-'+new Date().toISOString().slice(0,10)+'.json';book.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+ if(act==='export'||act==='exportOriginal'){
+  let a=document.createElement('a'),original=act==='exportOriginal';a.href=URL.createObjectURL(new Blob([original?originalSave:JSON.stringify(db)],{type:'application/json'}));a.download='Caldera-'+(original?'original-':'')+new Date().toISOString().slice(0,10)+'.json';book.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
  }
  if(act==='import')by('backupFile').click()
+}
+function importExplorers(data){
+ const n=db.players.length
+ for(const source of data.players){
+   const p=JSON.parse(JSON.stringify(source)),stem=p.name;let i=1
+   while(db.players.some(q=>q.name===p.name)){const suffix=i===1?' (copy)':' ('+i+')';p.name=stem.slice(0,22-suffix.length)+suffix;i++}
+   db.players.push(p)
+ }
+ const recovering=originalSave!==null
+ if(recovering){
+   try{
+     if(localStorage.getItem(key)!==raw)throw Error('conflict')
+     if(raw!==null){
+       let archive=key+'.recovery.'+Date.now()
+       while(localStorage.getItem(archive)!==null)archive+='-1'
+       localStorage.setItem(archive,raw)
+       if(localStorage.getItem(archive)!==raw)throw Error('archive')
+     }
+     blocked=''
+   }catch{db.players.length=n;return {ok:false,message:'Could not preserve the original save. No changes made.'}}
+ }
+ if(!flush()){db.players.length=n;return {ok:false,message:'Could not save import.'}}
+ if(recovering)originalSave=null
+ return {ok:true,message:recovering?'Backup restored. Choose an explorer to play.':'Import complete. Choose an explorer to play.'}
 }
 by('backupFile').onchange=async e=>{
  let file=e.target.files[0];e.target.value='';if(!file)return
  try{
- ensure(file.size<4000000)
+ ensure(file.size<=4000000)
  let data=decode(await file.text())
- form('Import explorers?',`Add ${data.players.length} explorer(s) as separate copies? Your current progress stays here.`,null,()=>{
- let n=db.players.length
- for(let p of data.players){if(db.players.some(q=>q.name===p.name))p.name=p.name.slice(0,15)+' (copy)';db.players.push(p)}
- if(!flush()){db.players.length=n;openLog(3,'Could not save import.');return}
- openLog(2,'Import complete. Choose an explorer to play.')
+ form('Import explorers?',originalSave!==null?`Restore ${data.players.length} explorer(s) from this backup? The unreadable original will be preserved.`:`Add ${data.players.length} explorer(s) as separate copies? Your current progress stays here.`,null,()=>{
+   const result=importExplorers(data)
+   openLog(result.ok?2:3,result.message)
  },'Import')
  }catch{openLog(3,'This file is not a supported Caldera backup. No changes were made.')}
 }
@@ -604,7 +758,6 @@ const soundscape=(()=>{
  let ctx,output,enabled=false,button,ready=false,loading,muted=false,previous=-1
  const samples={},loops=new Map(),events=new Map(),cooldown={}
  function label(){
-   button.textContent=enabled?'Sound on':'Sound off'
    button.setAttribute('aria-pressed',String(enabled))
    button.title=enabled?'Mute sounds':'Enable environmental sounds'
  }
@@ -705,23 +858,44 @@ const soundscape=(()=>{
 })()
 
 let offlineLabel='Online only',dispose,active
+function explorerOpen(){return !!by('explorerDropdown')&&!by('explorerDropdown').hidden}
+function setExplorerMenu(open,focus=false){
+ const dropdown=by('explorerDropdown'),trigger=by('crew')
+ if(!dropdown||!trigger)return
+ dropdown.hidden=!open;trigger.setAttribute('aria-expanded',String(open))
+ if(focus)trigger.focus({preventScroll:true})
+}
+document.addEventListener('pointerdown',e=>{if(explorerOpen()&&!by('explorerMenu').contains(e.target))setExplorerMenu(false)})
+document.addEventListener('focusin',e=>{if(explorerOpen()&&!by('explorerMenu').contains(e.target))setExplorerMenu(false)})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&explorerOpen()){e.preventDefault();e.stopImmediatePropagation();setExplorerMenu(false,true)}
+})
+function setClean(on){setExplorerMenu(false);document.body.classList.toggle('clean',on);window.dispatchEvent(new Event('resize'));if(on)by('showUI').focus({preventScroll:true});else by('crew')?.focus({preventScroll:true})}
+by('showUI').onclick=()=>setClean(false)
+document.addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||book.open||by('help')?.open||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key.toLowerCase()==='h'||e.key==='Escape'&&document.body.classList.contains('clean')){e.preventDefault();setClean(!document.body.classList.contains('clean'))}})
 function route(){
-const tab=location.hash==='#coast'?'sea':location.hash==='#mountain'?'mount':'volcano'
+const tab=location.hash==='#asteroid'?'asteroid':location.hash==='#coast'?'sea':location.hash==='#mountain'?'mount':'volcano'
 if(active===tab)return
 if(dispose)dispose();engine=null;if(book.open)book.close()
 active=tab
-document.body.classList.remove('wide')
+document.body.classList.remove('wide','clean')
 document.getElementById('game').replaceChildren(document.getElementById(tab==='volcano'?'lavaUI':'hazardUI').content.cloneNode(true))
 document.getElementById('net').textContent=offlineLabel
-for(let [id,name] of Object.entries({volcano:'volcano',mount:'mountain',sea:'coast'})){
+for(let [id,name] of Object.entries({volcano:'volcano',mount:'mountain',sea:'coast',asteroid:'asteroid'})){
 let btn=document.getElementById(id)
 btn.onclick=()=>{location.hash=name}
 btn.classList.toggle('active',id===tab)
 btn.setAttribute('aria-pressed',String(id===tab))
 }
-soundscape.attach(by('sound'))
+ by('hideUI').onclick=()=>setClean(true)
+ soundscape.attach(by('sound'))
 dispose=tab==='volcano'?volcanic():hazards()
-by('crew').onclick=()=>openLog();remember();badge();if(blocked)notice(blocked)
+ if(tab==='asteroid'){by('help').innerHTML=`<button style="float:right" onclick="this.closest('dialog').close()">Close</button><h2>Asteroid field guide</h2><p>Choose a rocky, iron, ocean or airburst experiment. Pick any point inside the map, then launch. Watch the approach, flash, expanding blast and dust or water waves.</p><p>Diameter, speed, density and entry angle change impact energy and crater size. Kinetic energy is calculated from a spherical object; craters, atmospheric bursts, wave travel and damage are simplified, local-scale illustrations. The airburst preset represents an object that breaks up before reaching the ground.</p><p>Drag to orbit; pinch to zoom. Reset repeats the experiment. Impact view maps effects. Hide UI gives a clean unobstructed view; tap Show UI or press H to restore the controls.</p>`}
+by('crew').onclick=()=>setExplorerMenu(!explorerOpen())
+by('openExplorer').onclick=()=>{setExplorerMenu(false,true);openLog()}
+by('openGuide').onclick=()=>{setExplorerMenu(false,true);by('help').showModal()}
+by('panel').addEventListener('click',()=>setExplorerMenu(false))
+remember();badge();if(blocked)notice(blocked)
 }
 // World-space scenery. Planning uses no random draws from the hazard model.
 function settlements({W,N,z,roof,trees,rand,Xp,Yp,hidden,g,blocked,danger,wash}){
@@ -1173,7 +1347,7 @@ $('backMap').disabled=started||maps.length===1
 C.style.cursor=placing?'crosshair':'grab';$('reset').disabled=false;$('quickGo').textContent=done?'New run':run?'Pause':started?'Resume':'Start';dirty=true
 }
 $('go').parentElement.classList.add('row');$('go').insertAdjacentHTML('afterend','<button id=reset title="Reset simulation" style="height:43px">Reset</button>')
-$('reset').onclick=()=>{reset();fit()};$('go').onclick=()=>{if(done)return reset();if(!started)begin(0);placing=false;started=true;run=!run;ui()}
+$('reset').onclick=()=>{reset();fit()};$('go').onclick=()=>{if(done)reset();if(!started)begin(0);placing=false;started=true;run=!run;ui()}
 function placement(action){notice='';placing=placing===action?false:action;ui()}
 $('add').onclick=()=>placement('add')
 $('locate').onclick=()=>placement('move')
@@ -1370,7 +1544,7 @@ foreground({W,N,h,hidden,trees:life.woods,roof,seen,layer,Xp,Yp,B,w,l,scale,rand
 billows(L,w,l,B)
 if(!layer)life.draw(B,scale,L,true)
 sky.sample(performance.now()-before)
-for(let q of towns){
+if(!document.body.classList.contains('clean'))for(let q of towns){
 let k=q.x+q.y*W;if(hidden(k))continue;let x=Xp[k]/B,y=Yp[k]/B+Math.max(19,scale*5.6)
 g.font='600 12px system-ui';g.textAlign='center';g.lineWidth=3;g.strokeStyle='#142528cb';g.fillStyle=q.hits?'#ffac7b':'white';let label=q.name+(q.hits?' −'+q.hits:'');g.strokeText(label,x,y);g.fillText(label,x,y)}
 $('state').textContent=done?'■  COMPLETE':!started?'●  READY':!run?'Ⅱ  PAUSED':t>=minutes?'●  COOLING':'●  ERUPTING'
@@ -1409,7 +1583,7 @@ function billows(L,w,l,B){
 function plume(){
 let order=vents.map((v,i)=>i).sort((i,j)=>Zp[vents[i].y*W+vents[i].x]-Zp[vents[j].y*W+vents[j].x])
 for(let i of order)emit(i)
-if(!started||!run)for(let i of order){
+if((!started||!run)&&!document.body.classList.contains('clean'))for(let i of order){
 let v=vents[i],k=v.y*W+v.x;if(hidden(k))continue
 let x=Xp[k]/ratio,y=Yp[k]/ratio
 g.save();g.lineWidth=2;g.strokeStyle='#fff';g.fillStyle=i===selected?'#ff7949':'#14222b'
@@ -1448,10 +1622,11 @@ g.fillStyle=j%3?'#ff6322':'#ffdf66'
 g.fillRect(Math.round(x+S*(rand[j+400]-.5)*p*18+drift*p*p*.38),Math.round(y-S*(4*p*(1-p)*(4+rand[j+300]*(12+b*32))-p*p*5)),u,u)}
 }}
 let last=0,acc=0,paint=0
+function tickStorm(dt){if(run&&charge&&t<minutes){stormTime+=dt;if(stormTime>=nextBolt){strikes++;earn(4);
+let v=vents[strikes%vents.length];soundscape.cue('thunder',.55,2.1,bearing(v.y*W+v.x));boltTime=clock;nextBolt=stormTime+(.95+rand[strikes%N]*1.35)/charge}}}
 function frame(now){let dt=Math.min(.15,(now-last)/1000);last=now
 if(book.open||$("help").open){soundscape.quiet(true);raf=requestAnimationFrame(frame);return}if(!started||run)clock+=dt
-if(run&&charge&&t<minutes){stormTime+=dt;if(stormTime>=nextBolt){strikes++;earn(4);
-let v=vents[strikes%vents.length];soundscape.cue('thunder',.55,2.1,bearing(v.y*W+v.x));boltTime=clock;nextBolt=stormTime+(.95+rand[strikes%N]*1.35)/charge}}
+tickStorm(dt)
 if(run){acc+=dt*6*speed;while(acc>=1&&run){step();acc--}}
 if(!started||run)life.tick(dt,run?speed:1)
 let vent=vents[selected],focus=bearing(vent.y*W+vent.x),power=Math.min(1.2,.75+.25*zoom)
@@ -1506,6 +1681,8 @@ return ()=>{cancelAnimationFrame(raf);soundscape.clear();window.onresize=null}
 }
 function hazards(){
 let raf
+const asteroid=active==='asteroid',rockNames=scenarioNames.asteroid,rockDefaults=[[45,19,45,3,55],[90,24,65,7.5,45],[130,22,50,3,45],[25,18,30,2,55]]
+const arrival=29;let crater=0,blast=0,waterImpact=false,burst=false
 
 const $=id=>document.getElementById(id),C=$('map'),g=C.getContext('2d'),W=200,H=170,N=W*H,A=()=>new Float32Array(N),z=A(),mol=A(),solid=A(),delta=A(),seen=A(),rand=A(),trees=A(),roof=A(),col=new Uint32Array(N),clamp=(v,a=0,b=1)=>Math.max(a,Math.min(v,b)),tau=2*Math.PI
 let seed=17,rng,mode=0,layer=0,run=false,started=false,done=false,placing=false,t=0,speed=1,vents=[],selected=0,notice="",zoom=1,dx=0,dy=0,towns=[],total,killed,covered,built,vis,frag,rate,minutes,wind,params={},message,scale,ox,oy,clock=0,dirty=true
@@ -1556,15 +1733,15 @@ const {sin,cos,hypot,exp,max,min,round}=Math,idx=(x,y)=>round(x)+W*round(y),X=i=
 const scenarios=['Powder avalanche','Wet avalanche','Forest mudslide','Flash mudslide','Offshore uplift','Inland fault','Sideways slip','Great tsunami']
 const defaults=[[3,18,68,80,35],[5,22,27,72,55],[4,20,70,69,45],[7,28,96,90,18],[8.4,15,6,1,45],[7.6,10,4,0,30],[8,15,0,0,40],[9.2,10,12,2,22]]
 function setup(coast,n=0){
-seaMode=coast;mode=n+(coast?4:0);mud=!coast&&n>=2
-$('mount').classList.toggle('active',!coast);$('sea').classList.toggle('active',coast)
-$('preset').innerHTML=scenarios.slice(coast?4:0,coast?8:4).map(v=>'<option>'+v+'</option>').join('')
+seaMode=coast||asteroid;coast=seaMode;mode=asteroid?n:n+(coast?4:0);mud=!coast&&n>=2
+$('mount').classList.toggle('active',!coast);$('sea').classList.toggle('active',coast&&!asteroid)
+$('preset').innerHTML=(asteroid?rockNames:scenarios.slice(coast?4:0,coast?8:4)).map(v=>'<option>'+v+'</option>').join('')
 $('preset').selectedIndex=n
-$('kind').textContent=coast?'Earthquake':mud?'Mudslide':'Avalanche'
+$('kind').textContent=asteroid?'Incoming object':coast?'Earthquake':mud?'Mudslide':'Avalanche'
 $('title').textContent=coast?'Crescent Bay':mud?'Cedar Valley':'Glacier Pass'
-$('metric').textContent=coast?'Wave m':'Peak km/h'
-P=defaults[mode].slice()
-let fields=coast?[['Magnitude',5,9.5,.1,''],['Depth',5,100,5,' km'],['Seabed lift',0,15,1,' m'],['Tide',-2,3,.5,' m'],['Building strength',0,100,5,'%']]:[[mud?'Soil depth':'Snow depth',1,9,.5,' m'],['Release width',6,38,2,' cells'],[mud?'Water content':'Loose powder',0,100,1,'%'],['Slope steepness',30,100,1,'%'],['Forest cover',0,100,5,'%']]
+$('metric').textContent=asteroid?'Crater km':coast?'Wave m':'Peak km/h'
+P=(asteroid?rockDefaults:defaults)[mode].slice()
+let fields=asteroid?[['Diameter',10,200,5,' m'],['Speed',11,35,1,' km/s'],['Entry angle',15,90,5,'°'],['Density',1,8,.5,' g/cm³'],['Building strength',0,100,5,'%']]:coast?[['Magnitude',5,9.5,.1,''],['Depth',5,100,5,' km'],['Seabed lift',0,15,1,' m'],['Tide',-2,3,.5,' m'],['Building strength',0,100,5,'%']]:[[mud?'Soil depth':'Snow depth',1,9,.5,' m'],['Release width',6,38,2,' cells'],[mud?'Water content':'Loose powder',0,100,1,'%'],['Slope steepness',30,100,1,'%'],['Forest cover',0,100,5,'%']]
 $('primary').innerHTML=$('inputs').innerHTML=$('env').innerHTML=''
 fields.forEach(([label,a,b,s,u],j)=>{
 let wrap=document.createElement('div')
@@ -1572,7 +1749,7 @@ wrap.innerHTML='<label class=line for=p'+j+'>'+label+'<output></output></label><
 $(j<2?'primary':j<3?'inputs':'env').append(wrap)
 let el=wrap.lastChild
 function sync(){P[j]=+el.value;el.style.setProperty('--v',100*(P[j]-a)/(b-a)+'%');wrap.querySelector('output').value=el.value+u}
-sync();el.oninput=()=>{sync();if(j>=3)terrain();reset()}
+sync();el.oninput=()=>{sync();if(j>=3&&!asteroid)terrain();reset()}
 })
 fit();yaw=-.18; pitch=.64; origin=coast?(n===1?idx(97,61):idx(104,132)):idx(100,44)
 terrain(true);reset()
@@ -1634,7 +1811,7 @@ case 5:land=max(67-y+10*s,min(9-Math.abs(y-105-9*s),17-absGap(x)));break
 }
 let inland=min(edge,land+noise*2)
 water[i]=inland
-z[i]=inland*(inland<0?5:1.36)+clamp((inland-10)/16)*(height*(1+noise*.05)+(type===2?125:0))-P[3]
+z[i]=inland*(inland<0?5:1.36)+clamp((inland-10)/16)*(height*(1+noise*.05)+(type===2?125:0))-(asteroid?0:P[3])
 }else{
 let line=cx+sin(y*.068+phase)*(type===2?18:6)
 let side=type===2?.1:.011
@@ -1675,7 +1852,7 @@ if(dx%3===0&&dy%3===0&&R()<.87){roof[i]=1;owner[i]=id;total++}
 if(relocate){
 origin=idx(centre,cy+15)
 if(seaMode){
-let inland=mode===5,best=Infinity,tx=range(48,152),ty=inland?53:range(118,143)
+let inland=asteroid?mode!==2:mode===5,best=Infinity,tx=range(48,152),ty=inland?53:range(118,143)
 for(let i=0;i<N;i++){
 if(inland?water[i]<12:water[i]>-8)continue
 let d=hypot(X(i)-tx,Y(i)-ty)
@@ -1711,19 +1888,21 @@ function advanceWreckage(){
    if(wave[idx(x,y)]>.14){p.x=x;p.y=y}
  }
 }
-function reset(){soundscape.clear();sky.reset();clearScene();
+function reset(){soundscape.clear();sky.reset();clearScene();crater=blast=0;waterImpact=burst=false;
 particles=[];for(let a of [wave,impact,flood,solid,mol,seen])a.fill(0)
 for(let q of towns)q.hits=0
 life.build(towns);t=killed=covered=peak=shake=acc=0;started=done=run=placing=false;notice='';ui()
 }
 function offshore(){return z[origin]<=0}
-function amplitude(){return offshore()?P[2]*clamp((P[0]-5)/3.5)*exp(-P[1]/95):0}
+function amplitude(){if(asteroid)return (started?waterImpact:offshore()&&mode!==3)?Math.min(22,3.5*Math.pow(energy(),.28)):0;return offshore()?P[2]*clamp((P[0]-5)/3.5)*exp(-P[1]/95):0}
+function energy(){return (Math.PI/12*P[0]**3*P[3]*1000*(P[1]*1000)**2)/4.184e15}
+function craterSize(){return Math.min(32,Math.max(1.2,Math.pow(energy(),.29)*7.4*Math.pow(Math.sin(P[2]*Math.PI/180),.23)))}
 function ui(){
 dirty=true
-$('move').textContent=placing?'Cancel':seaMode?'⌖  Move epicentre':'⌖  Move release'
+$('move').textContent=placing?'Cancel':asteroid?'⌖  Move impact point':seaMode?'⌖  Move epicentre':'⌖  Move release'
 $('move').classList.toggle('on',placing);$('move').disabled=started
-$('go').textContent=$('quickGo').textContent=done?'Run again':run?'Ⅱ  Pause':started?'▶  Resume':seaMode?'Trigger earthquake':mud?'Start mudslide':'Start avalanche'
-$('forecast').textContent=seaMode?amplitude()>0?'The seabed will rise. Watch the wave slow and grow near the beach.':offshore()?'No vertical lift. Expect shaking without a tsunami.':'The fault is inland. Move it offshore to displace water.':mud?'Wet soil flows through low channels. Try adding water and compare how far it travels.':'Snow gathers speed downhill. Try moving the release above a different village.'
+$('go').textContent=$('quickGo').textContent=done?'Run again':run?'Ⅱ  Pause':started?'▶  Resume':asteroid?'Launch asteroid':seaMode?'Trigger earthquake':mud?'Start mudslide':'Start avalanche'
+$('forecast').textContent=asteroid?(energy()<1?energy().toFixed(2):energy().toFixed(1))+' Mt TNT equivalent · '+(mode===3?'Atmospheric burst: a shockwave but no crater.':offshore()?'Ocean strike: watch the expanding waves.':'Surface strike: blast, ejecta and a crater.')+' Simplified estimates.':seaMode?amplitude()>0?'The seabed will rise. Watch the wave slow and grow near the beach.':offshore()?'No vertical lift. Expect shaking without a tsunami.':'The fault is inland. Move it offshore to displace water.':mud?'Wet soil flows through low channels. Try adding water and compare how far it travels.':'Snow gathers speed downhill. Try moving the release above a different village.'
 document.querySelectorAll('#game input:not(#dayStart)').forEach(el=>el.disabled=started)
 }
 function place(e){
@@ -1794,6 +1973,70 @@ if(next+.01<distance[n]){distance[n]=next;q.push(n)}
 }
 }
 }
+function asteroidStep(){
+ const age=t-arrival,angle=P[2]*Math.PI/180
+ if(age<0)return
+ if(age===0){
+   burst=mode===3;waterImpact=!burst&&offshore();crater=burst||waterImpact?0:craterSize();blast=Math.min(92,Math.max(8,craterSize()*3.25))
+   soundscape.cue('thunder',.87,.9,bearing(origin))
+   if(burst){best(6,blast*.03);earn(13)}
+   if(crater){
+     for(let i=0;i<N;i++){
+       const d=hypot(X(i)-X(origin),Y(i)-Y(origin)),q=d/crater
+       if(q<1.5&&z[i]>0){solid[i]+=-Math.max(0,1-q*q)*crater*7+Math.exp(-((q-1.05)**2)*45)*crater*1.5;hit(i,1,true)}
+     }
+     best(4,crater*.06);earn(11)
+   }
+ }
+ shake=age<25?sin(age*2.6)*1.7*(1-age/25):0
+ sprayCount=0
+ let amp=amplitude()
+ for(let i=0;i<N;i++){
+   const d=hypot(X(i)-X(origin),Y(i)-Y(origin)),front=age*3.4
+   if(d<=blast&&Math.abs(d-front)<3.7&&z[i]>0){
+     const f=Math.pow(Math.max(0,1-d/(blast+1)),1.25)
+     hit(i,Math.max(.08,f),f>.27+P[4]*.004+rand[i]*.25)
+   }
+   if(waterImpact){
+     const a=age*1.25-d,crest=Math.max(Math.exp(-((a-4)**2)/34),.52*Math.exp(-((a-24)**2)/72))
+     const height=amp*crest*Math.sqrt(14/(14+d))*(1+1.7*clamp(1+z[i]/80));peak=Math.max(peak,height)
+     wave[i]=Math.max(0,height-Math.max(0,z[i])*.8)
+     if(wave[i]>.6&&sprayCount<spray.length)spray[sprayCount++]=i
+     if(wave[i]>.15&&z[i]>0){flood[i]=1;hit(i,wave[i]*.4,wave[i]>1+P[4]*.025)}
+   }
+ }
+ if(waterImpact){advanceWreckage();if(peak>.15){best(5,peak);earn(12)}}
+ if(age>=(waterImpact?195:105)){done=true;wave.fill(0);shake=0}
+}
+function asteroidVisual(px,py,w,l,scale,cs,sn,st,ct){
+ if(layer!==0||!started)return
+ const a=t-arrival,dir=-.68,ux=Math.cos(dir)*cs-Math.sin(dir)*sn,uy=(Math.cos(dir)*sn+Math.sin(dir)*cs)*st
+ const angle=P[2]*Math.PI/180
+ if(a<0){
+   let k=-a/arrival,travel=Math.max(w,l)*.7*k,dx=ux*travel*Math.cos(angle),dy=uy*travel*Math.cos(angle)-travel*Math.sin(angle)*1.1
+   let alt=mode===3?scale*14:0;let x=px-dx,y=py+dy-alt,tx=x-dx*.24-ux*45,ty=y+dy*.24-45
+   let r=Math.max(3,Math.min(12,craterSize()*scale*.21))
+   let trail=g.createLinearGradient(tx,ty,x,y);trail.addColorStop(0,'#ff713400');trail.addColorStop(.5,'#ff7e3caa');trail.addColorStop(1,'#fff6c7')
+   g.lineCap='round';g.lineWidth=r*1.6;g.strokeStyle=trail;g.beginPath();g.moveTo(tx,ty);g.lineTo(x,y);g.stroke()
+   g.fillStyle='#fff5c8';g.beginPath();g.arc(x,y,r,0,tau);g.fill();g.fillStyle='#5c5149';g.beginPath();g.arc(x,y,r*.45,0,tau);g.fill()
+   return
+ }
+ if(mode===3)py-=scale*14
+ if(a<13){let rad=Math.max(18,scale*craterSize()*(.8+a*.14)),at=1-a/13,grad=g.createRadialGradient(px,py,0,px,py,rad)
+ grad.addColorStop(0,'rgba(255,255,225,'+at+')');grad.addColorStop(.38,'rgba(255,174,59,'+at*.9+')');grad.addColorStop(1,'#ff601800')
+ g.fillStyle=grad;g.fillRect(px-rad,py-rad,rad*2,rad*2)
+ g.fillStyle='rgba(255,235,185,'+at*.23+')';g.fillRect(0,0,w,l)}
+ if(a<40){let rr=Math.min(blast,a*3.4)*scale;g.strokeStyle='rgba(255,229,173,'+(1-a/40)*.8+')';g.lineWidth=Math.max(1,scale*.32);g.beginPath();g.ellipse(px,py,Math.max(1,rr),Math.max(1,rr*st),0,0,tau);g.stroke()}
+ if(a<75){
+   const fade=1-a/75,unit=Math.max(2,scale*craterSize()*.12)
+   for(let j=0;j<106;j++){
+     let r=rand[j+400],q=rand[j+800],phi=q*tau,spread=craterSize()*scale*(.08+a*.045),rise=scale*Math.sqrt(craterSize())*(1+a*.13)
+     let x=px+cos(phi)*r*spread,y=py+sin(phi)*r*spread*st-rise*(.2+rand[j+1800]*.8)
+     let u=unit*(.6+r)*(1+a*.02);g.globalAlpha=fade*(.42+r*.35);g.fillStyle=waterImpact?(r>.45?'#d2eff5':'#8cbcc8'):(a<9&&j%3===0?'#ffd191':r>.55?'#998377':'#69564e');g.fillRect(x-u,y-u*.45,u*2,u)
+   }
+   g.globalAlpha=1
+ }
+}
 function coast(){
 let amp=amplitude(),strength=(P[0]-4.8)*.4*exp(-P[1]/110)
 sprayCount=0
@@ -1824,10 +2067,11 @@ best(3,peak);if(peak>.01)earn(8);if(t>=(amp?206:45)){done=true;wave.fill(0)}
 function paint(i,c,r,v){
 if(layer===1&&impact[i])return flood[i]?rgb(52,198,224):rgb(255,198-139*clamp(impact[i]),61)
 if(seaMode){
-if(wave[i]>.12){let f=clamp(wave[i]/max(.2,amplitude())*.74);return f+r*.32>1?'0xfffcfaf1'|0:rgb(22+118*f,126+97*f,170+77*f)}
+ if(asteroid&&started&&t>=arrival&&!layer&&crater&&hypot(X(i)-X(origin),Y(i)-Y(origin))<crater*1.5&&z[i]>0){let q=hypot(X(i)-X(origin),Y(i)-Y(origin))/crater;return rgb(88+38*r+22*q,61+29*r,48+25*r)}
+ if(wave[i]>.12){let f=clamp(wave[i]/max(.2,amplitude())*.74);return f+r*.32>1?'0xfffcfaf1'|0:rgb(22+118*f,126+97*f,170+77*f)}
 if(fault[i]&&solid[i]&&!layer)return rgb(74,53,46)
 if(flood[i])return rgb(71+23*r,133+21*r,134+31*r)
-if(started&&t<42&&Math.abs(hypot(X(i)-X(origin),Y(i)-Y(origin))-t*6)<1.8)return rgb(255,191,100)
+if(!asteroid&&started&&t<42&&Math.abs(hypot(X(i)-X(origin),Y(i)-Y(origin))-t*6)<1.8)return rgb(255,191,100)
 }else if(mol[i]||solid[i]){
 let f=clamp(.22+.55*r+min(.38,mol[i]))
 return mud?rgb(99+89*f,55+67*f,34+43*f):mol[i]?rgb(240,251,255):rgb(121+71*f,175+55*f,207+45*f)
@@ -1845,7 +2089,7 @@ function camera(){return glide(performance.now(),yaw,pitch,dx,dy,zoom)}
 function render(){
 let {yaw,pitch,dx,dy,zoom,moving}=camera()
 dirty=moving
-let before=performance.now(),L=sky.startFrame(t*(seaMode?3:1.2)/60,t,0,false)
+let before=performance.now(),L=sky.startFrame(t*(seaMode?3:1.2)/60,t,asteroid&&t>=arrival&&t<arrival+10?.75*(1-(t-arrival)/10):0,false)
 
 darkness=L.night
 let w=C.clientWidth,l=C.clientHeight,D=Math.min(1.5,devicePixelRatio),B=Math.min(1.06,990/w)*sky.quality
@@ -1865,7 +2109,7 @@ ox=w*.5+dx;oy=l*((seaMode?.63:.71)-.15*st)+dy+shake
 $('angle').textContent=Math.round(((yaw/tau%1+1)%1)*360)%360+'° / '+Math.round(pitch*180/Math.PI)+'°'
 for(let i=0;i<N;i++){
 let fade=wave[i]&&z[i]<=0?clamp(min(X(i),199-X(i),Y(i),169-Y(i))/9):1
-let x=i%W-99,y=(i/W|0)-78,d=x*sn+y*cs,v=Math.max(0,h(i),wave[i]*8*fade*fade*(3-2*fade))*.046+(seaMode&&started&&t<33&&z[i]>0?1.5*Math.sin(.65*(Math.hypot(x+99-X(origin),y+78-Y(origin))-6*t))*clamp(1-Math.abs(Math.hypot(x+99-X(origin),y+78-Y(origin))-6*t)/13):0)
+let x=i%W-99,y=(i/W|0)-78,d=x*sn+y*cs,v=Math.max(0,h(i),wave[i]*8*fade*fade*(3-2*fade))*.046+(!asteroid&&seaMode&&started&&t<33&&z[i]>0?1.5*Math.sin(.65*(Math.hypot(x+99-X(origin),y+78-Y(origin))-6*t))*clamp(1-Math.abs(Math.hypot(x+99-X(origin),y+78-Y(origin))-6*t)/13):0)
 Xp[i]=B*(ox+(x*cs-y*sn)*scale)
 Yp[i]=view.bend(B*(oy+d*st*scale))-B*v*ct*scale
 Zp[i]=d*ct+v*st
@@ -1889,13 +2133,13 @@ if(layer===1){red=51;green=66;blue=80}
 c=rgb(red*shade,green*shade,blue*shade)
 }
 c=paint(i,c,r,v)
-col[i]=layer!==0||seaMode&&(wave[i]>.12||started&&t<42&&Math.abs(hypot(X(i)-X(origin),Y(i)-Y(origin))-t*6)<1.8)?c:L.tint(c,i,v<=0)
+col[i]=layer!==0||seaMode&&(wave[i]>.12||!asteroid&&started&&t<42&&Math.abs(hypot(X(i)-X(origin),Y(i)-Y(origin))-t*6)<1.8)?c:L.tint(c,i,v<=0)
 
 if(v<=0){
  // A zero colour preserves the continuous ocean, including its horizon haze.
  // Retain the hit map for placing offshore vents and earthquake epicentres.
  let waterWeight=clamp(border/6)*clamp(1+v/88)
- if(wave[i]>.12||seaMode&&started&&t<42&&Math.abs(hypot(X(i)-X(origin),Y(i)-Y(origin))-t*6)<1.8)waterWeight=wave[i]>.12?clamp(border/9)*clamp(wave[i]/1.5):clamp(border/4)
+ if(wave[i]>.12||!asteroid&&seaMode&&started&&t<42&&Math.abs(hypot(X(i)-X(origin),Y(i)-Y(origin))-t*6)<1.8)waterWeight=wave[i]>.12?clamp(border/9)*clamp(wave[i]/1.5):clamp(border/4)
  let haze=clamp(1-(Yp[i]-horizon)/(height*.21))
  let offshore=L.tint(rgb(15+7*clamp(Yp[i]/height),57+39*clamp(Yp[i]/height),82+35*clamp(Yp[i]/height)),0,true)
  let sea=mixPixel(offshore,L.haze,.55*haze*haze)
@@ -1912,7 +2156,7 @@ function rect(x,y,a,b,c){g.fillStyle=c;g.fillRect(x,y,a,b)}
 let dustBudget=84
 function damage(i,x,y,s){
  let r=rand[i],house=roof[i],f=washed[i],age=done?100:t-(f||broken[i])
- let shock=seaMode?t-hypot(X(i)-X(origin),Y(i)-Y(origin))/6:-1
+ let shock=seaMode&&!asteroid?t-hypot(X(i)-X(origin),Y(i)-Y(origin))/6:-1
  let cracked=seaMode&&house&&impact[i]>.33&&!flood[i]
  if(!broken[i]&&!cracked)return false
  let a=s*1.3,u=clamp(age/(f?8:seaMode?12:9)),side=r>.5?1:-1
@@ -1982,15 +2226,15 @@ function damage(i,x,y,s){
  return true
 }
 if(!layer)life.draw(B,scale,L,false)
-foreground({W,N,h,hidden,trees:life.woods,roof,seen,damage,layer,Xp,Yp,B,w,l,scale,rand,g,L,snow:!seaMode&&!mud,wave:wave,epic:seaMode&&started?origin:-1,t,cx:sunX/B,glow:L.glow,pick,width,height,horizon,view})
+foreground({W,N,h,hidden,trees:life.woods,roof,seen,damage,layer,Xp,Yp,B,w,l,scale,rand,g,L,snow:!seaMode&&!mud,wave:wave,epic:seaMode&&!asteroid&&started?origin:-1,t,cx:sunX/B,glow:L.glow,pick,width,height,horizon,view})
 if(!layer)life.draw(B,scale,L,true)
 sky.sample(performance.now()-before)
-for(let q of towns){
+if(!document.body.classList.contains('clean'))for(let q of towns){
 let k=q.x+q.y*W;if(hidden(k))continue;let x=Xp[k]/B,y=Yp[k]/B+Math.max(19,scale*5.6)
 g.font='600 12px system-ui';g.textAlign='center';g.lineWidth=3;g.strokeStyle='#142528cb';g.fillStyle=q.hits?'#ffac7b':'white';let label=q.name+(q.hits?' −'+q.hits:'');g.strokeText(label,x,y);g.fillText(label,x,y)}
 
 let px=Xp[origin]/B,py=Yp[origin]/B
-if(!started||seaMode){
+if((!started||seaMode&&!asteroid)&&!document.body.classList.contains('clean')){
 g.lineWidth=2;g.strokeStyle='#19222a';g.fillStyle='#ff8048'
 g.beginPath();g.arc(px,py,8,0,tau);g.fill();g.stroke()
 g.strokeStyle='white';g.beginPath();g.arc(px,py,12,0,tau);g.stroke()
@@ -2038,18 +2282,19 @@ if(started&&!layer){
    }
  }
 }
-$('state').textContent=done?'■ COMPLETE':!started?'● READY':!run?'Ⅱ PAUSED':seaMode?t<30?'● SHAKING':amplitude()?'● TSUNAMI':'● SETTLING':mud?'● FLOWING':'● SLIDING'
+if(asteroid)asteroidVisual(px,py,w,l,scale,cs,sn,st,ct)
+$('state').textContent=done?'■ COMPLETE':!started?'● READY':!run?'Ⅱ PAUSED':asteroid?t<arrival?'● APPROACHING':t<arrival+12?'● IMPACT':waterImpact?'● WAVES':'● SETTLING':seaMode?t<30?'● SHAKING':amplitude()?'● TSUNAMI':'● SETTLING':mud?'● FLOWING':'● SLIDING'
 $('time').textContent=round(t*(seaMode?3:1.2))+' s'
 $('area').textContent=(covered*.0009).toFixed(2)
 $('lost').textContent=killed+' / '+total
-$('land').textContent=peak.toFixed(seaMode?1:0)
-$('news').textContent=placing?notice||(seaMode?'Tap land or sea to place the epicentre':'Tap a slope to release here'):done?(seaMode?amplitude()?'Waves receded · cyan marks flooded land':'Shaking ended · no tsunami':'Debris settled')+' · Try Impact view':!started?scenarios[mode]+'  ·  '+(seaMode?offshore()?'Offshore':'Inland':round(z[origin])+' m elevation'):seaMode?amplitude()?t<29?'Seabed lifted · waves spreading':t<83?'Watch the shoreline':'A second crest follows the first':'Ground shaking · no seabed lift':mud?'Mud follows the valley floor':'Snow rushes down the slope'
+if(asteroid){let water=started?waterImpact:mode!==3&&offshore(),air=mode===3;$('metric').textContent=water?'Wave m':air?'Blast km':'Crater km';$('land').textContent=water?peak.toFixed(1):((air?blast*.03:crater*.06)).toFixed(2)}else $('land').textContent=peak.toFixed(seaMode?1:0)
+$('news').textContent=asteroid?(placing?notice||'Tap land or sea to select the impact point':done?'Experiment complete · try Impact view':!started?rockNames[mode]+' · '+(mode===3?'Airburst':offshore()?'Ocean strike':'Land strike'):t<arrival?'Incoming asteroid':waterImpact?'Water displaced · waves spreading':burst?'Airburst · shockwave spreading':'Crater formed · ejecta settling'):placing?notice||(seaMode?'Tap land or sea to place the epicentre':'Tap a slope to release here'):done?(seaMode?amplitude()?'Waves receded · cyan marks flooded land':'Shaking ended · no tsunami':'Debris settled')+' · Try Impact view':!started?scenarios[mode]+'  ·  '+(seaMode?offshore()?'Offshore':'Inland':round(z[origin])+' m elevation'):seaMode?amplitude()?t<29?'Seabed lifted · waves spreading':t<83?'Watch the shoreline':'A second crest follows the first':'Ground shaking · no seabed lift':mud?'Mud follows the valley floor':'Snow rushes down the slope'
 }
 $('move').onclick=()=>{placing=!placing;notice='';ui()}
 $('reset').onclick=reset
 $('go').onclick=()=>{
 if(done)reset()
-if(!started){begin(seaMode?3:mud?2:1);placing=false;started=true;seaMode?quake():release()}
+if(!started){begin(asteroid?4:seaMode?3:mud?2:1);placing=false;started=true;if(!asteroid){seaMode?quake():release()}else for(let i=0;i<N;i++)distance[i]=hypot(X(i)-X(origin),Y(i)-Y(origin))}
 run=!run;ui()
 }
 $('preset').onchange=e=>setup(seaMode,e.target.selectedIndex)
@@ -2060,8 +2305,8 @@ for(let k of $(id).children)k.classList.toggle('active',k===b)
 if(id==='layers')layer=j;else speed=[1,4,16][j];dirty=true
 })
 let saved=player().last[active]
-if(saved)worlds[+(active==='sea')].history=[[saved.shape,saved.seed]]
-setup(active==='sea',saved?saved.mode%4:0)
+if(saved)worlds[+(active==='sea'||asteroid)].history=[[saved.shape,saved.seed]]
+setup(active==='sea'||asteroid,saved?saved.mode%4:0)
 if(saved){
  saved.p.forEach((v,i)=>{let input=$('p'+i);input.value=v;input.oninput()})
  origin=saved.origin;reset()
@@ -2076,7 +2321,7 @@ function frame(now){
 if(book.open||$("help").open){soundscape.quiet(true);last=now;raf=requestAnimationFrame(frame);return}
 if(run){
 acc+=min(120,now-last)*speed
-while(acc>=85&&!done){acc-=85;t++;seaMode?coast():slide()}
+while(acc>=85&&!done){acc-=85;t++;asteroid?asteroidStep():seaMode?coast():slide()}
 if(done){run=false;ui()}
 dirty=true
 }
@@ -2084,7 +2329,7 @@ if(!started||run)life.tick(Math.max(0,now-last)/1000,run?speed:1)
 if(dirty||(!started&&!layer&&now-idlePaint>82)){render();idlePaint=now}
 let power=Math.min(1.2,.75+.25*zoom)
 let slideLevel=run&&!seaMode?power*Math.min(1,Math.sqrt(particles.length/(P[1]*90)))*(.34+.21*P[0]/9):0
-let shaking=run&&seaMode?power*clamp(1-t/35)*(.24+.42*clamp((P[0]-5)/4))*Math.exp(-P[1]/145):0
+let shaking=run&&seaMode&&!asteroid?power*clamp(1-t/35)*(.24+.42*clamp((P[0]-5)/4))*Math.exp(-P[1]/145):0
 let breakers=run&&seaMode?power*.52*Math.min(1,Math.sqrt(sprayCount/340)):0
 soundscape.mix({
  valley:seaMode?0:(run?.045:.146)*(1-.55*darkness),
@@ -2101,7 +2346,6 @@ window.onhashchange=route
 if(!location.hash&&player().tab!=='volcano')history.replaceState(null,'',links[player().tab])
 route()
 if(typeof navigator!=='undefined'){
-
 offlineLabel=document.getElementById('net').textContent='Online only'
 if('serviceWorker' in navigator){
 const hadController=!!navigator.serviceWorker.controller
