@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#10171c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Caldera"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="icon" href="./icon-192.png"><link rel="manifest" href="./app.webmanifest"><title>Caldera — Natural Disaster Simulator</title><meta name="application-version" content="2.8">
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#10171c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Caldera"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="icon" href="./icon-192.png"><link rel="manifest" href="./app.webmanifest"><title>Caldera — Natural Disaster Simulator</title><meta name="application-version" content="2.9.1">
 <style>
 @media (forced-colors:none){
   body select,body #vents select{
@@ -64,7 +64,7 @@ select{font-size:16px}input[type=range]{height:34px;background-size:100% 5px;bac
 <div class=row style="margin-top:9px"><select id=source aria-label="Selected vent"></select><button id=locate>Move</button><button id=remove>Remove</button></div>
 <div id=ventInfo></div><div id=split><div class="line settingLine"><div class="settingTitle"><label for="weight">Relative strength</label><button type="button" class="learn" data-lesson="strength" aria-label="Learn about Relative strength" aria-haspopup="dialog"><span aria-hidden="true">?</span></button></div><output id="share"></output></div><input id=weight type=range min=1 max=10 step=1 value=5></div></div></div></details><details ><summary>Advanced · magma</summary><div><div class=lessonHeading><h4>Magma</h4><button type="button" class="learn" data-lesson="magma" aria-label="Learn about magma composition" aria-haspopup="dialog"><span aria-hidden="true">?</span></button></div><select aria-label="Composition" id=rock><option>Basalt · 50% silica</option><option>Andesite · 60% silica</option><option>Dacite · 67% silica</option><option>Rhyolite · 74% silica</option></select><div id=magma></div>
 </div></details><div id=forecast></div></section><div class=base><button id=go></button></div></aside>
-<article><div id=view><canvas id=map></canvas><div id=name><b id=title></b><div id=state></div><span id=localTime></span></div><nav id=layers><button class=active>Terrain</button><button>Thermal</button><button>Contours</button></nav><div id=cam class="float row"><button class=active id=orbit>Orbit</button><button id=pan>Pan</button><span id=angle></span></div><div id=zoom class=float><button id=plus>+</button><button id=home title="Fit island">⌾</button><button id=minus>−</button></div><div id=fps hidden></div><div id=news></div></div>
+<article><div id=view><canvas id=map></canvas><div id=name><b id=title></b><div id=state></div><span id=localTime></span></div><nav id=layers><button class=active>Terrain</button><button>Thermal</button><button>Contours</button></nav><div id=cam class="float row"><button class=active id=orbit>Orbit</button><button id=pan>Pan</button><span id=angle></span></div><div id=zoom class=float><button id=plus>+</button><button id=home title="Fit island">⌾</button><button id=minus>−</button></div><div id=fps hidden></div><div id=news><div id=depthKey hidden><span style="color:#9aecff">Water · 20 m</span>　<span style="color:#daebc3">Land · 100 m</span><div id=sounding></div></div><span id=volcanoReport></span></div></div>
 <footer><div><span class=micro>Elapsed</span><b id=time></b></div><div><span class=micro>Lava km²</span><b id=area></b></div><div><span class=micro>Buildings hit</span><b id=lost></b></div><div><span class=micro>New land ha</span><b id=land></b></div><div class="row end" id=rates><button class=active>1×</button><button>4×</button><button>16×</button></div><div id=quick><button id=quickGo>Start</button><button id=quickReset>Reset</button></div></footer></article></main>
 <dialog id=help><button style="float:right" onclick="this.closest('dialog').close()">Close</button><h2>Field guide</h2><p>Open Environment to choose a start time. One hour in the simulation advances the sky one hour. Turn off Day/night cycle to hold the current light. Reset returns to your start time. Quakes and slides last only seconds or minutes.</p>
 <p>Drag left or right to orbit, up or down to tilt. Use two fingers to pan and pinch to zoom. You can also Shift-drag or choose Pan. Scroll to zoom with a mouse. The centre target restores the view. Reset clears the eruption and keeps the terrain and settings. Roll the die for six kinds of volcanic terrain. Tap ↶ to revisit a landscape. Place a vent on a slope to target a valley, or just offshore to build land. Reset restores the same landscape for repeat experiments.</p>
@@ -114,7 +114,7 @@ select{font-size:16px}input[type=range]{height:34px;background-size:100% 5px;bac
 <input id=dayStart type=range min=0 max=1440 step=15 value=960>
 <div class=skyTicks aria-hidden=true><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#c0c8ff" d="M7 1H5V3H3V5H2V11H4V13H6V14H11V12H13V10H9V9H7V7H6V3H7Z"/></svg><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#ff9e68" d="M1 11H15V12H1ZM4 10V7H6V5H10V7H12V10ZM7 1H9V4H7ZM1 5H3V7H1ZM13 5H15V7H13ZM4 13H12V14H4Z"/></svg><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#ffd571" d="M5 5H11V11H5ZM7 1H9V4H7ZM7 12H9V15H7ZM1 7H4V9H1ZM12 7H15V9H12ZM2 2H4V4H2ZM12 2H14V4H12ZM2 12H4V14H2ZM12 12H14V14H12Z"/></svg><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#ff9e68" d="M1 11H15V12H1ZM4 10V7H6V5H10V7H12V10ZM7 1H9V4H7ZM1 5H3V7H1ZM13 5H15V7H13ZM4 13H12V14H4Z"/></svg><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#c0c8ff" d="M7 1H5V3H3V5H2V11H4V13H6V14H11V12H13V10H9V9H7V7H6V3H7Z"/></svg></div>
 <div class="settingAction"><button id=cycle role=switch aria-checked=true>Day/night cycle<i></i></button><button type="button" class="learn" data-lesson="cycle" aria-label="Learn about day and night" aria-haspopup="dialog"><span aria-hidden="true">?</span></button></div><div class=environmentDivider></div><div id=env></div></div></details><details ><summary>Advanced settings</summary><div><h4 id=kind></h4><div id=inputs></div></div></details><div id=forecast></div></section><div class=base><button id=go></button><button id=reset>Reset</button></div></aside>
-<article><div id=view><canvas id=map></canvas><div id=name><b id=title></b><div id=state></div><span id=localTime></span></div><nav id=layers><button class=active>Terrain</button><button>Impact</button><button>Contours</button></nav><div id=cam class="float row"><button class=active id=orbit>Orbit</button><button id=pan>Pan</button><span id=angle></span></div><div id=zoom class=float><button id=plus>+</button><button id=home title="Fit island">⌾</button><button id=minus>−</button></div><div id=fps hidden></div><div id=news></div></div>
+<article><div id=view><canvas id=map></canvas><div id=name><b id=title></b><div id=state></div><span id=localTime></span></div><nav id=layers><button class=active>Terrain</button><button>Impact</button><button>Contours</button></nav><div id=cam class="float row"><button class=active id=orbit>Orbit</button><button id=pan>Pan</button><span id=angle></span></div><div id=zoom class=float><button id=plus>+</button><button id=home title="Fit island">⌾</button><button id=minus>−</button></div><div id=fps hidden></div><div id=news><div id=depthKey hidden><span style="color:#9aecff">Water · 20 m</span>　<span style="color:#daebc3">Land · 100 m</span><div id=sounding></div></div><span id=report aria-live=off></span><button id=rain type=button hidden>Rain time-lapse</button></div></div>
 <footer><div><span class=micro>Elapsed</span><b id=time></b></div><div><span class=micro>Area km²</span><b id=area></b></div><div><span class=micro>Homes hit</span><b id=lost></b></div><div><span class=micro><span id=metric></span></span><b id=land></b></div><div class="row end" id=rates><button class=active>1×</button><button>4×</button><button>16×</button></div><div id=quick><button id=quickGo>Start</button><button id=quickReset>Reset</button></div></footer></article></main>
 <dialog id=help><button style="float:right" onclick="this.closest('dialog').close()">Close</button><h2>Field guide</h2><p>Open Environment to choose a start time. One hour in the simulation advances the sky one hour. Turn off Day/night cycle to hold the current light. Reset returns to your start time. Quakes and slides last only seconds or minutes.</p>
 
@@ -269,7 +269,13 @@ body #game #vents .row>.settingTitle{margin-right:auto}
 #lessonDialog .lessonSource{display:inline-block;color:#a6c8d7;text-decoration:underline;text-underline-offset:3px;font-size:12px;margin-top:14px}
 @media(max-width:480px){#lessonDialog .lessonTop{padding:12px 15px}#lessonDialog h2{font-size:20px}#lessonContent{padding:4px 15px 15px}}
 </style>
-<dialog id="lessonDialog" aria-labelledby="lessonTitle"><div class="lessonTop"><h2 id="lessonTitle"></h2><button id="lessonClose" type="button" aria-label="Close explanation">Close</button></div><div id="lessonContent"></div></dialog><dialog id="log" aria-label="Explorer log"></dialog><div id="note" role="status" hidden></div><div id="toastRail" style="position:fixed;top:0;bottom:0;right:0;left:auto;display:flex;align-items:center;justify-content:flex-end;pointer-events:none;z-index:24"><div id="discoveryToast" role="status" aria-live="polite" aria-atomic="true"><span class="discoveryToastStar" aria-hidden="true">★</span><div class="discoveryToastText"><span id="discoveryToastLabel"></span><b id="discoveryToastName"></b></div></div></div><input hidden type="file" accept=".json,application/json" id="backupFile">
+<style>
+#game #rain:not([hidden]){display:block;pointer-events:auto;min-height:44px;margin:7px 0 2px;border:1px solid #64b9ca;background:#19475a;color:#e5fbff;font:600 13px system-ui;padding:7px 13px;border-radius:8px}
+#game #rain[hidden]{display:none!important}
+</style><style>
+#depthKey:not([hidden]){display:block;font:600 12px/1.5 system-ui;border-bottom:1px solid #536c78;padding-bottom:5px;margin-bottom:5px}
+#sounding{font-weight:500;color:#fff}
+</style><dialog id="lessonDialog" aria-labelledby="lessonTitle"><div class="lessonTop"><h2 id="lessonTitle"></h2><button id="lessonClose" type="button" aria-label="Close explanation">Close</button></div><div id="lessonContent"></div></dialog><dialog id="log" aria-label="Explorer log"></dialog><div id="note" role="status" hidden></div><div id="toastRail" style="position:fixed;top:0;bottom:0;right:0;left:auto;display:flex;align-items:center;justify-content:flex-end;pointer-events:none;z-index:24"><div id="discoveryToast" role="status" aria-live="polite" aria-atomic="true"><span class="discoveryToastStar" aria-hidden="true">★</span><div class="discoveryToastText"><span id="discoveryToastLabel"></span><b id="discoveryToastName"></b></div></div></div><input hidden type="file" accept=".json,application/json" id="backupFile">
 <style>
 body section{padding:4px 16px 18px}
 details{border-bottom:1px solid #344047}
@@ -304,10 +310,24 @@ section .scenarioBar button{height:36px;min-height:36px}
 @media(max-width:900px){body #localTime{font-size:11px}body #name{max-width:152px}}
 @media(min-width:731px) and (max-width:900px){body #layers{max-width:55%}body #layers button{padding:6px}}
 </style><script>
-function raster({N,W,width,height,Xp,Yp,Zp,depth,pick,pixels,col}){
+function depthColour(metres,border,y,height,L,horizon,rgb){
+ const f=Math.min(1,Math.max(0,y/height)),haze=Math.min(1,Math.max(0,1-(y-horizon)/(height*.21)))
+ const ocean=mixPixel(L.tint(rgb(15+7*f,57+39*f,82+35*f),0,true),L.haze,.55*haze*haze)
+ const t=1/(1+metres/78)
+ return mixPixel(ocean,rgb(11+27*t,41+124*t,73+108*t),Math.min(1,border/9))
+}
+function raster({N,W,width,height,Xp,Yp,Zp,depth,pick,pixels,col,chart}){
 function tri(i,j,k){
 let x=Xp[i],y=Yp[i],a=Xp[j]-x,b=Yp[j]-y,c=Xp[k]-x,d=Yp[k]-y,det=a*d-b*c
 if(Math.abs(det)<.00001)return
+// Interpolate depths on the visible mesh. Thin minor lines fade when the
+// projected slope packs several of them into a couple of pixels.
+let wet=chart&&(chart[i]>0||chart[j]>0||chart[k]>0),slope=0,minor=0
+if(chart){
+ let du=chart[j]-chart[i],dv=chart[k]-chart[i]
+ slope=Math.max(.001,Math.sqrt((du*d-dv*b)**2+(dv*a-du*c)**2)/Math.abs(det))
+ minor=Math.max(0,Math.min(1,(11-slope)/6))
+}
 let left=Math.max(0,Math.ceil(x+Math.min(0,a,c))),right=Math.min(width-1,Math.floor(x+Math.max(0,a,c))),bottom=Math.min(height-1,Math.floor(y+Math.max(0,b,d)))
 for(let py=Math.max(0,Math.ceil(y+Math.min(0,b,d)));py<=bottom;py++){
 let u=((left-x)*d-(py-y)*c)/det,v=(a*(py-y)-b*(left-x))/det
@@ -317,6 +337,25 @@ let r=1-u-v,z0=Zp[i]*r+Zp[j]*u+Zp[k]*v
 if(z0<=depth[l])continue
 depth[l]=z0;let m=r>=u&&r>=v?i:u>v?j:k
 pick[l]=m;if(col[m])pixels[l]=col[m]
+if(chart&&!wet&&slope>.001){
+ const elevation=-(chart[i]*r+chart[j]*u+chart[k]*v)
+ const band=Math.round(elevation/100)
+ if(band>0){
+  const amount=1.3-Math.abs(elevation-100*band)/slope
+  if(amount>0)pixels[l]=mixPixel(pixels[l],0xffc3ebda,amount*.89)
+ }
+}
+if(wet&&chart[m]>0){
+ const metres=chart[i]*r+chart[j]*u+chart[k]*v
+ const band=Math.round(metres/20),major=band%5===0
+ if(band>0){
+  const amount=((major?1.34:1.02)-Math.abs(metres-20*band)/slope)*(major?.94:minor*.71)
+  if(amount>0){
+   const margin=Math.min(m%W,W-1-m%W,m/W|0,(N/W-1)-(m/W|0))
+   pixels[l]=mixPixel(pixels[l],major?0xfffff2ab:0xffffcc59,amount*Math.min(1,margin/9))
+  }
+ }
+}
 }}
 }
 
@@ -479,7 +518,7 @@ function foreground({W,N,h,hidden,trees,roof,seen,layer,Xp,Yp,B,w,l,scale,rand,g
    let u=-dxLight*reach*a,v=-dyLight*reach*a
    rect(x+Math.min(u,0)-a*.2,y+Math.min(v,0),Math.abs(u)+a*.42,Math.abs(v)+a*.27,'#09132252')
  }
- for(let j=1;j<3300;j++){
+ if(layer!==2)for(let j=1;j<3300;j++){
  let f=rand[j+3601],x=view.project(rand[j+1081]*Math.PI*2)/B
  let y=edge+f*f*size
  if(x<0||x>=w||y<edge+1||y>=l)continue
@@ -907,7 +946,7 @@ document.addEventListener('keydown',e=>{
 function setClean(on){setExplorerMenu(false);document.body.classList.toggle('clean',on);window.dispatchEvent(new Event('resize'));if(on)by('showUI').focus({preventScroll:true});else by('crew')?.focus({preventScroll:true})}
 by('showUI').onclick=()=>setClean(false)
 document.addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||book.open||studyDialog.open||by('help')?.open||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key.toLowerCase()==='h'||e.key==='Escape'&&document.body.classList.contains('clean')){e.preventDefault();setClean(!document.body.classList.contains('clean'))}})
-const lessons = {"temperature":{"title":"Magma temperature","sim":"Turn it up and the magma becomes runnier, so lava can spread more easily. Cooler magma is stickier and can trap more gas.","real":"Magma is rock so hot it has melted. It may be roughly 700–1,250°C near eruption. How easily it flows also depends on what it is made of.","try":"Keep the rock type and gas the same. Compare the hottest and coolest settings.","source":["USGS · Lava flows","https://www.usgs.gov/programs/VHP/lava-flows-destroy-everything-their-path"]},"gas":{"title":"Dissolved gas","sim":"A higher setting makes a bigger share of the erupting magma break into ash and rock fragments. You may see less flowing lava, a taller ash cloud and more chance of lightning.","real":"Deep underground, pressure keeps gases such as water vapour and carbon dioxide dissolved in magma. As magma rises, pressure drops and bubbles grow, like opening a fizzy drink. Sticky magma can trap bubbles until it breaks apart.","try":"Compare a low-gas and high-gas eruption with the same magma and temperature.","source":["USGS · Volcanic gases","https://www.usgs.gov/programs/VHP/volcanic-gases-and-water-include-chemical-signatures-magma"]},"discharge":{"title":"Total discharge","sim":"This is how much magma comes out of all the vents each second. Turning it up feeds the eruption faster. Some material becomes ash rather than lava, depending on the gas.","real":"Imagine a hose carrying melted rock instead of water. A higher flow rate can build bigger lava flows, although hills, tunnels and cooling also matter. A cubic metre (m³) is a cube one metre on each side.","try":"Try the lowest rate, then a higher rate with the same eruption duration.","source":["USGS · Lava flows","https://www.usgs.gov/programs/VHP/lava-flows-destroy-everything-their-path"]},"duration":{"title":"Eruption duration","sim":"This sets how long the volcano actively supplies magma. After that, lava already on the map can still flow and cool.","real":"Some eruptions are over in minutes or hours; others last months or years. Even after a vent stops erupting, hot lava and gases may still be dangerous.","try":"Keep discharge the same. Which eruption leaves more cooled lava?","source":["USGS · Lava flows","https://www.usgs.gov/programs/VHP/lava-flows-destroy-everything-their-path"]},"wind":{"title":"Wind speed and direction","sim":"Positive wind pushes the ash plume in one direction; negative wind pushes it the other way. Higher numbers bend the cloud farther. The lava still flows downhill.","real":"Wind can carry volcanic ash far from a volcano. Winds at different heights can even blow in different directions.","try":"Run a gas-rich eruption and compare opposite wind directions."},"sea":{"title":"Sea level","sim":"Raising the water covers more low ground. Lowering it reveals more land. Lava that enters water cools quickly and can build new land.","real":"The sea is not always at the same height. Tides and long-term changes in sea level move the shoreline. Lava piling up at the coast can create new rock.","try":"Try a submarine vent at two different sea levels.","source":["USGS · Lava flows","https://www.usgs.gov/programs/VHP/lava-flows-destroy-everything-their-path"]},"settlements":{"title":"Settlements","sim":"Choose how many towns appear around the volcano. This changes the number of buildings and roads that might be affected, not how much magma erupts.","real":"People sometimes live near volcanoes because land can be fertile or because towns grew there long ago. Scientists study hazards to help communities prepare.","try":"Repeat the same eruption with fewer towns."},"moisture":{"title":"Plume moisture","sim":"More moisture increases the chance of lightning in a big, ash-rich cloud. A quiet, low-gas eruption may still have no lightning.","real":"Ash grains collide and can collect electric charge. If an ash cloud reaches freezing air high above Earth, ice can help separate charge too. A spark jumps when enough charge builds up.","try":"Try Volcanic lightning and compare a dry and a moist plume.","source":["USGS · Volcanic lightning","https://volcanoes.usgs.gov/volcanic_ash/lightning.html"]},"magma":{"title":"Magma composition","sim":"Pick the kind of melted rock. It changes the allowed temperature range and how sticky the magma is. Higher-silica magma traps gas more easily and may erupt more explosively.","real":"Silica is a common part of rocks. More silica usually means thicker magma, a bit like the difference between warm syrup and cold honey. Gas and temperature matter too; rock type alone does not decide the eruption.","try":"Try the rock types with similar gas settings and watch their flow shapes.","source":["USGS · Magma and silica","https://volcano.wr.usgs.gov/vsc/glossary/silica.html"],"options":[["Basalt · about 50% silica","Usually hot and runny. Common in broad lava flows and shield volcanoes."],["Andesite · about 60% silica","Medium stickiness. Can produce flowing lava, ash or a mix of both."],["Dacite · about 67% silica","Thicker magma that can build lava domes and trap more gas."],["Rhyolite · about 74% silica","Especially sticky; gas can build up inside and cause explosive eruptions."]]},"vents":{"title":"Volcanic vents","sim":"A vent is where magma enters this map. Add up to eight, select one, move it on the map or remove it before starting. All vents share the total discharge.","real":"A real volcano can have one main opening, several openings or a long crack called a fissure. Lava can erupt from different places on the same volcano.","try":"Place two vents in different valleys and see if their lava flows meet.","source":["USGS · Lava flows","https://www.usgs.gov/programs/VHP/lava-flows-destroy-everything-their-path"]},"strength":{"title":"Relative vent strength","sim":"This splits the total magma flow between vents. A vent set to 6 gets three times as much as one set to 2. Increasing a vent’s share does not increase the total magma supply.","real":"Different openings on a volcano can release different amounts of lava depending on how magma travels through the rock.","try":"Set one vent to 2 and another to 6. Watch which grows faster."},"start-time":{"title":"Start time","sim":"Choose the time of day when the experiment begins. The sky, sunlight, shadows and town lights change. The hazard itself is unchanged.","real":"Earth turns once in about 24 hours. The side facing the Sun has daylight, while the other side is in darkness.","try":"Compare the same eruption at noon and at midnight."},"cycle":{"title":"Day/night cycle","sim":"Switch this on and the sky advances as simulated time passes. Switch it off to keep the current lighting. Reset returns to your chosen start time.","real":"Day and night happen because Earth rotates. In nature, temperature and weather can also change through the day; Caldera uses this control for lighting only."},"snow-depth":{"title":"Snow depth","sim":"Deeper snow adds more material to each moving part of the avalanche. It can leave thicker deposits and affect its movement.","real":"An avalanche is moving snow. A deeper layer can supply more snow and make a larger avalanche, but real avalanches also depend on weak layers and the slope.","try":"Compare shallow and deep snow on the same mountain.","source":["Avalanche.org · Wet and dry avalanches","https://avalanche.org/avalanche-encyclopedia/avalanche-type/wet-avalanche/"]},"soil-depth":{"title":"Soil depth","sim":"Deeper soil supplies more mud and debris, producing thicker deposits. It can also change how far the slide travels.","real":"When soil and rock lose their grip on a hillside, gravity can pull them downhill. More loose material may mean a bigger slide.","try":"Compare shallow and deep soil on the same slope.","source":["USGS · Landslides","https://www.usgs.gov/faqs/what-a-landslide-and-what-causes-one"]},"release-width":{"title":"Release width","sim":"This is the width of the starting patch. A wider release makes more moving material, spread over a wider part of the hillside. Each map cell represents about 30 metres.","real":"A slide may start in a small patch or across a broad area. A larger starting area can involve more snow or soil.","try":"Watch how a narrow release and a wide release spread out.","source":["USGS · Landslides","https://www.usgs.gov/faqs/what-a-landslide-and-what-causes-one"]},"powder":{"title":"Loose powder","sim":"More powder makes the simulated snow move more freely and allows higher speeds. Less powder makes it slow down more quickly.","real":"Dry, fluffy snow can form fast powder avalanches. Wet snow is heavier and often slower, though it can still move very fast and be dangerous.","try":"Compare Powder avalanche and Wet avalanche.","source":["Avalanche.org · Wet and dry avalanches","https://avalanche.org/avalanche-encyclopedia/avalanche-type/wet-avalanche/"]},"water-content":{"title":"Water content","sim":"More water makes the simulated mud flow more freely like a slurry, so it can move farther.","real":"Rain or melting snow can soak into the ground and make it weaker. Water, soil and rock can mix into a fast-moving debris flow.","try":"Run the same mudslide with low and high water content.","source":["USGS · Rain and landslides","https://www.usgs.gov/programs/landslide-hazards/science/overview-rainfall-induced-landslides"]},"slope":{"title":"Slope steepness","sim":"Higher values build steeper terrain. Gravity pulls snow or soil down the slopes, so the paths and speeds can change. The percentage is a model setting, not a slope angle.","real":"A steeper hill often makes sliding easier. Weak soil or snow can move downhill when gravity overcomes the forces holding it in place.","try":"Try rolling the same landscape with a gentler slope.","source":["USGS · Landslides","https://www.usgs.gov/faqs/what-a-landslide-and-what-causes-one"]},"forest":{"title":"Forest cover","sim":"Higher forest cover adds more trees. Trees that are still standing slow the moving snow or mud in this model. They can also be damaged.","real":"Roots can help hold soil together, and dense forests can sometimes help limit avalanches from starting. Trees cannot stop every slide; strong avalanches can knock them down.","try":"Compare a forested valley with an open one.","source":["Avalanche.org · Avalanche paths","https://avalanche.org/avalanche-encyclopedia/terrain/avalanche-terrain-exposure/avalanche-path/"]},"magnitude":{"title":"Earthquake magnitude","sim":"Higher magnitude makes the shaking stronger and can produce larger offshore waves when the seabed lifts.","real":"Magnitude measures earthquake size. It is not a normal counting scale: a magnitude 7 earthquake releases about 32 times as much energy as a magnitude 6. Damage also depends on distance, depth, ground and buildings.","try":"Change magnitude by one whole number and compare the effects. Caldera is a simplified model.","source":["USGS · Earthquake magnitude","https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity"]},"depth":{"title":"Earthquake depth","sim":"Deeper earthquakes generally make surface shaking weaker in this model. Offshore waves also become smaller as depth increases.","real":"Earthquakes begin underground when stressed rock suddenly slips. Waves spread out from that point. Shaking at the surface is often stronger when the source is closer.","try":"Keep the magnitude the same and compare a shallow quake with a deeper one.","source":["USGS · Earthquake depth","https://www.usgs.gov/programs/earthquake-hazards/determining-depth-earthquake"]},"uplift":{"title":"Seabed lift","sim":"Set how many metres the ocean floor rises. If the epicentre is offshore, greater lift can produce larger waves. With zero lift, this model creates shaking but no tsunami.","real":"When the seabed suddenly rises or falls, it pushes the water above it. Long waves spread out across the ocean. Not every earthquake produces a tsunami.","try":"Compare an offshore quake with zero lift and one with positive lift.","source":["NOAA · How tsunamis form","https://www.noaa.gov/jetstream/tsunamis/tsunami-generation-earthquakes"]},"tide":{"title":"Tide","sim":"This raises or lowers the starting water level. At a higher tide, low-lying coastal land is already closer to being flooded.","real":"Tides are the regular rise and fall of the sea, mostly caused by the Moon and Sun. A tsunami is not a tide, but higher water can make flooding worse.","try":"Repeat an offshore quake at low and high tide.","source":["NOAA · Tsunamis","https://www.noaa.gov/education/resource-collections/ocean-coasts/tsunamis"]},"buildings":{"title":"Building strength","sim":"Higher strength helps the simulated buildings resist shaking, water or an impact blast. It does not change the earthquake, wave or asteroid itself.","real":"Engineers design buildings for the conditions of the place where people live. Flexible earthquake-resistant structures, strong foundations and good building design can reduce damage.","try":"Compare the same event with weaker and stronger buildings.","source":["USGS · Earthquake damage","https://www.usgs.gov/faqs/what-magnitude-does-damage-begin-occur-earthquake"]},"diameter":{"title":"Asteroid diameter","sim":"This is the width of the space rock. A bigger rock carries much more energy at the same speed and density. It can make a bigger crater or blast, or larger waves in the ocean.","real":"Doubling the width of a round rock gives it about eight times as much volume. That is why size makes such a big difference. Actual impacts also depend on whether the rock breaks apart in the air.","try":"Try doubling the diameter while keeping the speed and density the same.","source":["NASA · Meteors and meteorites","https://science.nasa.gov/solar-system/meteors-meteorites/facts/"]},"speed":{"title":"Asteroid speed","sim":"A faster asteroid has more motion energy. Higher speed can produce a larger crater, blast or ocean wave. Speed is measured in kilometres per second (km/s).","real":"Space rocks move incredibly fast. A rock travelling 20 km/s travels 20 kilometres in just one second! Doubling its speed gives it four times as much motion energy if its mass stays the same.","try":"Compare two impacts with only the speed changed.","source":["NASA · Meteors and meteorites","https://science.nasa.gov/solar-system/meteors-meteorites/facts/"]},"angle":{"title":"Entry angle","sim":"At 90° the object comes straight down; a smaller angle brings it in more sideways. A steeper entry gives a somewhat larger crater and blast in this model.","real":"A real object’s angle changes its path through the atmosphere and how it hits the ground. Some shallow objects travel through more air and may break apart. Caldera simplifies that process.","try":"Try a shallow and a steep entry using the same asteroid.","source":["NASA · Meteors and meteorites","https://science.nasa.gov/solar-system/meteors-meteorites/facts/"]},"density":{"title":"Asteroid density","sim":"Density is how heavy the rock is for its size. Turn it up and a same-sized object carries more energy. The rock type itself is not automatically changed.","real":"Imagine holding two same-sized balls, one made of stone and one made of iron. The iron ball usually weighs more. Asteroids can be made of different mixes of rock, metal and loose fragments.","try":"Compare a low-density rocky object with a denser iron object.","source":["NASA · Meteors and meteorites","https://science.nasa.gov/solar-system/meteors-meteorites/facts/"]},"move-mount":{"title":"Release point","sim":"Tap Move release, then choose a higher spot on the map. Snow or mud starts there and follows the terrain downhill.","real":"The place a slide starts is called its release area. What is below it—valleys, trees and flat ground—affects its path.","try":"Start at two different points on the same mountain.","source":["Avalanche.org · Avalanche paths","https://avalanche.org/avalanche-encyclopedia/terrain/avalanche-terrain-exposure/avalanche-path/"]},"move-sea":{"title":"Earthquake epicentre","sim":"Tap Move epicentre to choose where shaking begins on the map. An offshore location with seabed lift can make waves. Inland quakes mostly shake the ground.","real":"The epicentre is the spot on Earth’s surface directly above the underground place where an earthquake starts. Its location matters for what is nearby.","try":"Move the epicentre from land to the sea, with lift above zero.","source":["NOAA · How tsunamis form","https://www.noaa.gov/jetstream/tsunamis/tsunami-generation-earthquakes"]},"move-asteroid":{"title":"Impact point","sim":"Tap Move impact point and choose a location. A land strike can form a crater; an ocean strike can make waves. The Airburst preset bursts in the air instead.","real":"An object that survives the atmosphere and lands is called a meteorite. A large enough impact can change the ground or displace water. Many incoming rocks break up before reaching the ground.","try":"Try the same object on land and in the ocean.","source":["NASA · Meteors and meteorites","https://science.nasa.gov/solar-system/meteors-meteorites/facts/"]},"scenario-volcano":{"title":"Volcano scenarios","sim":"Choose a preset to change the volcano shape and starting settings. Use the dice to generate a different landscape and the back arrow to revisit the previous one.","real":"Volcanoes come in many shapes. Different magma, gas and surroundings make eruptions behave differently.","try":"Start with Shield volcano, then compare a Plug dome.","source":["USGS · Lava flows","https://www.usgs.gov/programs/VHP/lava-flows-destroy-everything-their-path"],"options":[["Island arc","A steep island volcano, like those formed in some chains of volcanic islands."],["Shield volcano","A wide, gently sloping volcano built by many runny lava flows."],["Caldera lake","A large volcanic hollow filled with water."],["Submarine vent","An opening under the sea, where lava cools against water."],["Coastal fissure","A crack near the coast with several openings along a line."],["Plug dome","Sticky lava piles up near the opening, building a dome."],["Glacial eruption","Hot lava meets a layer of ice, causing melting and steam."],["Volcanic lightning","A gas-rich, moist eruption with conditions for electric sparks in the ash plume."]]},"scenario-mount":{"title":"Slide scenarios","sim":"Choose a snow avalanche or a mudslide. Each preset starts with different depth, looseness or water, slope and forest settings. The dice creates a fresh landscape.","real":"Both avalanches and landslides are pulled downhill by gravity, but they carry different materials and can start for different reasons.","try":"Compare a dry snow slide with a rainy mudslide.","source":["USGS · Landslides","https://www.usgs.gov/faqs/what-a-landslide-and-what-causes-one"],"options":[["Powder avalanche","Loose, dry snow rushes downhill."],["Wet avalanche","Heavier, wetter snow moves down the mountain."],["Forest mudslide","Water and loose soil move among trees."],["Flash mudslide","Very wet soil becomes a fast flow of mud and debris."]]},"scenario-sea":{"title":"Earthquake scenarios","sim":"Choose a preset to set quake strength, depth and seabed movement. Use the dice for a different coastline; the back arrow returns to the previous map.","real":"An earthquake occurs when rocks suddenly slip along a fault. Quakes can happen inland or under the ocean. A tsunami needs water to be pushed suddenly.","try":"Compare Sideways slip with Offshore uplift.","source":["NOAA · How tsunamis form","https://www.noaa.gov/jetstream/tsunamis/tsunami-generation-earthquakes"],"options":[["Offshore uplift","An earthquake under the ocean lifts the seabed, starting waves."],["Inland fault","Rock slips under land, creating shaking and sometimes a surface break."],["Sideways slip","The model moves rock sideways without lifting the seabed, so no tsunami forms."],["Great tsunami","A powerful shallow offshore quake moves a lot of seawater."]]},"scenario-asteroid":{"title":"Asteroid scenarios","sim":"Choose a preset to set the rock’s size, speed, angle, density and starting location. The airburst scenario is selected on purpose: Caldera does not automatically decide whether every rock breaks up.","real":"Asteroids are rocks and metal in space. Many small objects burn up or break apart in the atmosphere. Large surviving objects may hit the ground or ocean.","try":"Compare a land strike with an airburst.","source":["NASA · Meteors and meteorites","https://science.nasa.gov/solar-system/meteors-meteorites/facts/"],"options":[["Rocky asteroid","A stone-rich object aimed at land."],["Iron asteroid","A denser, larger metal-rich object with more energy."],["Ocean impact","An object aimed at water, which sends out waves."],["Airburst","An object breaks up above the ground, making a shockwave without an impact crater."]]}};
+const lessons = {"temperature":{"title":"Magma temperature","sim":"Turn it up and the magma becomes runnier, so lava can spread more easily. Cooler magma is stickier and can trap more gas.","real":"Magma is rock so hot it has melted. It may be roughly 700–1,250°C near eruption. How easily it flows also depends on what it is made of.","try":"Keep the rock type and gas the same. Compare the hottest and coolest settings.","source":["USGS · Lava flows","https://www.usgs.gov/programs/VHP/lava-flows-destroy-everything-their-path"]},"gas":{"title":"Dissolved gas","sim":"A higher setting makes a bigger share of the erupting magma break into ash and rock fragments. You may see less flowing lava, a taller ash cloud and more chance of lightning.","real":"Deep underground, pressure keeps gases such as water vapour and carbon dioxide dissolved in magma. As magma rises, pressure drops and bubbles grow, like opening a fizzy drink. Sticky magma can trap bubbles until it breaks apart.","try":"Compare a low-gas and high-gas eruption with the same magma and temperature.","source":["USGS · Volcanic gases","https://www.usgs.gov/programs/VHP/volcanic-gases-and-water-include-chemical-signatures-magma"]},"discharge":{"title":"Total discharge","sim":"This is how much magma comes out of all the vents each second. Turning it up feeds the eruption faster. Some material becomes ash rather than lava, depending on the gas.","real":"Imagine a hose carrying melted rock instead of water. A higher flow rate can build bigger lava flows, although hills, tunnels and cooling also matter. A cubic metre (m³) is a cube one metre on each side.","try":"Try the lowest rate, then a higher rate with the same eruption duration.","source":["USGS · Lava flows","https://www.usgs.gov/programs/VHP/lava-flows-destroy-everything-their-path"]},"duration":{"title":"Eruption duration","sim":"This sets how long the volcano actively supplies magma. After that, lava already on the map can still flow and cool.","real":"Some eruptions are over in minutes or hours; others last months or years. Even after a vent stops erupting, hot lava and gases may still be dangerous.","try":"Keep discharge the same. Which eruption leaves more cooled lava?","source":["USGS · Lava flows","https://www.usgs.gov/programs/VHP/lava-flows-destroy-everything-their-path"]},"wind":{"title":"Wind speed and direction","sim":"Positive wind pushes the ash plume in one direction; negative wind pushes it the other way. Higher numbers bend the cloud farther. The lava still flows downhill.","real":"Wind can carry volcanic ash far from a volcano. Winds at different heights can even blow in different directions.","try":"Run a gas-rich eruption and compare opposite wind directions."},"sea":{"title":"Sea level","sim":"Raising the water covers more low ground. Lowering it reveals more land. Lava that enters water cools quickly and can build new land.","real":"The sea is not always at the same height. Tides and long-term changes in sea level move the shoreline. Lava piling up at the coast can create new rock.","try":"Try a submarine vent at two different sea levels.","source":["USGS · Lava flows","https://www.usgs.gov/programs/VHP/lava-flows-destroy-everything-their-path"]},"settlements":{"title":"Settlements","sim":"Choose how many towns appear around the volcano. This changes the number of buildings and roads that might be affected, not how much magma erupts.","real":"People sometimes live near volcanoes because land can be fertile or because towns grew there long ago. Scientists study hazards to help communities prepare.","try":"Repeat the same eruption with fewer towns."},"moisture":{"title":"Plume moisture","sim":"More moisture increases the chance of lightning in a big, ash-rich cloud. A quiet, low-gas eruption may still have no lightning.","real":"Ash grains collide and can collect electric charge. If an ash cloud reaches freezing air high above Earth, ice can help separate charge too. A spark jumps when enough charge builds up.","try":"Try Volcanic lightning and compare a dry and a moist plume.","source":["USGS · Volcanic lightning","https://volcanoes.usgs.gov/volcanic_ash/lightning.html"]},"magma":{"title":"Magma composition","sim":"Pick the kind of melted rock. It changes the allowed temperature range and how sticky the magma is. Higher-silica magma traps gas more easily and may erupt more explosively.","real":"Silica is a common part of rocks. More silica usually means thicker magma, a bit like the difference between warm syrup and cold honey. Gas and temperature matter too; rock type alone does not decide the eruption.","try":"Try the rock types with similar gas settings and watch their flow shapes.","source":["USGS · Magma and silica","https://volcano.wr.usgs.gov/vsc/glossary/silica.html"],"options":[["Basalt · about 50% silica","Usually hot and runny. Common in broad lava flows and shield volcanoes."],["Andesite · about 60% silica","Medium stickiness. Can produce flowing lava, ash or a mix of both."],["Dacite · about 67% silica","Thicker magma that can build lava domes and trap more gas."],["Rhyolite · about 74% silica","Especially sticky; gas can build up inside and cause explosive eruptions."]]},"vents":{"title":"Volcanic vents","sim":"A vent is where magma enters this map. Add up to eight, select one, move it on the map or remove it before starting. All vents share the total discharge.","real":"A real volcano can have one main opening, several openings or a long crack called a fissure. Lava can erupt from different places on the same volcano.","try":"Place two vents in different valleys and see if their lava flows meet.","source":["USGS · Lava flows","https://www.usgs.gov/programs/VHP/lava-flows-destroy-everything-their-path"]},"strength":{"title":"Relative vent strength","sim":"This splits the total magma flow between vents. A vent set to 6 gets three times as much as one set to 2. Increasing a vent’s share does not increase the total magma supply.","real":"Different openings on a volcano can release different amounts of lava depending on how magma travels through the rock.","try":"Set one vent to 2 and another to 6. Watch which grows faster."},"start-time":{"title":"Start time","sim":"Choose the time of day when the experiment begins. The sky, sunlight, shadows and town lights change. The hazard itself is unchanged.","real":"Earth turns once in about 24 hours. The side facing the Sun has daylight, while the other side is in darkness.","try":"Compare the same eruption at noon and at midnight."},"cycle":{"title":"Day/night cycle","sim":"Switch this on and the sky advances as simulated time passes. Switch it off to keep the current lighting. Reset returns to your chosen start time.","real":"Day and night happen because Earth rotates. In nature, temperature and weather can also change through the day; Caldera uses this control for lighting only."},"snow-depth":{"title":"Snow depth","sim":"Deeper snow adds more material to each moving part of the avalanche. It can leave thicker deposits and affect its movement.","real":"An avalanche is moving snow. A deeper layer can supply more snow and make a larger avalanche, but real avalanches also depend on weak layers and the slope.","try":"Compare shallow and deep snow on the same mountain.","source":["Avalanche.org · Wet and dry avalanches","https://avalanche.org/avalanche-encyclopedia/avalanche-type/wet-avalanche/"]},"soil-depth":{"title":"Soil depth","sim":"Deeper soil supplies more mud and debris, producing thicker deposits. It can also change how far the slide travels.","real":"When soil and rock lose their grip on a hillside, gravity can pull them downhill. More loose material may mean a bigger slide.","try":"Compare shallow and deep soil on the same slope.","source":["USGS · Landslides","https://www.usgs.gov/faqs/what-a-landslide-and-what-causes-one"]},"release-width":{"title":"Release width","sim":"This is the width of the starting patch. A wider release makes more moving material, spread over a wider part of the hillside. Each map cell represents about 30 metres.","real":"A slide may start in a small patch or across a broad area. A larger starting area can involve more snow or soil.","try":"Watch how a narrow release and a wide release spread out.","source":["USGS · Landslides","https://www.usgs.gov/faqs/what-a-landslide-and-what-causes-one"]},"powder":{"title":"Loose powder","sim":"More powder makes the simulated snow move more freely and allows higher speeds. Less powder makes it slow down more quickly.","real":"Dry, fluffy snow can form fast powder avalanches. Wet snow is heavier and often slower, though it can still move very fast and be dangerous.","try":"Compare Powder avalanche and Wet avalanche.","source":["Avalanche.org · Wet and dry avalanches","https://avalanche.org/avalanche-encyclopedia/avalanche-type/wet-avalanche/"]},"water-content":{"title":"Water content","sim":"More water makes the simulated mud flow more freely like a slurry, so it can move farther.","real":"Rain or melting snow can soak into the ground and make it weaker. Water, soil and rock can mix into a fast-moving debris flow.","try":"Run the same mudslide with low and high water content.","source":["USGS · Rain and landslides","https://www.usgs.gov/programs/landslide-hazards/science/overview-rainfall-induced-landslides"]},"slope":{"title":"Slope steepness","sim":"Higher values build steeper terrain. Gravity pulls snow or soil down the slopes, so the paths and speeds can change. The percentage is a model setting, not a slope angle.","real":"A steeper hill often makes sliding easier. Weak soil or snow can move downhill when gravity overcomes the forces holding it in place.","try":"Try rolling the same landscape with a gentler slope.","source":["USGS · Landslides","https://www.usgs.gov/faqs/what-a-landslide-and-what-causes-one"]},"forest":{"title":"Forest cover","sim":"Higher forest cover adds more trees. Trees that are still standing slow the moving snow or mud in this model. They can also be damaged.","real":"Roots can help hold soil together, and dense forests can sometimes help limit avalanches from starting. Trees cannot stop every slide; strong avalanches can knock them down.","try":"Compare a forested valley with an open one.","source":["Avalanche.org · Avalanche paths","https://avalanche.org/avalanche-encyclopedia/terrain/avalanche-terrain-exposure/avalanche-path/"]},"magnitude":{"title":"Earthquake magnitude","sim":"Higher magnitude makes the shaking stronger and can produce larger offshore waves when the seabed lifts.","real":"Magnitude measures earthquake size. It is not a normal counting scale: a magnitude 7 earthquake releases about 32 times as much energy as a magnitude 6. Damage also depends on distance, depth, ground and buildings.","try":"Change magnitude by one whole number and compare the effects. Caldera is a simplified model.","source":["USGS · Earthquake magnitude","https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity"]},"depth":{"title":"Earthquake depth","sim":"Deeper earthquakes generally make surface shaking weaker in this model. Offshore waves also become smaller as depth increases.","real":"Earthquakes begin underground when stressed rock suddenly slips. Waves spread out from that point. Shaking at the surface is often stronger when the source is closer.","try":"Keep the magnitude the same and compare a shallow quake with a deeper one.","source":["USGS · Earthquake depth","https://www.usgs.gov/programs/earthquake-hazards/determining-depth-earthquake"]},"uplift":{"title":"Seabed lift","sim":"Set how many metres the ocean floor rises. If the epicentre is offshore, greater lift can produce larger waves. With zero lift, this model creates shaking but no tsunami.","real":"When the seabed suddenly rises or falls, it pushes the water above it. Long waves spread out across the ocean. Not every earthquake produces a tsunami.","try":"Compare an offshore quake with zero lift and one with positive lift.","source":["NOAA · How tsunamis form","https://www.noaa.gov/jetstream/tsunamis/tsunami-generation-earthquakes"]},"tide":{"title":"Tide","sim":"This raises or lowers the starting water level. At a higher tide, low-lying coastal land is already closer to being flooded.","real":"Tides are the regular rise and fall of the sea, mostly caused by the Moon and Sun. A tsunami is not a tide, but higher water can make flooding worse.","try":"Repeat an offshore quake at low and high tide.","source":["NOAA · Tsunamis","https://www.noaa.gov/education/resource-collections/ocean-coasts/tsunamis"]},"buildings":{"title":"Building strength","sim":"Higher strength helps the simulated buildings resist shaking, water or an impact blast. It does not change the earthquake, wave or asteroid itself.","real":"Engineers design buildings for the conditions of the place where people live. Flexible earthquake-resistant structures, strong foundations and good building design can reduce damage.","try":"Compare the same event with weaker and stronger buildings.","source":["USGS · Earthquake damage","https://www.usgs.gov/faqs/what-magnitude-does-damage-begin-occur-earthquake"]},"diameter":{"title":"Asteroid diameter","sim":"This is the width of the space rock. A bigger rock carries much more energy at the same speed and density. It can make a bigger crater or blast, or larger waves in the ocean.","real":"Doubling the width of a round rock gives it about eight times as much volume. That is why size makes such a big difference. Actual impacts also depend on whether the rock breaks apart in the air.","try":"Try doubling the diameter while keeping the speed and density the same.","source":["NASA · Meteors and meteorites","https://science.nasa.gov/solar-system/meteors-meteorites/facts/"]},"speed":{"title":"Asteroid speed","sim":"A faster asteroid has more motion energy. Higher speed can produce a larger crater, blast or ocean wave. Speed is measured in kilometres per second (km/s).","real":"Space rocks move incredibly fast. A rock travelling 20 km/s travels 20 kilometres in just one second! Doubling its speed gives it four times as much motion energy if its mass stays the same.","try":"Compare two impacts with only the speed changed.","source":["NASA · Meteors and meteorites","https://science.nasa.gov/solar-system/meteors-meteorites/facts/"]},"angle":{"title":"Entry angle","sim":"At 90° the object comes straight down; a smaller angle brings it in more sideways. A steeper entry gives a somewhat larger crater and blast in this model.","real":"A real object’s angle changes its path through the atmosphere and how it hits the ground. Some shallow objects travel through more air and may break apart. Caldera simplifies that process.","try":"Try a shallow and a steep entry using the same asteroid.","source":["NASA · Meteors and meteorites","https://science.nasa.gov/solar-system/meteors-meteorites/facts/"]},"density":{"title":"Asteroid density","sim":"Density is how heavy the rock is for its size. Turn it up and a same-sized object carries more energy. The rock type itself is not automatically changed.","real":"Imagine holding two same-sized balls, one made of stone and one made of iron. The iron ball usually weighs more. Asteroids can be made of different mixes of rock, metal and loose fragments.","try":"Compare a low-density rocky object with a denser iron object.","source":["NASA · Meteors and meteorites","https://science.nasa.gov/solar-system/meteors-meteorites/facts/"]},"move-mount":{"title":"Release point","sim":"Tap Move release, then choose a higher spot on the map. Snow or mud starts there and follows the terrain downhill.","real":"The place a slide starts is called its release area. What is below it—valleys, trees and flat ground—affects its path.","try":"Start at two different points on the same mountain.","source":["Avalanche.org · Avalanche paths","https://avalanche.org/avalanche-encyclopedia/terrain/avalanche-terrain-exposure/avalanche-path/"]},"move-sea":{"title":"Earthquake epicentre","sim":"Tap Move epicentre to choose where shaking begins on the map. An offshore location with seabed lift can make waves. Inland quakes mostly shake the ground.","real":"The epicentre is the spot on Earth’s surface directly above the underground place where an earthquake starts. Its location matters for what is nearby.","try":"Move the epicentre from land to the sea, with lift above zero.","source":["NOAA · How tsunamis form","https://www.noaa.gov/jetstream/tsunamis/tsunami-generation-earthquakes"]},"move-asteroid":{"title":"Impact point","sim":"Tap Move impact point and choose a location. On land, watch the hot rock cool. A low gap to the sea lets water rush in. In the ocean, look for the dip and the second wave as water falls back. The Airburst preset bursts in the air instead.","real":"An object that survives the atmosphere and lands is called a meteorite. A large enough impact can change the ground or displace water. Many incoming rocks break up before reaching the ground.","try":"Try the same object on land and in the ocean.","source":["NASA · Meteors and meteorites","https://science.nasa.gov/solar-system/meteors-meteorites/facts/"]},"scenario-volcano":{"title":"Volcano scenarios","sim":"Choose a preset to change the volcano shape and starting settings. Use the dice to generate a different landscape and the back arrow to revisit the previous one.","real":"Volcanoes come in many shapes. Different magma, gas and surroundings make eruptions behave differently.","try":"Start with Shield volcano, then compare a Plug dome.","source":["USGS · Lava flows","https://www.usgs.gov/programs/VHP/lava-flows-destroy-everything-their-path"],"options":[["Island arc","A steep island volcano, like those formed in some chains of volcanic islands."],["Shield volcano","A wide, gently sloping volcano built by many runny lava flows."],["Caldera lake","A large volcanic hollow filled with water."],["Submarine vent","An opening under the sea, where lava cools against water."],["Coastal fissure","A crack near the coast with several openings along a line."],["Plug dome","Sticky lava piles up near the opening, building a dome."],["Glacial eruption","Hot lava meets a layer of ice, causing melting and steam."],["Volcanic lightning","A gas-rich, moist eruption with conditions for electric sparks in the ash plume."]]},"scenario-mount":{"title":"Slide scenarios","sim":"Choose a snow avalanche or a mudslide. Each preset starts with different depth, looseness or water, slope and forest settings. The dice creates a fresh landscape.","real":"Both avalanches and landslides are pulled downhill by gravity, but they carry different materials and can start for different reasons.","try":"Compare a dry snow slide with a rainy mudslide.","source":["USGS · Landslides","https://www.usgs.gov/faqs/what-a-landslide-and-what-causes-one"],"options":[["Powder avalanche","Loose, dry snow rushes downhill."],["Wet avalanche","Heavier, wetter snow moves down the mountain."],["Forest mudslide","Water and loose soil move among trees."],["Flash mudslide","Very wet soil becomes a fast flow of mud and debris."]]},"scenario-sea":{"title":"Earthquake scenarios","sim":"Choose a preset to set quake strength, depth and seabed movement. Use the dice for a different coastline; the back arrow returns to the previous map.","real":"An earthquake occurs when rocks suddenly slip along a fault. Quakes can happen inland or under the ocean. A tsunami needs water to be pushed suddenly.","try":"Compare Sideways slip with Offshore uplift.","source":["NOAA · How tsunamis form","https://www.noaa.gov/jetstream/tsunamis/tsunami-generation-earthquakes"],"options":[["Offshore uplift","An earthquake under the ocean lifts the seabed, starting waves."],["Inland fault","Rock slips under land, creating shaking and sometimes a surface break."],["Sideways slip","The model moves rock sideways without lifting the seabed, so no tsunami forms."],["Great tsunami","A powerful shallow offshore quake moves a lot of seawater."]]},"scenario-asteroid":{"title":"Asteroid scenarios","sim":"Choose a preset to set the rock’s size, speed, angle, density and starting location. After a dry impact, try Add rain. We squeeze 100 years into a few seconds and assume rain and underground water fill the bowl to its lowest outlet. It’s an experiment, not a prediction. The airburst scenario is selected on purpose: Caldera does not automatically decide whether every rock breaks up.","real":"Asteroids are rocks and metal in space. Many small objects burn up or break apart in the atmosphere. Large surviving objects may hit the ground or ocean.","try":"Compare a land strike with an airburst.","source":["NASA · Meteors and meteorites","https://science.nasa.gov/solar-system/meteors-meteorites/facts/"],"options":[["Rocky asteroid","A stone-rich object aimed at land."],["Iron asteroid","A denser, larger metal-rich object with more energy."],["Ocean impact","An object aimed at water, which sends out waves."],["Airburst","An object breaks up above the ground, making a shockwave without an impact crater."]]}};
 const studyDialog=by('lessonDialog')
 function lessonIcon(key,title){
  return '<button type="button" class="learn" data-lesson="'+key+'" aria-label="Learn about '+esc(title)+'" aria-haspopup="dialog"><span aria-hidden="true">?</span></button>'
@@ -1177,6 +1216,7 @@ function volcanic(){
 let raf
 
 const $=id=>document.getElementById(id),C=$('map'),g=C.getContext('2d'),W=200,H=170,N=W*H,A=()=>new Float32Array(N),z=A(),mol=A(),solid=A(),delta=A(),seen=A(),rand=A(),trees=A(),roof=A(),col=new Uint32Array(N),clamp=(v,a=0,b=1)=>Math.max(a,Math.min(v,b)),tau=2*Math.PI
+const chart=A();let probe=-1
 let seed=17,rng,mode=0,layer=0,run=false,started=false,done=false,placing=false,t=0,speed=1,vents=[],selected=0,notice="",zoom=1,dx=0,dy=0,towns=[],total,killed,covered,built,vis,frag,rate,minutes,wind,params={},message,scale,ox,oy,clock=0,dirty=true
 const R=()=>((rng=Math.imul(1664525,rng)+1013904223>>>0)/4294967296)
 const settings=[
@@ -1341,7 +1381,7 @@ function surge(){
  for(let i of nextFront){pressure[i]=nextPressure[i];nextPressure[i]=0}
  let prev=front;front=nextFront;nextFront=prev;nextFront.length=0
 }
-function reset(){soundscape.clear();hotCells=boiling=0;clearDamage();life.build(towns);sky.reset();notice="";ice.set(initial);steam.fill(0);melted=strikes=stormTime=clock=acc=0;nextBolt=1.3;boltTime=-10;mol.fill(0);solid.fill(0);seen.fill(0);towns.forEach(q=>q.hits=0);t=killed=covered=built=0;done=run=started=placing=false;message='';ui();dirty=true}
+function reset(){probe=-1;soundscape.clear();hotCells=boiling=0;clearDamage();life.build(towns);sky.reset();notice="";ice.set(initial);steam.fill(0);melted=strikes=stormTime=clock=acc=0;nextBolt=1.3;boltTime=-10;mol.fill(0);solid.fill(0);seen.fill(0);towns.forEach(q=>q.hits=0);t=killed=covered=built=0;done=run=started=placing=false;message='';ui();dirty=true}
 const neighbours=[1,-1,W,-W,W+1,W-1,1-W,-W-1],dif=new Float64Array(8)
 function inject(){
 for(const {x:vx,y:vy,flow} of vents){if(mode===4){for(let j=-7;j<=7;j++)mol[vy*W+vx+j]+=flow/225}
@@ -1440,7 +1480,7 @@ C.oncontextmenu=e=>e.preventDefault()
 C.onpointerdown=e=>{
 C.setPointerCapture(e.pointerId)
 if(points.size)for(let p of points.values())p[3]=false
-points.set(e.pointerId,[e.clientX,e.clientY,e.shiftKey||panMode||e.button!==0,placing&&points.size===0,e.clientX,e.clientY])
+points.set(e.pointerId,[e.clientX,e.clientY,e.shiftKey||panMode||e.button!==0,(placing||layer===2&&e.button===0)&&points.size===0,e.clientX,e.clientY])
 }
 C.onpointermove=e=>{
 let p=points.get(e.pointerId);if(!p)return
@@ -1456,7 +1496,17 @@ else if(p[2]){dx+=u;dy+=v}
 else {yaw+=u*.009;pitch=clamp(pitch+v*.006,.12,1.55)}
 p[0]=x;p[1]=y;dirty=true
 }
-C.onpointerup=e=>{if(placing&&points.get(e.pointerId)?.[3]&&!started)place(e);points.delete(e.pointerId)}
+C.onpointerup=e=>{
+ if(points.get(e.pointerId)?.[3]){
+  if(placing&&!started)place(e)
+  else if(layer===2&&pick){
+   const box=C.getBoundingClientRect(),x=Math.floor((e.clientX-box.left)*ratio),y=Math.floor((e.clientY-box.top)*ratio)
+   const i=x>=0&&y>=0&&x<back.width&&y<back.height?pick[y*back.width+x]:-1
+   probe=i===probe?-1:i;dirty=true
+  }
+ }
+ points.delete(e.pointerId)
+}
 C.onlostpointercapture=C.onpointercancel=e=>points.delete(e.pointerId)
 function hidden(i){let x=Math.round(Xp[i]),y=Math.round(Yp[i]);return x>=0&&x<back.width&&y>=0&&y<back.height&&depth[y*back.width+x]>Zp[i]+2}
 let darkness=0,hotCells=0,boiling=0
@@ -1501,7 +1551,15 @@ Zp[i]=d*ct+v*st
 for(let i=0;i<N;i++){
 let v=h(i),r=rand[i],c
 let border=Math.min(i%W,W-1-i%W,i/W|0,H-1-(i/W|0))
-if(v<=0){
+if(layer===2){
+ chart[i]=Math.max(0,-v)
+ if(chart[i]>.01){
+  col[i]=depthColour(chart[i],border,Yp[i],height,L,horizon,rgb)
+  
+  continue
+ }
+}
+if(v<=0&&layer!==2){
 let a=clamp(1+v/87),f=clamp(Yp[i]/height)
 c=rgb(15+7*f+a*a*35,57+39*f+a*a*96,82+35*f+a*a*77)
 if(v>-4)c=rgb(155,222,211)
@@ -1511,7 +1569,7 @@ let a=clamp((v-260)/370),d=clamp(v/180)
 let red=165-76*d+38*a,green=173-49*d-17*a,blue=89-15*d+23*a
 if(v<10){red=224;green=205;blue=147}
 if(mode===6){let snow=clamp(ice[i]*4+.45+rand[i]*.28);red=115+snow*113;green=141+snow*100;blue=165+snow*90;shade=.57+shade*.49}
-if(layer===2){red=95;green=146;blue=128;if(Math.floor(v/100)!=Math.floor(h(i+W)/100)||Math.floor(v/100)!=Math.floor(h(i+1)/100)){red=207;green=226;blue=193}}
+if(layer===2){red=95;green=146;blue=128;chart[i]=-Math.max(0,v)}
 if(layer===1){red=51;green=66;blue=80}
 if(ashAt[i]&&!layer){red=137+r*27;green=125+r*23;blue=125+r*21}
 if(solid[i]>.025){red=66;green=54;blue=54}
@@ -1534,7 +1592,7 @@ if(v<=0){
  col[i]=mixPixel(col[i],L.haze,fog*.22)
 }
 }
-raster({N,W,width,height,Xp,Yp,Zp,depth,pick,pixels,col})
+raster({N,W,width,height,Xp,Yp,Zp,depth,pick,pixels,col,chart:layer===2?chart:null})
 bg.putImageData(img,0,0);g.imageSmoothingEnabled=false;g.drawImage(back,0,0,w,l)
 function rect(x,y,a,b,c){g.fillStyle=c;g.fillRect(x,y,a,b)}
 // Render relative to the hit cell so orbit, pause and zoom preserve debris.
@@ -1599,13 +1657,27 @@ if(!layer)life.draw(B,scale,L,false)
 foreground({W,N,h,hidden,trees:life.woods,roof,seen,layer,Xp,Yp,B,w,l,scale,rand,g,L,damage,snow:mode===6,wave:null,epic:-1,t,cx:sunX/B,glow:L.glow,pick,width,height,horizon,view})
 billows(L,w,l,B)
 if(!layer)life.draw(B,scale,L,true)
+$('depthKey').hidden=layer!==2
+if(layer===2){
+ let reading=placing?'Choose a location':'Tap the map to measure'
+ 
+ if(probe>=0&&!placing){
+  const i=probe,metres=chart[i],level=h(i)
+  reading=metres>.01?(metres<1?'<1':Math.round(metres))+' m deep':Math.round(Math.abs(level))+' m '+(level<0?'below':'above')+' sea level'
+  if(!hidden(i)&&!document.body.classList.contains('clean')){
+   g.save();g.beginPath();g.arc(Xp[i]/B,Yp[i]/B,5,0,Math.PI*2)
+   g.strokeStyle='#091e31';g.lineWidth=4;g.stroke();g.strokeStyle='#f3ffff';g.lineWidth=2;g.stroke();g.restore()
+  }
+ }
+ $('sounding').textContent=reading
+}
 sky.sample(performance.now()-before)
 if(!document.body.classList.contains('clean'))for(let q of towns){
 let k=q.x+q.y*W;if(hidden(k))continue;let x=Xp[k]/B,y=Yp[k]/B+Math.max(19,scale*5.6)
 g.font='600 12px system-ui';g.textAlign='center';g.lineWidth=3;g.strokeStyle='#142528cb';g.fillStyle=q.hits?'#ffac7b':'white';let label=q.name+(q.hits?' −'+q.hits:'');g.strokeText(label,x,y);g.fillText(label,x,y)}
 $('state').textContent=done?'■  COMPLETE':!started?'●  READY':!run?'Ⅱ  PAUSED':t>=minutes?'●  COOLING':'●  ERUPTING'
 $('time').textContent=Math.floor(t/60)+'h '+String(t%60).padStart(2,'0')+'m';$('area').textContent=(covered*.0009).toFixed(2);$('lost').textContent=killed+' / '+total;$('land').textContent=(built*.09).toFixed(2)
-$('news').textContent=placing?(notice||('Tap to '+(placing==='add'?'add vent '+(vents.length+1):'move vent '+(selected+1)))):message||(!started?vents.length+(vents.length===1?' vent':' vents')+'  ·  '+(frag>.6?'Explosive':frag>.23?'Mixed':'Effusive'):'Lava discharge  '+Math.round(t<minutes?rate:0)+' m³/s')
+$('volcanoReport').textContent=placing?(notice||('Tap to '+(placing==='add'?'add vent '+(vents.length+1):'move vent '+(selected+1)))):message||(!started?vents.length+(vents.length===1?' vent':' vents')+'  ·  '+(frag>.6?'Explosive':frag>.23?'Mixed':'Effusive'):'Lava discharge  '+Math.round(t<minutes?rate:0)+' m³/s')
 }
 // Sample visible sources into separate bounded lists, even on a wide front.
 function billows(L,w,l,B){
@@ -1656,7 +1728,7 @@ if(index===0&&mode===6&&started){
 $('state').textContent+=' · '+Math.round(melted).toLocaleString()+' m³ melted'
 }
 if(index===0&&charge>0&&started)$('state').textContent+=' · '+strikes+(strikes===1?' bolt':' bolts')
-if(vents.length===1&&!started&&!placing&&(mode===6||mode===7))$('news').textContent=mode===6?'Glacial ice · up to 3.2 m thick':'Volcanic lightning · '+(charge>.65?'high':charge?'possible':'unlikely')
+if(vents.length===1&&!started&&!placing&&(mode===6||mode===7))$('volcanoReport').textContent=mode===6?'Glacial ice · up to 3.2 m thick':'Volcanic lightning · '+(charge>.65?'high':charge?'possible':'unlikely')
 if(done||started&&!a)return
 if(a&&b>.27){
 for(let j=0;j<115;j++){
@@ -1741,6 +1813,7 @@ const asteroid=active==='asteroid',rockNames=scenarioNames.asteroid,rockDefaults
 const arrival=29;let crater=0,blast=0,waterImpact=false,burst=false
 
 const $=id=>document.getElementById(id),C=$('map'),g=C.getContext('2d'),W=200,H=170,N=W*H,A=()=>new Float32Array(N),z=A(),mol=A(),solid=A(),delta=A(),seen=A(),rand=A(),trees=A(),roof=A(),col=new Uint32Array(N),clamp=(v,a=0,b=1)=>Math.max(a,Math.min(v,b)),tau=2*Math.PI
+const chart=A();let probe=-1
 let seed=17,rng,mode=0,layer=0,run=false,started=false,done=false,placing=false,t=0,speed=1,vents=[],selected=0,notice="",zoom=1,dx=0,dy=0,towns=[],total,killed,covered,built,vis,frag,rate,minutes,wind,params={},message,scale,ox,oy,clock=0,dirty=true
 const R=()=>((rng=Math.imul(1664525,rng)+1013904223>>>0)/4294967296)
 function fit(){yaw=-.36;pitch=.57;zoom=1;dx=dy=0;dirty=true}
@@ -1760,7 +1833,7 @@ C.oncontextmenu=e=>e.preventDefault()
 C.onpointerdown=e=>{
 C.setPointerCapture(e.pointerId)
 if(points.size)for(let p of points.values())p[3]=false
-points.set(e.pointerId,[e.clientX,e.clientY,e.shiftKey||panMode||e.button!==0,placing&&points.size===0,e.clientX,e.clientY])
+points.set(e.pointerId,[e.clientX,e.clientY,e.shiftKey||panMode||e.button!==0,(placing||layer===2&&e.button===0)&&points.size===0,e.clientX,e.clientY])
 }
 C.onpointermove=e=>{
 let p=points.get(e.pointerId);if(!p)return
@@ -1776,7 +1849,17 @@ else if(p[2]){dx+=u;dy+=v}
 else {yaw+=u*.009;pitch=clamp(pitch+v*.006,.12,1.55)}
 p[0]=x;p[1]=y;dirty=true
 }
-C.onpointerup=e=>{if(placing&&points.get(e.pointerId)?.[3]&&!started)place(e);points.delete(e.pointerId)}
+C.onpointerup=e=>{
+ if(points.get(e.pointerId)?.[3]){
+  if(placing&&!started)place(e)
+  else if(layer===2&&pick){
+   const box=C.getBoundingClientRect(),x=Math.floor((e.clientX-box.left)*ratio),y=Math.floor((e.clientY-box.top)*ratio)
+   const i=x>=0&&y>=0&&x<back.width&&y<back.height?pick[y*back.width+x]:-1
+   probe=i===probe?-1:i;dirty=true
+  }
+ }
+ points.delete(e.pointerId)
+}
 C.onlostpointercapture=C.onpointercancel=e=>points.delete(e.pointerId)
 function hidden(i){let x=Math.round(Xp[i]),y=Math.round(Yp[i]);return x>=0&&x<back.width&&y>=0&&y<back.height&&depth[y*back.width+x]>Zp[i]+2}
 let darkness=0
@@ -1866,9 +1949,19 @@ case 3:land=min(126-y+12*s,max(27-y,Math.abs(a+16*f)-10-y*.085));break
 case 4:land=max(48-y+8*s,min(20-Math.abs(hypot(a,y-63)-55),max(-a,y-74),52-a));break
 case 5:land=max(67-y+10*s,min(9-Math.abs(y-105-9*s),17-absGap(x)));break
 }
-let inland=min(edge,land+noise*2)
+// Round the outer headlands independently of the rectangular ocean grid.
+// Keep a deep-water buffer beyond the coast, including at low tide.
+let u=Math.abs((x-99.5)/86),v=Math.abs((y-75)/63)
+let rim=63*(1-Math.pow(u**3.6+v**3.6,1/3.6))
+  +3.3*sin(.083*y+.041*x+phase)+2.2*cos(.097*x-.13*y+phase)+1.35*noise
+let beach=land+noise*2
+let blend=clamp(.5+(beach-rim)/16)
+let inland=beach*(1-blend)+rim*blend-8*blend*(1-blend)
 water[i]=inland
-z[i]=inland*(inland<0?5:1.36)+clamp((inland-10)/16)*(height*(1+noise*.05)+(type===2?125:0))-(asteroid?0:P[3])
+// Exposed bluffs rise faster than sheltered beaches. Ease into the uplands.
+let bluff=blend*(3.7+1.4*sin(.105*y+.082*x+phase)+.65*cos(.17*x-.092*y))
+let relief=inland<0?inland*(5+5*blend):inland*1.36+bluff*min(inland,12)
+z[i]=relief+clamp((inland-10)/16)*(height*(1+noise*.05)+(type===2?125:0))-(asteroid?0:P[3])
 }else{
 let line=cx+sin(y*.068+phase)*(type===2?18:6)
 let side=type===2?.1:.011
@@ -1945,7 +2038,7 @@ function advanceWreckage(){
    if(wave[idx(x,y)]>.14){p.x=x;p.y=y}
  }
 }
-function reset(){soundscape.clear();sky.reset();clearScene();crater=blast=0;waterImpact=burst=false;
+function reset(){probe=-1;soundscape.clear();sky.reset();clearScene();clearBasin();crater=blast=0;waterImpact=burst=false;
 particles=[];for(let a of [wave,impact,flood,solid,mol,seen])a.fill(0)
 for(let q of towns)q.hits=0
 life.build(towns);t=killed=covered=peak=shake=acc=0;started=done=run=placing=false;notice='';ui()
@@ -1959,7 +2052,7 @@ dirty=true
 $('move').textContent=placing?'Cancel':asteroid?'⌖  Move impact point':seaMode?'⌖  Move epicentre':'⌖  Move release'
 $('move').classList.toggle('on',placing);$('move').disabled=started
 $('go').textContent=$('quickGo').textContent=done?'Run again':run?'Ⅱ  Pause':started?'▶  Resume':asteroid?'Launch asteroid':seaMode?'Trigger earthquake':mud?'Start mudslide':'Start avalanche'
-$('forecast').textContent=asteroid?(energy()<1?energy().toFixed(2):energy().toFixed(1))+' Mt TNT equivalent · '+(mode===3?'Atmospheric burst: a shockwave but no crater.':offshore()?'Ocean strike: watch the expanding waves.':'Surface strike: blast, ejecta and a crater.')+' Simplified estimates.':seaMode?amplitude()>0?'The seabed will rise. Watch the wave slow and grow near the beach.':offshore()?'No vertical lift. Expect shaking without a tsunami.':'The fault is inland. Move it offshore to displace water.':mud?'Wet soil flows through low channels. Try adding water and compare how far it travels.':'Snow gathers speed downhill. Try moving the release above a different village.'
+$('forecast').textContent=asteroid?(energy()<1?energy().toFixed(2):energy().toFixed(1))+' Mt TNT equivalent · '+(mode===3?'Atmospheric burst: a shockwave but no crater.':offshore()?'Watch the sea dip, rush back and send out a second wave.':'Watch for a break in the rim. A closed bowl can collect rain and groundwater over time.')+' Simplified estimates.':seaMode?amplitude()>0?'The seabed will rise. Watch the wave slow and grow near the beach.':offshore()?'No vertical lift. Expect shaking without a tsunami.':'The fault is inland. Move it offshore to displace water.':mud?'Wet soil flows through low channels. Try adding water and compare how far it travels.':'Snow gathers speed downhill. Try moving the release above a different village.'
 document.querySelectorAll('#game input:not(#dayStart)').forEach(el=>el.disabled=started)
 }
 function place(e){
@@ -2030,6 +2123,136 @@ if(next+.01<distance[n]){distance[n]=next;q.push(n)}
 }
 }
 }
+// Bed elevation, ocean access and standing water are separate fields.
+// Only the impact footprint needs per-frame updates.
+const warmth=A(),pool=A(),inlet=A(),spill=A(),cut=new Uint8Array(N),bowl=[]
+let low=0,sill=0,lakeTime=0,raining=false,connected=0,basin=[],floorIndex=0
+function clearBasin(){
+ warmth.fill(0);pool.fill(0);cut.fill(0);inlet.fill(-1);spill.fill(Infinity)
+ bowl.length=0;basin=[];low=sill=lakeTime=connected=0;raining=false
+ $('rain').hidden=true
+}
+function adjacent(i,visit){
+ if(i%W)visit(i-1)
+ if(i%W<W-1)visit(i+1)
+ if(i>=W)visit(i-W)
+ if(i<N-W)visit(i+W)
+}
+function excavate(){
+ floorIndex=origin
+ for(let i=0;i<N;i++){
+   const q=distance[i]/crater
+   if(q>=1.5||z[i]<=0)continue
+   const depth=crater*7*max(0,1-q*q)
+   const rim=exp(-((q-1.05)**2)*45)*crater*1.5
+   solid[i]=rim*(.87+.26*rand[i])-depth*(.97+.06*rand[i])
+   cut[i]=1;bowl.push(i);hit(i,1,true)
+   if(h(i)<h(floorIndex))floorIndex=i
+ }
+ // Trace seawater from the outside ocean, never across a dry saddle.
+ const queue=[],open=new Uint8Array(N)
+ function ocean(i){if(!open[i]&&z[i]<=0){open[i]=1;queue.push(i)}}
+ for(let x=0;x<W;x++){ocean(x);ocean(N-W+x)}
+ for(let i=0;i<N;i+=W){ocean(i);ocean(i+W-1)}
+ for(let j=0;j<queue.length;j++)adjacent(queue[j],ocean)
+ const path=[]
+ for(const i of bowl)if(h(i)<0)adjacent(i,n=>{
+   if(open[n]&&inlet[i]<0){inlet[i]=0;path.push(i)}
+ })
+ for(let j=0;j<path.length;j++){
+   const i=path[j]
+   adjacent(i,n=>{
+     if(cut[n]&&inlet[n]<0&&h(n)<0){inlet[n]=inlet[i]+1;path.push(n)}
+   })
+ }
+ connected=path.length;low=sill=h(floorIndex)
+ if(inlet[floorIndex]>=0)return
+ // Minimax flood from the deepest point to the lowest outlet. Each cell
+ // joins the lake only after its lowest connecting pass is submerged.
+ const heap=[]
+ function push(i,level){
+   if(spill[i]!==Infinity)return
+   spill[i]=level
+   let k=heap.length
+   while(k>0){let p=(k-1)>>1;if(spill[heap[p]]<=level)break;heap[k]=heap[p];k=p}
+   heap[k]=i
+ }
+ push(floorIndex,low)
+ while(heap.length){
+   let i=heap[0],last=heap.pop(),k=0
+   if(heap.length){
+     while(2*k+1<heap.length){
+       let c=2*k+1
+       if(c+1<heap.length&&spill[heap[c+1]]<spill[heap[c]])c++
+       if(spill[last]<=spill[heap[c]])break
+       heap[k]=heap[c];k=c
+     }
+     heap[k]=last
+   }
+   sill=spill[i]
+   if(!cut[i]||inlet[i]>=0||!X(i)||X(i)===W-1||!Y(i)||i>=N-W)break
+   basin.push(i)
+   adjacent(i,n=>push(n,max(sill,h(n))))
+ }
+}
+function fillInlet(age){
+ for(const i of bowl)if(inlet[i]>=0){
+   const u=clamp((age-2-inlet[i]*.72)/27)
+   pool[i]=-h(i)*u*(2-u)
+   if(pool[i]>.01)flood[i]=1
+ }
+}
+function lakeStep(dt){
+ lakeTime=min(1,lakeTime+dt/8500)
+ const level=low+(sill-low)*lakeTime
+ for(const i of basin)if(spill[i]<=level&&spill[i]<sill){
+   pool[i]=max(0,level-h(i));if(pool[i]>.01)flood[i]=1
+ }
+ if(lakeTime===1)raining=false
+ dirty=true
+}
+$('rain').onclick=()=>{
+ if(!done||!crater||sill-low<1)return
+ if(lakeTime===1){lakeTime=0;for(const i of basin){pool[i]=0;flood[i]=0};raining=false}
+ else raining=!raining
+ dirty=true
+}
+function aftermath(){
+ const age=t-arrival
+ if(waterImpact)return done?'Ocean settled':age<7?'Water pushed aside':age<20?'Water rushes back in':'Rebound waves spreading'
+ if(burst)return done?'Airburst · no crater':'Airburst · shockwave spreading'
+ if(lakeTime||raining)return lakeTime===1?'Crater lake · water reached the outlet':'Rain + groundwater · '+round(lakeTime*100)+' years'
+ if(connected)return age<40?'Seawater entering the crater':'Seawater reached the crater'
+ if(!done)return age<18?'Rock and dust thrown out':crater>=7&&age<70?'Hot rock cooling':'Rock settling'
+ return sill-low>=1?'Dry crater · try a wetter climate':'Open slope · water drains away'
+}
+function rockColour(i,r){
+ warmth[i]=0
+ const q=distance[i]/crater,age=t-arrival
+ const shade=clamp(.88+(h(i+1)-h(i-1))*Lrock.shadeX+(h(i+W)-h(i-W))*Lrock.shadeY,.45,1.4)
+ const strata=sin(h(i)*.44+q*6)*7
+ const tone=(48+min(q,1)*44+34*r+strata+35*exp(-((q-1.05)**2)*50))*shade
+ const base=rgb(tone*1.12,tone*.87,tone*.72)
+ if(pool[i]>.01){
+   const depth=clamp(pool[i]/32),glint=6*sin(X(i)*.7+Y(i)*2+t*.23)+r*6
+   return rgb(55-38*depth+glint,176-94*depth+glint,184-66*depth+glint)
+ }
+ const veins=sin(X(i)*.69+cos(Y(i)*.75)*2)+cos(Y(i)*.58+X(i)*.25)+r*.85
+ const heat=clamp((crater-6)/6)*clamp((1-q)*2)*clamp((veins+1.05-age*.039)*1.35)*clamp(1-age/100)
+ warmth[i]=heat
+ return heat>0?mixPixel(base,rgb(255,70+143*heat,24+55*heat),heat):base
+}
+let Lrock
+// Signed elevation relative to sea level, including a temporary water cavity.
+function impactSurface(i,fade){
+ if(cut[i])return h(i)+pool[i]
+ if(!waterImpact||z[i]>0)return max(0,h(i))
+ const a=t-arrival+clamp(acc/85),q=distance[i]/max(3,blast/3.25)
+ const hole=clamp(1-(q/(.25+.89*clamp(a/5)))**2)*clamp(a/3)*clamp((18-a)/11)
+ const depression=min(-z[i],blast*2.8)*hole
+ return (wave[i]*8*fade*(1-hole)-depression)
+}
+
 function asteroidStep(){
  const age=t-arrival,angle=P[2]*Math.PI/180
  if(age<0)return
@@ -2038,13 +2261,11 @@ function asteroidStep(){
    soundscape.cue('thunder',.87,.9,bearing(origin))
    if(burst){best(6,blast*.03);earn(13)}
    if(crater){
-     for(let i=0;i<N;i++){
-       const d=hypot(X(i)-X(origin),Y(i)-Y(origin)),q=d/crater
-       if(q<1.5&&z[i]>0){solid[i]+=-Math.max(0,1-q*q)*crater*7+Math.exp(-((q-1.05)**2)*45)*crater*1.5;hit(i,1,true)}
-     }
+     excavate()
      best(4,crater*.06);earn(11)
    }
  }
+ if(connected)fillInlet(age)
  shake=age<25?sin(age*2.6)*1.7*(1-age/25):0
  sprayCount=0
  let amp=amplitude()
@@ -2055,7 +2276,9 @@ function asteroidStep(){
      hit(i,Math.max(.08,f),f>.27+P[4]*.004+rand[i]*.25)
    }
    if(waterImpact){
-     const a=age*1.25-d,crest=Math.max(Math.exp(-((a-4)**2)/34),.52*Math.exp(-((a-24)**2)/72))
+     const edge=blast/3.25
+     const a=(age-4)*1.25-d+edge,b=(age-17)*1.25-d
+     const crest=max(clamp(age/5)*exp(-(a*a)/34)*clamp(d/edge),.64*clamp((age-13)/5)*exp(-(b*b)/72))
      const height=amp*crest*Math.sqrt(14/(14+d))*(1+1.7*clamp(1+z[i]/80));peak=Math.max(peak,height)
      wave[i]=Math.max(0,height-Math.max(0,z[i])*.8)
      if(wave[i]>.6&&sprayCount<spray.length)spray[sprayCount++]=i
@@ -2063,36 +2286,122 @@ function asteroidStep(){
    }
  }
  if(waterImpact){advanceWreckage();if(peak>.15){best(5,peak);earn(12)}}
- if(age>=(waterImpact?195:105)){done=true;wave.fill(0);shake=0}
+ if(age>=(waterImpact?225:105)){done=true;wave.fill(0);shake=0}
 }
+// Cache soft-edged particle stamps once per simulator instance.
+const stamps=new Map()
 function asteroidVisual(px,py,w,l,scale,cs,sn,st,ct){
- if(layer!==0||!started)return
- const a=t-arrival,dir=-.68,ux=Math.cos(dir)*cs-Math.sin(dir)*sn,uy=(Math.cos(dir)*sn+Math.sin(dir)*cs)*st
- const angle=P[2]*Math.PI/180
- if(a<0){
-   let k=-a/arrival,travel=Math.max(w,l)*.7*k,dx=ux*travel*Math.cos(angle),dy=uy*travel*Math.cos(angle)-travel*Math.sin(angle)*1.1
-   let alt=mode===3?scale*14:0;let x=px-dx,y=py+dy-alt,tx=x-dx*.24-ux*45,ty=y+dy*.24-45
-   let r=Math.max(3,Math.min(12,craterSize()*scale*.21))
-   let trail=g.createLinearGradient(tx,ty,x,y);trail.addColorStop(0,'#ff713400');trail.addColorStop(.5,'#ff7e3caa');trail.addColorStop(1,'#fff6c7')
-   g.lineCap='round';g.lineWidth=r*1.6;g.strokeStyle=trail;g.beginPath();g.moveTo(tx,ty);g.lineTo(x,y);g.stroke()
-   g.fillStyle='#fff5c8';g.beginPath();g.arc(x,y,r,0,tau);g.fill();g.fillStyle='#5c5149';g.beginPath();g.arc(x,y,r*.45,0,tau);g.fill()
-   return
- }
- if(mode===3)py-=scale*14
- if(a<13){let rad=Math.max(18,scale*craterSize()*(.8+a*.14)),at=1-a/13,grad=g.createRadialGradient(px,py,0,px,py,rad)
- grad.addColorStop(0,'rgba(255,255,225,'+at+')');grad.addColorStop(.38,'rgba(255,174,59,'+at*.9+')');grad.addColorStop(1,'#ff601800')
- g.fillStyle=grad;g.fillRect(px-rad,py-rad,rad*2,rad*2)
- g.fillStyle='rgba(255,235,185,'+at*.23+')';g.fillRect(0,0,w,l)}
- if(a<40){let rr=Math.min(blast,a*3.4)*scale;g.strokeStyle='rgba(255,229,173,'+(1-a/40)*.8+')';g.lineWidth=Math.max(1,scale*.32);g.beginPath();g.ellipse(px,py,Math.max(1,rr),Math.max(1,rr*st),0,0,tau);g.stroke()}
- if(a<75){
-   const fade=1-a/75,unit=Math.max(2,scale*craterSize()*.12)
-   for(let j=0;j<106;j++){
-     let r=rand[j+400],q=rand[j+800],phi=q*tau,spread=craterSize()*scale*(.08+a*.045),rise=scale*Math.sqrt(craterSize())*(1+a*.13)
-     let x=px+cos(phi)*r*spread,y=py+sin(phi)*r*spread*st-rise*(.2+rand[j+1800]*.8)
-     let u=unit*(.6+r)*(1+a*.02);g.globalAlpha=fade*(.42+r*.35);g.fillStyle=waterImpact?(r>.45?'#d2eff5':'#8cbcc8'):(a<9&&j%3===0?'#ffd191':r>.55?'#998377':'#69564e');g.fillRect(x-u,y-u*.45,u*2,u)
+ if(layer!==0||!started||done)return
+ const a=t-arrival+clamp(acc/85),air=mode===3,wet=waterImpact
+ if(a>=91)return
+ const size=craterSize(),radius=clamp(size*scale,14,min(w,l)*.31)
+ const angle=P[2]*Math.PI/180, ux=cos(-.68)*cs-sin(-.68)*sn,uy=sin(-.68)*cs+cos(-.68)*sn
+ const altitude=air?scale*18*ct:0,ground=py
+ py-=altitude
+ const vx=ux*cos(angle),vy=uy*st*cos(angle)+sin(angle)*ct
+ const len=max(.001,hypot(vx,vy)),ex=vx/len,ey=vy/len
+ function mist(x,y,r,c,opacity){
+   if(opacity<=.003||r<=.1||x+r<0||x-r>w||y+r<0||y-r>l)return
+   let stamp=stamps.get(c)
+   if(!stamp){
+     stamp=document.createElement('canvas');stamp.width=stamp.height=96
+     const ctx=stamp.getContext('2d'),gr=ctx.createRadialGradient(48,48,0,48,48,48)
+     gr.addColorStop(0,c);gr.addColorStop(.38,c+'ae');gr.addColorStop(1,c+'00')
+     ctx.fillStyle=gr;ctx.fillRect(0,0,96,96);stamps.set(c,stamp)
    }
-   g.globalAlpha=1
+   g.globalAlpha=clamp(opacity);g.drawImage(stamp,x-r,y-r,r*2,r*2)
  }
+ function streak(x,y,dx,dy,width,c,opacity){
+   if(opacity<=0)return
+   g.globalAlpha=clamp(opacity);g.strokeStyle=c;g.lineWidth=width
+   g.beginPath();g.moveTo(x,y);g.lineTo(x+dx,y+dy);g.stroke()
+ }
+ g.save();g.lineCap='round'
+ // Position and wake share one projected line, including during orbit.
+ const progress=clamp(1+a/arrival),travel=max(w,l)*(.63+P[1]*.009)
+ const r=clamp(scale*(.72+Math.sqrt(P[0])*.11),3,17)*(.55+.45*progress)
+ const distance=travel*(1-progress),x=px-vx*distance,y=py-vy*distance
+ const tail=min(travel*.49,scale*(26+P[1]*.84))*len
+ if(a<32){
+   const cool=clamp(1-a/32)
+   for(let j=36;j>=0;j--){
+     const f=j/36,q=rand[300+j],d=f*tail,spread=(q-.5)*r*f*2.8
+     mist(x-ex*d-ey*spread+max(a,0)*scale*.13,y-ey*d+ex*spread-max(a,0)*scale*.32,
+       r*(1+f*2+q+max(a,0)*.13),'#907f76',.29*(1-f)*cool)
+   }
+ }
+ if(a<0){
+   mist(px,ground,r*10,'#ff9038',.56*clamp(1+a/6))
+   g.globalCompositeOperation='lighter'
+   mist(x,y,r*6,'#ff5a15',.44);mist(x,y,r*2.4,'#ffac45',.88)
+   for(let j=26;j>0;j--){
+     const f=j/27,d=f*tail*.85
+     mist(x-ex*d,y-ey*d,r*(1.55-f*.95),f>.32?'#ff5214':'#ffb346',.6*(1-f))
+   }
+   for(let j=0;j<31;j++){
+     const f=(rand[j+71]+progress*(2+rand[134+j]))%1,d=f*tail*.74
+     const drift=(rand[j+165]-.5)*r*(1+f*6)
+     streak(x-ex*d-ey*drift,y-ey*d+ex*drift,-ex*r*(1+f),-ey*r*(1+f),max(.7,r*.16),'#ffb457',1-f)
+   }
+   g.globalCompositeOperation='source-over';g.globalAlpha=1
+   g.translate(x,y);g.rotate(progress*4.8);g.beginPath()
+   for(let j=0;j<11;j++){
+     let a0=j*tau/11,b=r*(.7+rand[j+127]*.38)
+     g.lineTo(cos(a0)*b,sin(a0)*b)
+   }
+   g.closePath();g.fillStyle='#723422';g.fill();g.strokeStyle='#fff5bd';g.lineWidth=r*.25;g.stroke()
+   g.rotate(-progress*4.8);mist(ex*r*.59,ey*r*.59,r*1.15,'#fff6d1',1)
+   g.restore();return
+ }
+ // Surface pressure wave follows the damage front and dissolves at its limit.
+ const front=a*3.4
+ if(front<blast){
+   const rr=front*scale
+   for(let j=0;j<3;j++){
+     g.globalAlpha=(1-front/blast)*[.63,.21,.12][j]
+     g.strokeStyle=wet?'#d8ffff':'#ffebca';g.lineWidth=max(1,scale*(.32+j*.88))
+     g.beginPath();g.ellipse(px,ground,rr,rr*st,0,0,tau);g.stroke()
+   }
+ }
+ if(a<15){
+   const glow=wet?clamp(1-a/4):1-a/15
+   mist(px,py,radius*(1.7+a*.13),wet?'#b2eaff':'#ff7916',glow*.9)
+   mist(px,py,radius*(.58+a*.10),'#fff5cb',glow)
+ }
+ // Ballistic fragments. Water throws up a crown, airbursts leave a fan of embers.
+ for(let j=0;j<138;j++){
+   const q=rand[400+j],v=rand[800+j],p=rand[1200+j],phi=tau*q
+   const u=(a-3*p)/((wet?25:air?16:19)*(1+v))
+   if(u<0||u>=1)continue
+   const sx=cos(phi)*cs-sin(phi)*sn,sy=sin(phi)*cs+cos(phi)*sn
+   const span=radius*(wet?.35+q*.24+p:air?1.4+p*2:1+p*1.9)
+   const lift=radius*(wet?1.3:air?.5:.94)*(.4+v)*ct
+   const dx=sx*span+(air?vx*radius*1.6:0),dy=sy*span*st+(air?vy*radius*.9:0)
+   const xx=px+dx*u,yy=py+dy*u-4*lift*u*(1-u)
+   const width=clamp(r*(.12+.27*p),.8,4.4)*(1-.52*u)
+   const paint=wet?(v>.55?'#f0ffff':'#91d6ea'):air||u<.33?(p>.6?'#fff2ad':'#ff9635'):'#533b30'
+   streak(xx,yy,-dx*.035,-(dy-4*lift*(1-2*u))*.035,width,paint,clamp((1-u)*3))
+ }
+ // Rising, rolling cloud and low spreading skirt.
+ const duration=wet?53:air?70:91
+ if(a<duration){
+   const u=a/duration,rise=1-exp(-u*4),fade=(1-u)**1.4
+   for(let j=0;j<84;j++){
+     const q=rand[1600+j],v=rand[1800+j],phi=q*tau
+     const skirt=j<23&&!air,height=skirt?.08:wet?.38+v:air?.26+v*.45:.28+v*.97
+     const spread=radius*rise*(skirt?2.55:air?1.72:wet?.57:.42+v*.65)
+     const xx=px+cos(phi)*spread+radius*u*(air?.98:.45)
+     const yy=py+sin(phi)*spread*st-radius*height*rise*ct*(wet?1.75:1.48)
+     const c=wet?(v>.6?'#edffff':'#8ac8db'):air?(v>.4?'#efe1ce':'#aca19b'):v>.65?'#c5ab90':v>.28?'#917865':'#62544c'
+     mist(xx,yy,radius*(.12+.4*rise)*(.63+rand[2100+j]),c,fade*(skirt?.43:.72)*clamp(a/5)*(wet?clamp((a-7)/13,.18,1):1))
+   }
+ }
+ if(a<19&&!wet){
+   const f=1-a/19
+   mist(px,py-radius*.47*(1-f),radius*(1.1-.53*f),wet?'#ebffff':'#ff8a23',f)
+   mist(px,py,radius*.64,'#fffad2',f*f)
+ }
+ g.restore()
 }
 function coast(){
 let amp=amplitude(),strength=(P[0]-4.8)*.4*exp(-P[1]/110)
@@ -2124,10 +2433,14 @@ best(3,peak);if(peak>.01)earn(8);if(t>=(amp?206:45)){done=true;wave.fill(0)}
 function paint(i,c,r,v){
 if(layer===1&&impact[i])return flood[i]?rgb(52,198,224):rgb(255,198-139*clamp(impact[i]),61)
 if(seaMode){
- if(asteroid&&started&&t>=arrival&&!layer&&crater&&hypot(X(i)-X(origin),Y(i)-Y(origin))<crater*1.5&&z[i]>0){let q=hypot(X(i)-X(origin),Y(i)-Y(origin))/crater;return rgb(88+38*r+22*q,61+29*r,48+25*r)}
+ if(asteroid&&cut[i]&&!layer)return rockColour(i,r)
+ if(asteroid&&waterImpact&&t-arrival<18&&!layer&&z[i]<=0&&impactSurface(i,1)<-1){
+   const q=clamp(-impactSurface(i,1)/max(1,-z[i]))
+   return q>.97?rgb(108+30*r,93+24*r,69+18*r):rgb(20,96+32*r,122+40*r)
+ }
  if(wave[i]>.12){let f=clamp(wave[i]/max(.2,amplitude())*.74);return f+r*.32>1?'0xfffcfaf1'|0:rgb(22+118*f,126+97*f,170+77*f)}
 if(fault[i]&&solid[i]&&!layer)return rgb(74,53,46)
-if(flood[i])return rgb(71+23*r,133+21*r,134+31*r)
+if(flood[i]&&layer!==2)return rgb(71+23*r,133+21*r,134+31*r)
 if(!asteroid&&started&&t<42&&Math.abs(hypot(X(i)-X(origin),Y(i)-Y(origin))-t*6)<1.8)return rgb(255,191,100)
 }else if(mol[i]||solid[i]){
 let f=clamp(.22+.55*r+min(.38,mol[i]))
@@ -2148,7 +2461,7 @@ let {yaw,pitch,dx,dy,zoom,moving}=camera()
 dirty=moving
 let before=performance.now(),L=sky.startFrame(t*(seaMode?3:1.2)/60,t,asteroid&&t>=arrival&&t<arrival+10?.75*(1-(t-arrival)/10):0,false)
 
-darkness=L.night
+darkness=L.night;Lrock=L
 let w=C.clientWidth,l=C.clientHeight,D=Math.min(1.5,devicePixelRatio),B=Math.min(1.06,990/w)*sky.quality
 if(C.width!==Math.floor(w*D)||C.height!==Math.floor(l*D)){C.width=w*D;C.height=l*D}
 g.setTransform(D,0,0,D,0,0)
@@ -2166,7 +2479,7 @@ ox=w*.5+dx;oy=l*((seaMode?.63:.71)-.15*st)+dy+shake
 $('angle').textContent=Math.round(((yaw/tau%1+1)%1)*360)%360+'° / '+Math.round(pitch*180/Math.PI)+'°'
 for(let i=0;i<N;i++){
 let fade=wave[i]&&z[i]<=0?clamp(min(X(i),199-X(i),Y(i),169-Y(i))/9):1
-let x=i%W-99,y=(i/W|0)-78,d=x*sn+y*cs,v=Math.max(0,h(i),wave[i]*8*fade*fade*(3-2*fade))*.046+(!asteroid&&seaMode&&started&&t<33&&z[i]>0?1.5*Math.sin(.65*(Math.hypot(x+99-X(origin),y+78-Y(origin))-6*t))*clamp(1-Math.abs(Math.hypot(x+99-X(origin),y+78-Y(origin))-6*t)/13):0)
+let x=i%W-99,y=(i/W|0)-78,d=x*sn+y*cs,v=layer===2&&seaMode?(cut[i]?h(i)+pool[i]:max(0,h(i)))*.046:(asteroid&&(cut[i]||waterImpact&&t-arrival<18&&z[i]<=0)?impactSurface(i,fade*fade*(3-2*fade)):Math.max(0,h(i),wave[i]*8*fade*fade*(3-2*fade)))*.046+(!asteroid&&seaMode&&started&&t<33&&z[i]>0?1.5*Math.sin(.65*(Math.hypot(x+99-X(origin),y+78-Y(origin))-6*t))*clamp(1-Math.abs(Math.hypot(x+99-X(origin),y+78-Y(origin))-6*t)/13):0)
 Xp[i]=B*(ox+(x*cs-y*sn)*scale)
 Yp[i]=view.bend(B*(oy+d*st*scale))-B*v*ct*scale
 Zp[i]=d*ct+v*st
@@ -2175,7 +2488,15 @@ Zp[i]=d*ct+v*st
 for(let i=0;i<N;i++){
 let v=h(i),r=rand[i],c
 let border=Math.min(i%W,W-1-i%W,i/W|0,H-1-(i/W|0))
-if(v<=0){
+if(layer===2){
+ chart[i]=cut[i]?pool[i]:Math.max(0,-v)
+ if(chart[i]>.01){
+  col[i]=depthColour(chart[i],border,Yp[i],height,L,horizon,rgb)
+  if(seaMode&&wave[i]>.12)col[i]=mixPixel(col[i],rgb(184,255,251),.58*clamp(wave[i]/max(.2,amplitude()))*clamp(border/10))
+  continue
+ }
+}
+if(v<=0&&layer!==2){
 let a=clamp(1+v/87),f=clamp(Yp[i]/height)
 c=rgb(15+7*f+a*a*35,57+39*f+a*a*96,82+35*f+a*a*77)
 if(v>-4)c=rgb(155,222,211)
@@ -2185,15 +2506,17 @@ let a=clamp((v-260)/370),d=clamp(v/180)
 let red=165-76*d+38*a,green=173-49*d-17*a,blue=89-15*d+23*a
 if(v<10){red=224;green=205;blue=147}
 if(v>480||(!seaMode&&!mud&&v>92)){let snow=clamp((v-(mud||seaMode?615:140))/150+r*.38);red=115+snow*113;green=141+snow*100;blue=165+snow*90;shade=.57+shade*.49}
-if(layer===2){red=95;green=146;blue=128;if(Math.floor(v/100)!=Math.floor(h(i+W)/100)||Math.floor(v/100)!=Math.floor(h(i+1)/100)){red=207;green=226;blue=193}}
+if(layer===2){red=95;green=146;blue=128;chart[i]=-Math.max(0,v)}
 if(layer===1){red=51;green=66;blue=80}
 c=rgb(red*shade,green*shade,blue*shade)
 }
 c=paint(i,c,r,v)
 col[i]=layer!==0||seaMode&&(wave[i]>.12||!asteroid&&started&&t<42&&Math.abs(hypot(X(i)-X(origin),Y(i)-Y(origin))-t*6)<1.8)?c:L.tint(c,i,v<=0)
 
-if(v<=0){
- // A zero colour preserves the continuous ocean, including its horizon haze.
+if(asteroid&&cut[i]){
+ if(!layer){col[i]=L.tint(c,i,pool[i]>.01);if(warmth[i])col[i]=mixPixel(col[i],c,warmth[i])}
+}else if(waterImpact&&t-arrival<18&&z[i]<=0&&impactSurface(i,1)<-1){col[i]=L.tint(c,i,true)}else if(v<=0){
+ // Preserve the continuous ocean, including its horizon haze.
  // Retain the hit map for placing offshore vents and earthquake epicentres.
  let waterWeight=clamp(border/6)*clamp(1+v/88)
  if(wave[i]>.12||!asteroid&&seaMode&&started&&t<42&&Math.abs(hypot(X(i)-X(origin),Y(i)-Y(origin))-t*6)<1.8)waterWeight=wave[i]>.12?clamp(border/9)*clamp(wave[i]/1.5):clamp(border/4)
@@ -2206,12 +2529,13 @@ if(v<=0){
  col[i]=mixPixel(col[i],L.haze,fog*.22)
 }
 }
-raster({N,W,width,height,Xp,Yp,Zp,depth,pick,pixels,col})
+raster({N,W,width,height,Xp,Yp,Zp,depth,pick,pixels,col,chart:layer===2?chart:null})
 bg.putImageData(img,0,0);g.imageSmoothingEnabled=false;g.drawImage(back,0,0,w,l)
 function rect(x,y,a,b,c){g.fillStyle=c;g.fillRect(x,y,a,b)}
 // Pixel sprites share the projected terrain anchor and simulation clock.
 let dustBudget=84
 function damage(i,x,y,s){
+ if(cut[i]&&(pool[i]>.01||distance[i]<crater))return true
  let r=rand[i],house=roof[i],f=washed[i],age=done?100:t-(f||broken[i])
  let shock=seaMode&&!asteroid?t-hypot(X(i)-X(origin),Y(i)-Y(origin))/6:-1
  let cracked=seaMode&&house&&impact[i]>.33&&!flood[i]
@@ -2283,8 +2607,26 @@ function damage(i,x,y,s){
  return true
 }
 if(!layer)life.draw(B,scale,L,false)
-foreground({W,N,h,hidden,trees:life.woods,roof,seen,damage,layer,Xp,Yp,B,w,l,scale,rand,g,L,snow:!seaMode&&!mud,wave:wave,epic:seaMode&&!asteroid&&started?origin:-1,t,cx:sunX/B,glow:L.glow,pick,width,height,horizon,view})
+foreground({W,N,h:asteroid?i=>cut[i]?(pool[i]>.01?-1:1):h(i):h,hidden,trees:life.woods,roof,seen,damage,layer,Xp,Yp,B,w,l,scale,rand,g,L,snow:!seaMode&&!mud,wave:wave,epic:seaMode&&!asteroid&&started?origin:-1,t,cx:sunX/B,glow:L.glow,pick,width,height,horizon,view})
 if(!layer)life.draw(B,scale,L,true)
+$('depthKey').hidden=layer!==2
+if(layer===2){
+ let reading=placing?'Choose a location':'Tap the map to measure'
+ if(asteroid&&crater&&probe<0&&!placing){
+ let deepest=0
+ for(let i of bowl)deepest=max(deepest,pool[i])
+ if(deepest>.01)reading='Max depth '+(deepest<1?'<1':round(deepest))+' m · Tap to measure'
+}
+ if(probe>=0&&!placing){
+  const i=probe,metres=chart[i],level=h(i)
+  reading=metres>.01?(metres<1?'<1':Math.round(metres))+' m deep':Math.round(Math.abs(level))+' m '+(level<0?'below':'above')+' sea level'
+  if(!hidden(i)&&!document.body.classList.contains('clean')){
+   g.save();g.beginPath();g.arc(Xp[i]/B,Yp[i]/B,5,0,Math.PI*2)
+   g.strokeStyle='#091e31';g.lineWidth=4;g.stroke();g.strokeStyle='#f3ffff';g.lineWidth=2;g.stroke();g.restore()
+  }
+ }
+ $('sounding').textContent=reading
+}
 sky.sample(performance.now()-before)
 if(!document.body.classList.contains('clean'))for(let q of towns){
 let k=q.x+q.y*W;if(hidden(k))continue;let x=Xp[k]/B,y=Yp[k]/B+Math.max(19,scale*5.6)
@@ -2339,13 +2681,24 @@ if(started&&!layer){
    }
  }
 }
-if(asteroid)asteroidVisual(px,py,w,l,scale,cs,sn,st,ct)
+if(asteroid){
+ // Use the undisturbed surface so the origin never jumps with the wave or crater.
+ let d=(X(origin)-99)*sn+(Y(origin)-78)*cs
+ const surface=view.bend(B*(oy+d*st*scale))/B-max(0,z[origin])*.046*ct*scale
+ asteroidVisual(px,surface,w,l,scale,cs,sn,st,ct)
+}
 $('state').textContent=done?'■ COMPLETE':!started?'● READY':!run?'Ⅱ PAUSED':asteroid?t<arrival?'● APPROACHING':t<arrival+12?'● IMPACT':waterImpact?'● WAVES':'● SETTLING':seaMode?t<30?'● SHAKING':amplitude()?'● TSUNAMI':'● SETTLING':mud?'● FLOWING':'● SLIDING'
 $('time').textContent=round(t*(seaMode?3:1.2))+' s'
 $('area').textContent=(covered*.0009).toFixed(2)
 $('lost').textContent=killed+' / '+total
 if(asteroid){let water=started?waterImpact:mode!==3&&offshore(),air=mode===3;$('metric').textContent=water?'Wave m':air?'Blast km':'Crater km';$('land').textContent=water?peak.toFixed(1):((air?blast*.03:crater*.06)).toFixed(2)}else $('land').textContent=peak.toFixed(seaMode?1:0)
-$('news').textContent=asteroid?(placing?notice||'Tap land or sea to select the impact point':done?'Experiment complete · try Impact view':!started?rockNames[mode]+' · '+(mode===3?'Airburst':offshore()?'Ocean strike':'Land strike'):t<arrival?'Incoming asteroid':waterImpact?'Water displaced · waves spreading':burst?'Airburst · shockwave spreading':'Crater formed · ejecta settling'):placing?notice||(seaMode?'Tap land or sea to place the epicentre':'Tap a slope to release here'):done?(seaMode?amplitude()?'Waves receded · cyan marks flooded land':'Shaking ended · no tsunami':'Debris settled')+' · Try Impact view':!started?scenarios[mode]+'  ·  '+(seaMode?offshore()?'Offshore':'Inland':round(z[origin])+' m elevation'):seaMode?amplitude()?t<29?'Seabed lifted · waves spreading':t<83?'Watch the shoreline':'A second crest follows the first':'Ground shaking · no seabed lift':mud?'Mud follows the valley floor':'Snow rushes down the slope'
+const lakeAvailable=asteroid&&done&&crater&&sill-low>=1
+$('rain').hidden=!lakeAvailable
+if(lakeAvailable){
+ $('rain').textContent=lakeTime===1?'Show dry basin':raining?'Pause rain':lakeTime?'Resume rain':'Add rain · 100 years'
+ if(lakeTime||raining){$('time').textContent=round(100*lakeTime)+' yr';$('state').textContent=raining?'● TIME-LAPSE':lakeTime===1?'■ CRATER LAKE':'Ⅱ PAUSED'}
+}
+$('report').textContent=asteroid?(placing?notice||'Tap land or sea to select the impact point':!started?rockNames[mode]+' · '+(mode===3?'Airburst':offshore()?'Ocean strike':'Land strike'):t<arrival?'Incoming asteroid':aftermath()):placing?notice||(seaMode?'Tap land or sea to place the epicentre':'Tap a slope to release here'):done?(seaMode?amplitude()?'Waves receded · cyan marks flooded land':'Shaking ended · no tsunami':'Debris settled')+' · Try Impact view':!started?scenarios[mode]+'  ·  '+(seaMode?offshore()?'Offshore':'Inland':round(z[origin])+' m elevation'):seaMode?amplitude()?t<29?'Seabed lifted · waves spreading':t<83?'Watch the shoreline':'A second crest follows the first':'Ground shaking · no seabed lift':mud?'Mud follows the valley floor':'Snow rushes down the slope'
 }
 $('move').onclick=()=>{placing=!placing;notice='';ui()}
 $('reset').onclick=reset
@@ -2376,6 +2729,7 @@ let idlePaint=0
 let observer=new ResizeObserver(()=>dirty=true);observer.observe(C)
 function frame(now){
 if(book.open||$("help").open||studyDialog.open){soundscape.quiet(true);last=now;raf=requestAnimationFrame(frame);return}
+if(raining)lakeStep(min(120,now-last))
 if(run){
 acc+=min(120,now-last)*speed
 while(acc>=85&&!done){acc-=85;t++;asteroid?asteroidStep():seaMode?coast():slide()}
